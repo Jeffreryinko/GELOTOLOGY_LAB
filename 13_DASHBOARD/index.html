@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GELOTOLOGY LAB — 글로벌 웃음학 연구소</title>
+  <style>
+    :root {
+      --bg: #0f172a; --surface: #1e293b; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8;
+      --ok: #34d399; --warn: #fbbf24; --bad: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    header h1 { margin: 0; font-size: 1.15rem; color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 20px; background: #162032; border-bottom: 1px solid var(--border); }
+    nav button { background: transparent; color: var(--muted); border: 1px solid transparent; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.88rem; }
+    nav button.active { background: var(--surface); color: var(--accent); border-color: var(--accent); }
+    main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+    .stat-val { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+    .stat-lbl { font-size: 0.8rem; color: var(--muted); }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; border: 1px solid var(--border); color: var(--muted); }
+    .badge.observed, .badge.full_text_verified { color: var(--ok); border-color: var(--ok); }
+    .badge.reported, .badge.abstract_only { color: var(--accent); border-color: var(--accent); }
+    .badge.inferred, .badge.disputed { color: var(--warn); border-color: var(--warn); }
+    .badge.unverified { color: var(--bad); border-color: var(--bad); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    input, textarea, select { width: 100%; padding: 8px 10px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 10px; font-family: inherit; }
+    .btn { background: var(--accent); color: #0f172a; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    .hidden { display: none; }
+    pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); padding: 12px; border-radius: 6px; border: 1px solid var(--border); font-size: 0.85rem; }
+    .case-item { cursor: pointer; transition: border-color .15s; }
+    .case-item:hover { border-color: var(--accent); }
+  </style>
+</head>
+<body>
+<header>
+  <h1>GELOTOLOGY LAB V3.0</h1>
+  <span class="badge reported">실측 SQLite 데이터 연동 · 추가결제 0원</span>
+</header>
+<nav id="tabs">
+  <button data-tab="divisions" class="active">연구본부</button>
+  <button data-tab="cases">사례 해부실</button>
+  <button data-tab="library">지식 도서관</button>
+  <button data-tab="patterns">패턴 연구실</button>
+  <button data-tab="hypotheses">가설 실험실</button>
+  <button data-tab="ideas">아이디어함</button>
+  <button data-tab="academy">개인 대학원</button>
+  <button data-tab="publications">출판 본부</button>
+  <button data-tab="control">AI 관제실</button>
+</nav>
+<main id="content">불러오는 중...</main>
+
+<script>
+const contentEl = document.getElementById('content');
+let currentTab = 'divisions';
+
+document.getElementById('tabs').addEventListener('click', (e) => {
+  if (e.target.tagName !== 'BUTTON') return;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  currentTab = e.target.dataset.tab;
+  renderTab(currentTab);
+});
+
+async function api(path, opts) {
+  const res = await fetch(path, opts);
+  return res.json();
+}
+
+async function renderTab(tab) {
+  contentEl.innerHTML = '<p style="color:var(--muted)">로딩 중...</p>';
+  if (tab === 'divisions') {
+    const data = await api('/api/overview');
+    const s = data.stats;
+    contentEl.innerHTML = `
+      <div class="grid">
+        <div class="card"><div class="stat-val">${s.cases}</div><div class="stat-lbl">검증 사례 (목표 1,200)</div></div>
+        <div class="card"><div class="stat-val">${s.uhn_analyses}</div><div class="stat-lbl">UHN 18축 분석 (T2)</div></div>
+        <div class="card"><div class="stat-val">${s.sources}</div><div class="stat-lbl">확인된 출처/문헌</div></div>
+        <div class="card"><div class="stat-val">${s.hypotheses}</div><div class="stat-lbl">등록 가설 (HY)</div></div>
+        <div class="card"><div class="stat-val">${s.counter_examples}</div><div class="stat-lbl">등록 반례</div></div>
+        <div class="card"><div class="stat-val">${s.ideas}</div><div class="stat-lbl">사용자 아이디어</div></div>
+      </div>
+      <h2>12대 연구본부 & 30개 연구 분야</h2>
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+        ${data.divisions.map(d => {
+          const flds = data.fields.filter(f => f.division_id === d.division_id);
+          return `<div class="card">
+            <div class="badge">${d.division_id}</div>
+            <h3 style="margin:6px 0 4px">${d.name_ko}</h3>
+            <p style="font-size:0.82rem;color:var(--muted);margin:0 0 8px">${d.description}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:4px">${flds.map(f => `<span class="badge">${f.field_id} ${f.name_ko}</span>`).join('')}</div>
+          </div>`;
+        }).join('')}
+      </div>`;
+  } else if (tab === 'cases') {
+    const cases = await api('/api/cases');
+    contentEl.innerHTML = `
+      <h2>사례 해부실 (총 ${cases.length}건)</h2>
+      <input id="case-search" placeholder="사례 ID, 제목, 내용 검색..." />
+      <div id="case-list" class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));"></div>
+      <div id="case-detail" class="card hidden"></div>`;
+    const renderList = (list) => {
+      document.getElementById('case-list').innerHTML = list.map(c => `
+        <div class="card case-item" onclick="loadCaseDetail('${c.case_id}')">
+          <div><span class="badge">${c.case_id}</span> <span class="badge">${c.tier}</span> <span class="badge">${c.record_nature}</span></div>
+          <h3 style="margin:8px 0 4px;font-size:1rem">${c.title}</h3>
+          <p style="font-size:0.83rem;color:var(--muted);margin:0">${c.summary}</p>
+        </div>`).join('');
+    };
+    renderList(cases);
+    document.getElementById('case-search').addEventListener('input', async (e) => {
+      const filtered = await api('/api/cases?q=' + encodeURIComponent(e.target.value));
+      renderList(filtered);
+    });
+  } else if (tab === 'library') {
+    const data = await api('/api/library');
+    contentEl.innerHTML = `
+      <h2>핵심 개념 사전 (${data.concepts.length})</h2>
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+        ${data.concepts.map(c => `<div class="card">
+          <span class="badge">${c.concept_id}</span> <strong>${c.term_ko} (${c.term_en})</strong>
+          <p style="font-size:0.83rem;color:var(--muted)">${c.candidate_def || c.lexical_def}</p>
+          <div style="font-size:0.78rem;color:var(--warn)">기존 한계: ${c.existing_limits || '-'}</div>
+        </div>`).join('')}
+      </div>
+      <h2>문헌 및 출처 도서관 (${data.sources.length})</h2>
+      <div class="card" style="overflow-x:auto">
+        <table><thead><tr><th>ID</th><th>연도</th><th>저자</th><th>제목</th><th>DOI / 범위</th></tr></thead>
+        <tbody>${data.sources.map(s => `<tr>
+          <td>${s.source_id}</td><td>${s.year || '-'}</td><td>${s.authors}</td><td>${s.title}</td>
+          <td>${s.doi ? `<a href="https://doi.org/${s.doi}" target="_blank" style="color:var(--accent)">${s.doi}</a>` : (s.url || '-')} <span class="badge ${s.access_scope}">${s.access_scope}</span></td>
+        </tr>`).join('')}</tbody></table>
+      </div>`;
+  } else if (tab === 'patterns') {
+    const data = await api('/api/patterns');
+    contentEl.innerHTML = `
+      <h2>유머 패턴 (층위 분리)</h2>
+      <div class="grid">${data.patterns.map(p => `<div class="card"><span class="badge">${p.pattern_id}</span> <span class="badge">${p.layer}</span><h4>${p.name_ko} (${p.name_en})</h4><p style="font-size:0.83rem;color:var(--muted)">${p.definition}</p></div>`).join('')}</div>
+      <h2>기존 주요 이론 & 반례</h2>
+      <div class="grid">${data.theories.map(t => `<div class="card"><span class="badge">${t.theory_id}</span><h4>${t.name_ko}</h4><p style="font-size:0.83rem">${t.core_claim}</p><p style="font-size:0.8rem;color:var(--bad)">한계: ${t.known_limits}</p></div>`).join('')}</div>
+      <div class="card"><h3>등록된 반례 (${data.counter_examples.length})</h3>${data.counter_examples.map(c => `<p><span class="badge disputed">${c.counter_id}</span> <strong>${c.target_id}</strong> (${c.case_id}): ${c.description}</p>`).join('')}</div>`;
+  } else if (tab === 'hypotheses') {
+    const hyps = await api('/api/hypotheses');
+    contentEl.innerHTML = `<h2>가설 실험실 (${hyps.length})</h2>` + hyps.map(h => `
+      <div class="card" style="margin-bottom:12px">
+        <span class="badge">${h.hypothesis_id}</span> <span class="badge reported">${h.status}</span>
+        <h3 style="margin:6px 0">${h.title}</h3>
+        <p>${h.statement}</p>
+        <p style="font-size:0.83rem;color:var(--warn)"><strong>반증 조건:</strong> ${h.falsification_conditions}</p>
+        <p style="font-size:0.8rem;color:var(--muted)">IV: ${h.iv} | DV: ${h.dv}</p>
+      </div>`).join('');
+  } else if (tab === 'ideas') {
+    const ideas = await api('/api/ideas');
+    contentEl.innerHTML = `
+      <h2>연구소장 아이디어함 (원문 영구 보존)</h2>
+      <div class="card" style="margin-bottom:16px">
+        <textarea id="idea-raw" rows="3" placeholder="떠오른 의문, 일상 관찰, 가설을 원문 그대로 입력하세요..."></textarea>
+        <input id="idea-q" placeholder="핵심 연구 질문 (선택)" />
+        <button class="btn" onclick="submitIdea()">아이디어 등록</button>
+      </div>
+      <div>${ideas.length ? ideas.map(i => `<div class="card" style="margin-bottom:8px"><span class="badge">${i.idea_id}</span> <span class="badge">${i.status}</span><p>${i.raw_text}</p></div>`).join('') : '<p style="color:var(--muted)">아직 등록된 아이디어가 없습니다.</p>'}</div>`;
+  } else if (tab === 'academy') {
+    const data = await api('/api/academy');
+    contentEl.innerHTML = `
+      <h2>개인 대학원 — DAY 01 교재</h2><pre>${data.curriculum}</pre>
+      <h2>DAY 01 구술시험 (정답 미공개)</h2><pre>${data.oral_exam}</pre>`;
+  } else if (tab === 'publications') {
+    const pubs = [
+      ["1. 세계 웃음 사례 해부집", "초안 준비 (DAY 01 사례 10건 연결 가능)"],
+      ["2. 통합 웃음학 원론", "구조 설계 완료 (12대 본부 기반)"],
+      ["3. 세계 웃음 대백과사전", "초기 개념 5건 / 패턴 4건 등록"],
+      ["4. 유머 공학과 실험 실습서", "가설 3건 및 반례 프로토콜 등록"],
+      ["5. 웃음학의 미해결 문제", "이해-반응 해리 및 50-kHz 상동성 논쟁 등록"],
+    ];
+    contentEl.innerHTML = `<h2>출판 본부 (5대 장기 시리즈)</h2><div class="grid">${pubs.map(p => `<div class="card"><h3>${p[0]}</h3><p style="color:var(--muted)">${p[1]}</p></div>`).join('')}</div>`;
+  } else if (tab === 'control') {
+    const data = await api('/api/control');
+    contentEl.innerHTML = `
+      <h2>AI 관제실 — 문헌 검색 로그 (${data.search_logs.length})</h2>
+      <div class="card" style="overflow-x:auto;margin-bottom:16px">
+        <table><thead><tr><th>일시</th><th>DB</th><th>검색어</th><th>수집/선택</th><th>비고</th></tr></thead>
+        <tbody>${data.search_logs.map(l => `<tr><td>${l.searched_at}</td><td>${l.database_name}</td><td>${l.query}</td><td>${l.result_count} / ${l.selected_count}</td><td>${l.notes || l.exclusion_reason || '-'}</td></tr>`).join('')}</tbody></table>
+      </div>
+      <h2>현재 연구 상태 (현재연구상태.md)</h2><pre>${data.current_state}</pre>`;
+  }
+}
+
+window.loadCaseDetail = async (cid) => {
+  const d = await api('/api/cases/' + cid);
+  const el = document.getElementById('case-detail');
+  el.classList.remove('hidden');
+  const axesRows = d.uhn ? Object.entries(d.uhn.axes).map(([k, v]) => `<tr><td><strong>${k}</strong> ${v.label}</td><td>${v.value ?? '<em style="color:var(--muted)">미확인/없음</em>'}</td><td><span class="badge ${v.status}">${v.status}</span></td></tr>`).join('') : '';
+  el.innerHTML = `
+    <h3>${d.case.case_id}: ${d.case.title}</h3>
+    <p>${d.case.summary}</p>
+    <div class="grid">
+      <div class="card"><strong>자극 (Stimulus)</strong><p style="font-size:0.83rem">${d.stimulus?.raw_excerpt || '-'}</p></div>
+      <div class="card"><strong>맥락 (Context)</strong><p style="font-size:0.83rem">${d.context?.environment || '-'} / ${d.context?.social_relation || '-'}</p></div>
+      <div class="card"><strong>실제 반응 (Response)</strong><p style="font-size:0.83rem">웃음: ${d.response?.laughter_occurred} | 재미: ${d.response?.felt_amusement}</p></div>
+    </div>
+    <h4>UHN 18축 해부표</h4>
+    <table><thead><tr><th>축</th><th>내용</th><th>증거 상태</th></tr></thead><tbody>${axesRows}</tbody></table>`;
+  el.scrollIntoView({behavior: 'smooth'});
+};
+
+window.submitIdea = async () => {
+  const raw_text = document.getElementById('idea-raw').value;
+  const core_question = document.getElementById('idea-q').value;
+  if (!raw_text.trim()) return alert('내용을 입력하세요.');
+  await api('/api/ideas', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({raw_text, core_question})});
+  renderTab('ideas');
+};
+
+renderTab('divisions');
+</script>
+</body>
+</html>
