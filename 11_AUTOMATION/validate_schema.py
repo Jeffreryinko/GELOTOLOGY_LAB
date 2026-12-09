@@ -53,11 +53,16 @@ def validate() -> int:
     for tbl in ["research_divisions", "research_fields", "sources", "cases", "uhn_analyses", "concepts", "hypotheses", "theories", "patterns", "search_logs"]:
         counts[tbl] = conn.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()[0]
 
+    src_status = dict(conn.execute("SELECT source_status, COUNT(*) FROM sources GROUP BY source_status").fetchall())
+    case_ep = dict(conn.execute("SELECT epistemic_type, COUNT(*) FROM cases GROUP BY epistemic_type").fetchall())
+
     conn.close()
 
     print("=== Schema & Data Validation ===")
     for k, v in counts.items():
         print(f"  {k}: {v}")
+    print("  sources_by_status:", src_status)
+    print("  cases_by_epistemic_type:", case_ep)
 
     if errors:
         print(f"[WARN/FAIL] {len(errors)} validation issues:")
