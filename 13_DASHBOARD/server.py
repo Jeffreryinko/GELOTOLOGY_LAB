@@ -167,11 +167,13 @@ def create_idea(payload: IdeaInput):
 
 @app.get("/api/academy")
 def get_academy():
-    cur_path = ROOT_DIR / "09_PERSONAL_ACADEMY" / "일별교재" / "DAY01_웃음학입문_교재.md"
-    exam_path = ROOT_DIR / "09_PERSONAL_ACADEMY" / "구술시험" / "DAY01_구술시험.md"
+    cur_dir = ROOT_DIR / "09_PERSONAL_ACADEMY" / "일별교재"
+    exam_dir = ROOT_DIR / "09_PERSONAL_ACADEMY" / "구술시험"
+    cur_files = sorted(cur_dir.glob("*.md"))
+    exam_files = sorted(exam_dir.glob("*.md"))
     return {
-        "curriculum": cur_path.read_text(encoding="utf-8") if cur_path.exists() else "",
-        "oral_exam": exam_path.read_text(encoding="utf-8") if exam_path.exists() else "",
+        "curriculum": "\n\n---\n\n".join(f.read_text(encoding="utf-8") for f in cur_files),
+        "oral_exam": "\n\n---\n\n".join(f.read_text(encoding="utf-8") for f in exam_files),
     }
 
 

@@ -9,8 +9,10 @@ collect_sources.py — OpenAlex 및 Crossref 공개 API를 통한 실제 문헌 
 import argparse
 import json
 import sqlite3
+import time
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 
@@ -86,12 +88,47 @@ def fetch_crossref(query: str, rows: int = 5) -> list[dict]:
     return results
 
 
+def fetch_arxiv(query: str, max_results: int = 5) -> list[dict]:
+    params = urllib.parse.urlencode({"search_query": f"all:{query}", "start": 0, "max_results": max_results})
+    url = f"https://export.arxiv.org/api/query?{params}"
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        xml_data = resp.read().decode("utf-8")
+    root = ET.fromstring(xml_data)
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    results = []
+    for entry in root.findall("a:entry", ns):
+        title = " ".join((entry.findtext("a:title", "", ns) or "").split())
+        authors = ", ".join(
+            a.findtext("a:name", "", ns) for a in entry.findall("a:author", ns)[:5]
+        ) or "Unknown"
+        published = entry.findtext("a:published", "", ns)
+        year = int(published[:4]) if len(published) >= 4 and published[:4].isdigit() else None
+        arxiv_url = entry.findtext("a:id", "", ns)
+        results.append({
+            "title": title or "Untitled",
+            "authors": authors,
+            "year": year,
+            "venue": "arXiv",
+            "doi": None,
+            "url": arxiv_url,
+            "source_type": "paper",
+            "access_scope": "abstract_only",
+            "notes": "arXiv open-access preprint"
+        })
+    return results
+
+
 def next_source_id(conn: sqlite3.Connection) -> str:
     cur = conn.execute("SELECT source_id FROM sources ORDER BY source_id DESC LIMIT 1")
     row = cur.fetchone()
     if not row:
         return "SRC-0001"
-    num = int(row[0].split("-")[1]) + 1
+    # Handle only numeric SRC-NNNN ids
+    cur_all = conn.execute("SELECT source_id FROM sources WHERE source_id GLOB 'SRC-[0-9][0-9][0-9][0-9]' ORDER BY source_id DESC LIMIT 1").fetchone()
+    if not cur_all:
+        return "SRC-0001"
+    num = int(cur_all[0].split("-")[1]) + 1
     return f"SRC-{num:04d}"
 
 
@@ -99,21 +136,34 @@ def run_search(query: str, purpose: str, language: str = "en", limit: int = 5, d
     conn = sqlite3.connect(DB_PATH)
     conn.execute("PRAGMA foreign_keys = ON")
     used_db = db
-    try:
-        if db == "openalex":
-            items = fetch_openalex(query, per_page=limit)
-        else:
-            items = fetch_crossref(query, rows=limit)
-    except Exception as exc:
+    items = None
+    last_exc = None
+    for attempt in range(2):
+        try:
+            if db == "openalex":
+                items = fetch_openalex(query, per_page=limit)
+            elif db == "arxiv":
+                items = fetch_arxiv(query, max_results=limit)
+            else:
+                items = fetch_crossref(query, rows=limit)
+            break
+        except Exception as exc:
+            last_exc = exc
+            if "429" in str(exc) and attempt == 0:
+                time.sleep(2.5)
+                continue
+            break
+
+    if items is None:
         log_id = f"LOG-{datetime.now().strftime('%Y%m%d%H%M%S%f')[:18]}"
         conn.execute(
             """INSERT INTO search_logs (log_id, database_name, language, query, purpose, result_count, notes)
                VALUES (?, ?, ?, ?, ?, 0, ?)""",
-            (log_id, used_db, language, query, purpose, f"API error: {exc}"),
+            (log_id, used_db, language, query, purpose, f"API error: {last_exc}"),
         )
         conn.commit()
         conn.close()
-        print(f"[ERROR] {used_db} query failed: {exc}")
+        print(f"[ERROR] {used_db} query failed: {last_exc}")
         return
 
     selected = 0
@@ -167,6 +217,6 @@ if __name__ == "__main__":
     parser.add_argument("--purpose", default="Literature survey")
     parser.add_argument("--lang", default="en")
     parser.add_argument("--limit", type=int, default=5)
-    parser.add_argument("--db", default="crossref", choices=["crossref", "openalex"])
+    parser.add_argument("--db", default="crossref", choices=["crossref", "openalex", "arxiv"])
     args = parser.parse_args()
     run_search(args.query, args.purpose, args.lang, args.limit, args.db)
