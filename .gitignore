@@ -1,0 +1,7 @@
+# Exclude large raw backups, full-text XML/TXT caches, and raw experimental datasets from Git
+12_DATABASE/backups/
+02_SOURCE_LIBRARY/논문/*.xml
+02_SOURCE_LIBRARY/논문/*.txt
+02_SOURCE_LIBRARY/출처메타데이터/*.xml
+08_EXPERIMENTS/원본데이터/*
+11_AUTOMATION/__pycache__/
