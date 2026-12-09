@@ -1,0 +1,43 @@
+case_id,corpus_type,epistemic_type,tier,record_nature,division_id,source_status,traceable_locator
+COR-A-001,A,D,T2,observed_real,DIV-08,METADATA_VERIFIED,"The General (1926), railroad tie/cannonball scene (archive.org)"
+COR-A-002,A,G,T2,historical_record,DIV-08,METADATA_VERIFIED,General genre: Korean Madanggeuk/Pansori satire (needs specific scene)
+COR-A-003,A,D,T3,historical_record,DIV-08,FULLTEXT_ACQUIRED,Twain_pg3176.txt lines 4605-4612 (Project Gutenberg #3176)
+COR-A-004,A,D,T3,historical_record,DIV-10,METADATA_VERIFIED,"김유정 「동백꽃」(1936, 『조광』) 감자 거절 및 결말부 장면"
+COR-A-005,A,D,T2,observed_real,DIV-08,METADATA_VERIFIED,"Mr. Bean (1990) Episode 1, Exam Hall sequence"
+COR-A-006,A,D,T2,observed_real,DIV-08,METADATA_VERIFIED,"Shaolin Soccer (2001), daily life kung fu montage"
+COR-A-007,A,D,T3,historical_record,DIV-10,FULLTEXT_ACQUIRED,Wilde_pg844.txt lines 1022-1034 (Project Gutenberg #844)
+COR-A-008,A,D,T3,historical_record,DIV-10,FULLTEXT_ACQUIRED,Shakespeare_pg1526.txt lines 2104-2111 (Project Gutenberg #1526)
+COR-A-009,A,D,T3,historical_record,DIV-10,FULLTEXT_ACQUIRED,Moliere_pg2027.txt lines 535-545 (Project Gutenberg #2027)
+COR-A-010,A,D,T3,historical_record,DIV-10,FULLTEXT_ACQUIRED,Jerome_pg308.txt lines 139-147 (Project Gutenberg #308)
+COR-B-001,B,G,T2,historical_record,DIV-06,METADATA_VERIFIED,General topic: Roman rhetorical humor norms (needs specific Cicero passage)
+COR-B-002,B,C,T2,historical_record,DIV-06,METADATA_VERIFIED,"Philogelos (4th-5th c. CE), Scholastikos joke #2"
+COR-C-001,C,B,T2,observed_real,DIV-02,METADATA_VERIFIED,Davila Ross et al. (2009) Curr Biol 19(13):1106-1111
+COR-C-002,C,B,T2,direct_experiment,DIV-02,METADATA_VERIFIED,Burgdorf & Panksepp (2005) Behav Genet 35:67-72
+COR-C-003,C,B,T2,observed_real,DIV-02,METADATA_VERIFIED,Bekoff (1974) BioScience 24(4):225-230
+COR-C-004,C,B,T2,direct_experiment,DIV-02,METADATA_VERIFIED,Schwing et al. (2017) Curr Biol 27(6):R213-R214
+COR-C-005,C,B,T3,direct_experiment,DIV-02,EVIDENCE_EXTRACTED,"PMC7533284 Fig. 1B-1E (n=16, t15=4.753, r=0.8911)"
+COR-C-006,C,B,T3,observed_real,DIV-02,EVIDENCE_EXTRACTED,"PMC10864999 Table 1-2 & Fig. 1-4 (75h video, n=142 events)"
+COR-C-007,C,A,T3,observed_real,DIV-02,EVIDENCE_EXTRACTED,"rspb20232345_si_003.xlsx Row 2 (Event=1.1, Clip=Aisha_ObsOra_2018_01_06_b_C1)"
+COR-C-008,C,A,T3,observed_real,DIV-02,EVIDENCE_EXTRACTED,"rspb20232345_si_003.xlsx Row 5 (Event=7.2, Clip=Azibo_ObsChimp_2017_08_01_b_C1)"
+COR-C-009,C,A,T3,observed_real,DIV-02,EVIDENCE_EXTRACTED,rspb20232345_si_003.xlsx Event 4.2
+COR-C-010,C,A,T3,observed_real,DIV-02,EVIDENCE_EXTRACTED,rspb20232345_si_003.xlsx Event 10.1.
+COR-C-011,C,A,T3,observed_real,DIV-02,EVIDENCE_EXTRACTED,rspb20232345_si_003.xlsx Event 12.1
+COR-C-012,C,B,T3,direct_experiment,DIV-02,EVIDENCE_EXTRACTED,"PMC13756053 Fig. 2-4 (2 cohorts, pooled N=112, 1247 response calls)"
+COR-D-001,D,E,T2,direct_experiment,DIV-05,FULLTEXT_ACQUIRED,GELOTOLOGY LAB Korean homophone ('배') translation stimulus
+COR-D-002,D,E,T2,direct_experiment,DIV-05,EVIDENCE_EXTRACTED,P07_다국어_5단계번역_파일럿.md (Table row 2)
+COR-E-001,E,B,T2,direct_experiment,DIV-11,METADATA_VERIFIED,McGraw & Warren (2010) Psychol Sci 21(8):1141-1149
+COR-E-002,E,G,T2,observed_real,DIV-11,FULLTEXT_ACQUIRED,General phenomenological counterexample template (needs timestamped log)
+COR-E-003,E,G,T2,observed_real,DIV-11,FULLTEXT_ACQUIRED,General phenomenological boundary template: Black humor ambivalence
+COR-E-004,E,B,T3,observed_real,DIV-11,EVIDENCE_EXTRACTED,PMC13739008 Table 2-3 (N=788)
+COR-F-001,F,B,T2,observed_real,DIV-07,METADATA_VERIFIED,"Provine (1993) Ethology 95(4):291-298 (n=1,200 episodes aggregate)"
+COR-F-002,F,G,T2,observed_real,DIV-07,FULLTEXT_ACQUIRED,General social phenomenon: Asymmetric power workplace laughter
+COR-F-003,F,B,T3,observed_real,DIV-07,EVIDENCE_EXTRACTED,"PMC13811938 Table 1-5 (N=302, 2-wave survey)"
+COR-F-004,F,B,T3,observed_real,DIV-09,EVIDENCE_EXTRACTED,"PMC11576105 Section 2, Listening Exp 1 (n=201), Listening Exp 2 (n=210)"
+COR-G-001,G,G,T2,observed_real,DIV-04,METADATA_VERIFIED,General developmental phenomenon: Infant peek-a-boo
+COR-H-001,H,G,T2,observed_real,DIV-11,METADATA_VERIFIED,General clinical condition: PBA (needs specific patient case report)
+COR-H-002,H,A,T3,observed_real,DIV-11,EVIDENCE_EXTRACTED,PMC13846024 Section 2 Case Presentation & Table 1
+COR-I-001,I,D,T2,observed_real,DIV-10,METADATA_VERIFIED,"Modern Times (1936), assembly line nut-tightening scene (archive.org)"
+COR-J-001,J,G,T2,observed_real,DIV-08,FULLTEXT_ACQUIRED,General digital phenomenon: Meme context collapse (needs specific meme URL)
+COR-K-001,K,F,T2,ai_generated,DIV-12,FULLTEXT_ACQUIRED,GELOTOLOGY LAB LLM cliché joke output
+COR-K-002,K,B,T3,direct_experiment,DIV-12,EVIDENCE_EXTRACTED,"PMC13837992 Table 1-2 & Fig. 2-4 (N=57, 90 puns)"
+COR-L-001,L,E,T2,direct_experiment,DIV-05,FULLTEXT_ACQUIRED,GELOTOLOGY LAB 5-stage translation pilot stimulus
