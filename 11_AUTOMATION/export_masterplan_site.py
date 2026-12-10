@@ -100,6 +100,8 @@ def main() -> None:
         "actors": fetch_all(conn, "SELECT * FROM actors ORDER BY actor_id"),
         "filled_slots": fetch_all(conn, "SELECT cs.*, a.name AS actor_name, a.notes AS actor_notes FROM creator_slots cs LEFT JOIN actors a ON cs.actor_id = a.actor_id WHERE cs.status != 'EMPTY' ORDER BY cs.language_code, cs.decade, cs.slot_num"),
         "extracted_papers": fetch_all(conn, "SELECT source_id, title, authors, year, venue, doi, url, source_status, abstract_text FROM sources WHERE source_status = 'EVIDENCE_EXTRACTED' ORDER BY year DESC, source_id"),
+        "academic_benchmarks_18": fetch_all(conn, "SELECT * FROM academic_benchmarks_18 ORDER BY benchmark_id"),
+        "pattern_combinations_5": fetch_all(conn, "SELECT * FROM pattern_combinations_5 ORDER BY combo_id"),
         "tasks": fetch_all(conn, "SELECT * FROM research_tasks ORDER BY priority, task_id"),
         "audits": fetch_all(conn, "SELECT * FROM audit_history ORDER BY audited_at DESC LIMIT 30"),
         "reports": {
