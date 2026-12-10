@@ -53,26 +53,40 @@
       display: flex; flex-direction: column; width: 100%; height: 100dvh; overflow: hidden;
     }
 
-    /* Top Bar */
+    /* Top Bar — Clean Kindle/Ridibooks/Go7 Minimal Chrome (Zero Scrollbar) */
     .topbar {
       flex: 0 0 auto; background: var(--paper); border-bottom: 1px solid var(--border);
-      padding: 7px 12px; font-family: var(--font-sans);
+      padding: 6px 10px; font-family: var(--font-sans);
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      z-index: 30;
+      z-index: 30; position: relative;
     }
-    .top-left, .top-right { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto; }
+    .top-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .top-right { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
     .book-title {
-      font-family: var(--font-serif); font-weight: 800; font-size: 0.92rem;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px;
+      font-family: var(--font-serif); font-weight: 700; font-size: 0.9rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .tbtn {
       min-height: 36px; padding: 5px 10px; border-radius: 7px;
       border: 1px solid var(--border); background: var(--paper); color: var(--text);
-      font-size: 0.78rem; font-weight: 700; cursor: pointer; text-decoration: none;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; text-decoration: none;
       display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
     .tbtn.active, .tbtn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
     [data-theme="eink"] .tbtn.active, [data-theme="eink"] .tbtn-accent { background: #000; color: #fff; border-color: #000; }
+
+    /* Clean Display Settings Popover (Aa) */
+    .settings-pop {
+      display: none; position: fixed; top: 52px; right: 10px; width: min(310px, 92vw);
+      background: var(--paper); border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; z-index: 80; font-family: var(--font-sans);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+    }
+    .settings-pop.open { display: block; }
+    .set-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .set-row:last-child { margin-bottom: 0; }
+    .set-lbl { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+    .set-group { display: flex; gap: 5px; flex-wrap: wrap; }
 
     /* Zero-Scroll Paginated Stage */
     .stage-wrap {
@@ -236,26 +250,44 @@
 </head>
 <body>
 <div class="app">
-  <!-- TOP BAR -->
+  <!-- TOP BAR (Clean Zero-Overflow Mobile/Go7/Fold6 Header) -->
   <header class="topbar">
     <div class="top-left">
-      <button id="openDrawerBtn" class="tbtn tbtn-accent">☰ 목차 · 북마크</button>
+      <button id="openDrawerBtn" class="tbtn tbtn-accent" aria-label="목차 및 북마크">☰</button>
       <span id="topTitle" class="book-title">웃음의 뇌, 이야기의 해부학</span>
     </div>
     <div class="top-right">
-      <button id="bookmarkBtn" class="tbtn" title="현재 페이지 북마크">🔖 책갈피</button>
-      <button id="fsDown" class="tbtn">A-</button>
-      <button id="fsUp" class="tbtn">A+</button>
-      <button id="spreadBtn" class="tbtn" title="폴드6 펼침 2쪽 보기">📖 2쪽</button>
-      <button id="einkBtn" class="tbtn" title="오닉스 Go 7 E-Ink 모드">📄 Go7</button>
+      <button id="bookmarkBtn" class="tbtn" title="현재 페이지 북마크">🔖</button>
+      <button id="settingsBtn" class="tbtn" title="글자 크기 · Go7 E-Ink · 폴드6 2쪽 설정">Aa</button>
+    </div>
+  </header>
+
+  <!-- DISPLAY SETTINGS POPOVER -->
+  <div class="settings-pop" id="settingsPop">
+    <div class="set-row">
+      <span class="set-lbl">글자 크기</span>
+      <div class="set-group">
+        <button id="fsDown" class="tbtn">A-</button>
+        <button id="fsUp" class="tbtn">A+</button>
+      </div>
+    </div>
+    <div class="set-row">
+      <span class="set-lbl">화면 모드</span>
+      <div class="set-group">
+        <button id="spreadBtn" class="tbtn">📖 폴드6 2쪽</button>
+        <button id="einkBtn" class="tbtn">📄 Go7 E-Ink</button>
+      </div>
+    </div>
+    <div class="set-row">
+      <span class="set-lbl">테마</span>
       <select id="themeSel" class="tbtn" aria-label="테마">
         <option value="light">☀️ 종이</option>
         <option value="sepia">📜 세피아</option>
         <option value="dark">🌙 다크</option>
-        <option value="eink">📄 E-Ink</option>
+        <option value="eink">📄 E-Ink 고대비</option>
       </select>
     </div>
-  </header>
+  </div>
 
   <!-- PAGINATED BOOK STAGE (ZERO SCROLL) -->
   <main class="stage-wrap">
@@ -566,6 +598,31 @@ function getItemIndex() {
   return ALL_ITEMS.findIndex(x => x.id === currentItemId);
 }
 
+function renderBlock(raw) {
+  const s = String(raw ?? '').trim();
+  if (!s) return '';
+  if (s.startsWith('## ')) {
+    return `<h2>${esc(s.slice(3))}</h2>`;
+  }
+  if (s.startsWith('> ')) {
+    const inner = esc(s.slice(2)).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    return `<div class="case-box">${inner}</div>`;
+  }
+  const inner = esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  return `<p>${inner}</p>`;
+}
+
+const settingsPop = document.getElementById('settingsPop');
+document.getElementById('settingsBtn').onclick = e => {
+  e.stopPropagation();
+  settingsPop.classList.toggle('open');
+};
+document.addEventListener('click', e => {
+  if (!settingsPop.contains(e.target) && e.target.id !== 'settingsBtn') {
+    settingsPop.classList.remove('open');
+  }
+});
+
 function openItem(id, targetPage = 0, recordHistory = true) {
   const item = ALL_ITEMS.find(x => x.id === id) || ALL_ITEMS[0];
   if (recordHistory && currentItemId && item.id !== currentItemId) {
@@ -580,7 +637,7 @@ function openItem(id, targetPage = 0, recordHistory = true) {
     pageTrack.innerHTML = `<div class="ch-kicker">${esc(item.kicker)}</div><h1>${esc(item.title)}</h1><p class="ch-lead">${esc(item.lead || '')}</p>${item.html}`;
   } else {
     const imgHtml = item.image ? `<figure><img src="${esc(item.image)}" alt="${esc(item.title)}"/><figcaption>${esc(item.image_cap || item.title)}</figcaption></figure>` : '';
-    const paras = (item.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('');
+    const paras = (item.paragraphs || []).map(renderBlock).join('');
     const yt = item.youtube_url ? `<div class="yt-card"><a class="yt-link" href="${esc(item.youtube_url)}" target="_blank" rel="noopener">▶ 유튜브에서 실제 장면 보기</a></div>` : '';
     const link = item.url && !item.youtube_url ? `<div class="yt-card"><a class="yt-link" href="${esc(item.url)}" target="_blank" rel="noopener">📄 원문 논문 열기 (${esc(item.doi || item.id)})</a></div>` : '';
     pageTrack.innerHTML = `<div class="ch-kicker">${esc(item.kicker || item.cat)}</div><h1>${esc(item.title)}</h1>${item.lead ? `<p class="ch-lead">${esc(item.lead)}</p>` : ''}${imgHtml}${paras}${yt}${link}`;
@@ -656,7 +713,7 @@ function updateBookmarkBtnState() {
   const on = isCurrentBookmarked();
   const btn = document.getElementById('bookmarkBtn');
   btn.classList.toggle('active', on);
-  btn.textContent = on ? '🔖 저장됨' : '🔖 책갈피';
+  btn.textContent = on ? '🔖✓' : '🔖';
 }
 document.getElementById('bookmarkBtn').onclick = () => {
   const bms = getBookmarks();
