@@ -296,16 +296,16 @@
 </aside>
 
 <script>
-// 12 Featured Illustrated Narrative Chapters (Oliver Sacks / Hallowell / Ratey Style)
+// 12 Featured Illustrated Narrative Chapters
 const FEATURED_BOOK = [
   {
-    id: "FEAT-01", cat: "대표 12장", kicker: "Chapter 01 · 임상 신경과학 (Oliver Sacks Style)",
+    id: "FEAT-01", cat: "대표 12장", kicker: "Chapter 01 · 임상 신경과학",
     title: "재미없는데 2분간 웃어버린 남자",
     lead: "웃음은 정말 '즐거움의 결과'일까? 뇌졸중 전조와 소아 뇌전증 병실에서 마주친 사람들은 우리 상식의 가장 단단한 벽을 조용히 무너뜨린다.",
     html: `
       <figure><img src="./assets/sacks_brain_laughter.jpg" alt="뇌와 웃음 신경 회로"/><figcaption>그림 1. 웃음은 전전두엽(인지 평가)·변연계(정서)·뇌간 및 안면신경(운동 출력)이 독립적으로 맞물리는 이중 경로 현상이다.</figcaption></figure>
       <p>59세의 한 남성이 신경과 진료실에 들어왔을 때, 그가 호소한 증상은 언뜻 들으면 기이한 농담 같았다. 아무도 웃긴 말을 하지 않았고, 본인 역시 조금도 즐겁지 않은데, 갑자기 호흡이 가빠지더니 거친 콧소리가 섞인 웃음이 약 2분 동안 멈추지 않고 터져 나온다는 것이었다. (Dulamea et al., 2015, <code>PMC4603769</code> / <code>COR-H-003</code>)</p>
-      <p>올리버 색스가 진료실에서 수많은 환자의 이상 행동 속에서 인간 뇌의 숨겨진 설계도를 읽어냈듯, 이 남성의 '재미없는 웃음'은 우리에게 결정적인 진실을 알려준다. 검사 결과, 그의 웃음은 유머 감각이 아니라 <strong>일과성 허혈발작(TIA)의 전구 증상</strong>이었다. 대뇌 피질과 뇌간을 잇는 억제 회로에 일시적으로 혈류가 막히자, 뇌간에 대기하고 있던 '웃음 운동 프로그램'이 주인의 허락도 없이 혼자 발사되어 버린 것이다.</p>
+      <p>진료실에서 만나는 기이한 증상들은 종종 건강한 뇌가 평소에 어떻게 작동하는지 가장 선명하게 비춰주는 창문이 된다. 이 남성의 '재미없는 웃음' 역시 우리에게 결정적인 진실을 들려준다. 검사 결과, 그의 웃음은 유머 감각이 아니라 <strong>일과성 허혈발작(TIA)의 전구 증상</strong>이었다. 대뇌 피질과 뇌간을 잇는 억제 회로에 일시적으로 혈류가 막히자, 뇌간에 대기하고 있던 '웃음 운동 프로그램'이 주인의 허락도 없이 혼자 발사되어 버린 것이다.</p>
       <h2>뇌의 두 갈래 길: "웃기다"와 "웃음이 난다"는 다르다</h2>
       <p>우리는 보통 <em>유머를 이해한다 → 재미를 느낀다 → 그래서 웃는다</em>는 일직선을 믿는다. 하지만 2023년 보고된 젊은 환자는 뇌 속의 작은 양성 종양(신경교종, <code>PMC10285542</code> / <code>COR-H-004</code>) 때문에 하루에도 수차례 웃음 발작을 겪었고, 종양을 절제하자마자 3년 넘게 발작이 완전히 사라졌다. 2025년 엔젤만 증후군 연구(<code>PMC11872623</code> / <code>COR-H-006</code>)는 웃음이 오히려 실신(gelastic syncope)을 유발할 수 있음을 증명했다.</p>
       <p>반대의 해리도 매일 일어난다. 밤늦게 기가 막힌 풍자 글을 읽으며 속으로 감탄하지만 얼굴에는 미소 하나 짓지 않는 순간. 유머 인지와 재미는 100% 작동했지만, 웃음 출력은 0%다. 웃음학의 제1원칙은 여기서 시작한다: <strong>웃음(행동)과 유머(인지)는 뇌에서 서로 분리 가능한 두 회로다(HY-001).</strong></p>
@@ -321,12 +321,12 @@ const FEATURED_BOOK = [
       <p>1869년 이탈리아를 여행하던 마크 트웨인은 온갖 유적지를 과장되게 자랑하는 가이드들을 골탕 먹일 무기를 발명했다. 가이드가 고대 조각상이나 콜럼버스의 업적을 열정적으로 떠들고 나면, 트웨인과 친구들은 곧바로 농담을 던지지 않았다. 대신 <em>"5분, 10분, 15분 — 버틸 수 있는 한 최대한 오래"</em> 멍하니 침묵하며 쳐다보다가, 세상에서 가장 순진하고 더듬거리는 목소리로 딱 한 마디를 물었다.</p>
       <p><strong>"저… 그 사람 죽었나요?(Is—is he dead?)"</strong> (<code>Twain_pg3176.txt</code> 8347·8436행 / <code>COR-A-012</code>)</p>
       <h2>무표정(Deadpan)이 뇌의 예측 오차를 키우는 법</h2>
-      <p>존 레이티가 강조하듯 인간의 뇌는 <strong>'예측 기계'</strong>다. 15분 침묵 동안 뇌는 "이제 감탄사가 나오겠지"라는 텐션을 끝까지 끌어올린다. 바로 그 정점에서 300년 전 위인에게 "죽었나요?"라고 묻는 순간, 예측 오차가 폭발한다. 1928년 〈스팀보트 빌 주니어〉에서 2톤짜리 집 앞면이 쏟아져 내리는 찰나 창문 구멍을 통과하고도 돌부처처럼 서 있는 버스터 키튼(<code>COR-A-014</code>), 느린 호흡과 침묵 끝에 반어를 던지는 최양락(<code>COR-A-017</code>) 모두 같은 원리다.</p>
+      <p>우리의 뇌는 쉬지 않고 다음 순간을 미리 점치는 <strong>'예측 기계'</strong>다. 15분 침묵 동안 뇌는 "이제 감탄사가 나오겠지"라는 텐션을 끝까지 끌어올린다. 바로 그 정점에서 300년 전 위인에게 "죽었나요?"라고 묻는 순간, 예측 오차가 폭발한다. 1928년 〈스팀보트 빌 주니어〉에서 2톤짜리 집 앞면이 쏟아져 내리는 찰나 창문 구멍을 통과하고도 돌부처처럼 서 있는 버스터 키튼(<code>COR-A-014</code>), 느린 호흡과 침묵 끝에 반어를 던지는 최양락(<code>COR-A-017</code>) 모두 같은 원리다.</p>
       <div class="yt-card"><h4>🎬 유튜브 바로보기</h4><a class="yt-link" href="https://www.youtube.com/results?search_query=Buster+Keaton+Steamboat+Bill+Jr+house+falling" target="_blank" rel="noopener">▶ 버스터 키튼 집 붕괴 장면</a> <a class="yt-link" href="https://www.youtube.com/results?search_query=%EC%B5%9C%EC%96%91%EB%9D%BD+%EC%95%8C%EA%B9%8C%EA%B8%B0" target="_blank" rel="noopener">▶ 최양락 알까기</a></div>
     `
   },
   {
-    id: "FEAT-03", cat: "대표 12장", kicker: "Chapter 03 · 진화와 뇌의 기원 (John Ratey Style)",
+    id: "FEAT-03", cat: "대표 12장", kicker: "Chapter 03 · 진화와 뇌의 기원",
     title: "침팬지 아지보가 형의 등을 찌르고 눈을 쳐다본 이유",
     lead: "동물원 관찰 기록 142건과 실험실 쥐의 초음파 녹음기는 웃음의 뿌리가 언어보다 수천만 년 먼저 시작되었음을 증언한다.",
     html: `
@@ -337,11 +337,11 @@ const FEATURED_BOOK = [
     `
   },
   {
-    id: "FEAT-04", cat: "대표 12장", kicker: "Chapter 04 · 현대 사람 & 유튜브 사례 (Hallowell & Ratey Style)",
+    id: "FEAT-04", cat: "대표 12장", kicker: "Chapter 04 · 현대 사람 & 유튜브 사례",
     title: "유튜브 시대, 왜 우리는 '장기연애'와 '문쌤'에 무너지는가",
     lead: "화려한 세트도 억지 펀치라인도 없다. 스마트폰 화면 속 현대 코미디언들이 인간의 뇌를 단 10초 만에 무장해제시키는 실제 사람 사례들.",
     html: `
-      <p>에드워드 할로웰이 늘 강조하듯 사람은 <strong>"나만 그런 게 아니었구나!"</strong>라고 느끼는 순간 가장 따뜻한 안도감을 얻는다. 오늘날 유튜브 코미디의 명장면들은 우리 일상의 너무나 사소하고 부끄러운 미세 습관을 현미경처럼 확대해 보여준다.</p>
+      <p>사람은 누구나 <strong>"아, 나만 이렇게 이상한 게 아니었구나!"</strong> 하고 무릎을 치는 순간 가장 깊고 따뜻한 안도감을 얻는다. 오늘날 유튜브 코미디의 명장면들은 우리 일상의 너무나 사소하고 부끄러운 미세 습관을 현미경처럼 확대해 보여준다.</p>
       <div class="yt-card"><h4>숏박스 〈장기연애〉 (COR-A-024)</h4>11년 차 커플의 무심한 말투·생활 습관을 소름 돋게 복제해 '인식의 전율'과 웃음을 동시에 유발한다.<br/><a class="yt-link" href="https://www.youtube.com/results?search_query=%EC%88%8F%EB%B0%95%EC%8A%A4+%EC%9E%A5%EA%B8%B0%EC%97%B0%EC%95%A0" target="_blank" rel="noopener">▶ 유튜브에서 보기</a></div>
       <div class="yt-card"><h4>빠더너스 문상훈 〈일타강사 문쌤〉 (COR-A-025)</h4>극도로 정중한 학원 강사 말투가 분필 소리에 0.5초 만에 분노로 폭발했다가 다시 미소로 복귀하는 정서 급전환.<br/><a class="yt-link" href="https://www.youtube.com/results?search_query=%EB%B9%A0%EB%8D%94%EB%84%88%EC%8A%A4+%EB%AC%B8%EC%8C%A4+%ED%95%9C%EA%B5%AD%EC%A7%80%EB%A6%AC" target="_blank" rel="noopener">▶ 유튜브에서 보기</a></div>
       <div class="yt-card"><h4>피식대학 〈한사랑산악회〉 (COR-A-026)</h4>5060 중년 세대의 언어 습관을 조롱 대신 애정 어린 해학(<code>CON-006</code>)으로 재현해 세대 공감을 끌어낸다.<br/><a class="yt-link" href="https://www.youtube.com/results?search_query=%ED%94%BC%EC%8B%9D%EB%8C%80%ED%95%99+%ED%95%9C%EC%82%AC%EB%9E%91%EC%82%B0%EC%95%85%ED%9A%8C" target="_blank" rel="noopener">▶ 유튜브에서 보기</a></div>
@@ -361,7 +361,7 @@ const FEATURED_BOOK = [
     `
   },
   {
-    id: "FEAT-06", cat: "대표 12장", kicker: "Chapter 06 · 따뜻한 임상 심리학 (Edward Hallowell Style)",
+    id: "FEAT-06", cat: "대표 12장", kicker: "Chapter 06 · 따뜻한 임상 심리학",
     title: "웃음을 두려워하는 뇌",
     lead: "어떤 이에게 웃음은 가장 따뜻한 포옹이지만, 어떤 이에게는 온몸이 굳어지는 공포다.",
     html: `
@@ -400,7 +400,7 @@ const FEATURED_BOOK = [
     `
   },
   {
-    id: "FEAT-10", cat: "대표 12장", kicker: "Chapter 10 · 일상의 뇌과학과 사회적 접착제 (Hallowell Style)",
+    id: "FEAT-10", cat: "대표 12장", kicker: "Chapter 10 · 일상의 뇌과학과 사회적 접착제",
     title: "농담 없는 웃음 — 평범한 하루를 버티게 하는 접착제",
     lead: "하루 동안 우리가 터뜨리는 웃음 열 번 중 여덟 번은 농담 때문이 아니다.",
     html: `
@@ -422,7 +422,7 @@ const FEATURED_BOOK = [
     title: "웃음을 연구하는 사람의 노트",
     lead: "좌측 상단 '☰ 목차 · 북마크'를 열면 12권 180장, 사람 사례 100편, 20개념, 34이론, 26가설, 17논문, 36분과, 그리고 650/650 세계 유머 인물 662명 전부를 이북 페이지로 읽고 북마크할 수 있습니다.",
     html: `
-      <p>올리버 색스는 "질병을 연구하는 것이 아니라, 그 질병을 겪고 있는 한 사람을 연구한다"고 말했다. 우리가 36개 분과를 세우고 650인의 세계 유머 인물 지도를 완성한 이유 역시 결국 인간이 왜 웃고 어떻게 서로를 살리는지 내 눈으로 직접 이해하기 위해서다.</p>
+      <p>결국 우리가 들여다보는 것은 차가운 통계 숫자가 아니라, 지금 이 순간에도 웃고 울고 흔들리는 살아 있는 한 사람이다. 우리가 36개 분과를 세우고 650인의 세계 유머 인물 지도를 완성한 이유 역시 결국 인간이 왜 웃고 어떻게 서로를 살리는지 내 눈으로 직접 이해하기 위해서다.</p>
       <div class="case-box"><h4>📖 오닉스 Go 7 · 폴드 6 이북 리더 사용 팁</h4>• <strong>페이지 넘기기</strong>: 화면 좌/우 가장자리 터치, 좌우 스와이프, 또는 <strong>Go 7 물리 페이지 버튼(볼륨/화살표 키)</strong> 그대로 사용 가능!<br/>• <strong>폴드 6 펼침</strong>: 상단 <code>📖 2쪽</code> 버튼으로 종이책 2단 펼침 전환.<br/>• <strong>북마크 &amp; 메모</strong>: 읽던 쪽에서 <code>🔖 책갈피</code> 탭 한 번이면 정확한 장·페이지가 저장되고, <code>☰ 목차 · 북마크</code>에서 언제든 바로 점프합니다.</div>
     `
   }
