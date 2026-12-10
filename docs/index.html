@@ -287,7 +287,7 @@
     <button id="closeDrawerBtn" class="tbtn">✕ 닫기</button>
   </div>
   <div class="drawer-tabs">
-    <button class="dtab active" data-dtab="toc">목차 (425편)</button>
+    <button class="dtab active" data-dtab="toc">목차 (485편)</button>
     <button class="dtab" data-dtab="bookmarks">🔖 북마크</button>
     <button class="dtab" data-dtab="notes">📝 독서 메모</button>
     <button class="dtab" data-dtab="links">🔗 전체 DB</button>
@@ -631,7 +631,7 @@ document.querySelectorAll('.dtab').forEach(btn => btn.onclick = () => {
 function renderDrawer() {
   const body = document.getElementById('drawerBody');
   if (currentDrawerTab === 'toc') {
-    const cats = ['대표 12장', '12권 180장', '사람·유튜브 100편', '20 개념', '34 이론·26 가설', '17 논문', '36 분과'];
+    const cats = ['대표 12장', '12권 180장', '사람·유튜브 150편', '20 개념', '34 이론·26 가설', '27 논문', '36 분과'];
     body.innerHTML = `<div class="cat-pills">${cats.map(c => `<button class="cpill ${c===currentCat?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
       <input id="tocSearch" class="search-box" type="search" placeholder="제목·인물·키워드 검색..." />
       <div id="tocList"></div>`;
@@ -720,11 +720,11 @@ fetch('./data/stories.json').then(r => r.json()).then(s => {
   STORIES = s;
   const extras = [
     ...s.chapters_180.map(c => ({ id: c.chapter_id, cat: '12권 180장', kicker: `제${c.volume_num}권 〈${c.volume_title}〉 · ${c.chapter_num}장`, title: c.title, lead: c.core_question, paragraphs: c.paragraphs })),
-    ...s.cases.map(c => ({ id: c.id, cat: '사람·유튜브 100편', kicker: `${c.id} · ${c.kicker}`, title: c.title, paragraphs: c.paragraphs, youtube_url: c.youtube_url })),
+    ...s.cases.map(c => ({ id: c.id, cat: '사람·유튜브 150편', kicker: `${c.id} · ${c.kicker}`, title: c.title, paragraphs: c.paragraphs, youtube_url: c.youtube_url })),
     ...s.concepts.map(c => ({ id: c.id, cat: '20 개념', kicker: c.kicker, title: c.title, paragraphs: c.paragraphs })),
     ...s.theories.map(c => ({ id: c.id, cat: '34 이론·26 가설', kicker: c.kicker, title: c.title, paragraphs: c.paragraphs })),
     ...s.hypotheses.map(c => ({ id: c.id, cat: '34 이론·26 가설', kicker: c.kicker, title: c.title, paragraphs: c.paragraphs })),
-    ...s.papers.map(c => ({ id: c.id, cat: '17 논문', kicker: c.kicker, title: c.title, paragraphs: c.paragraphs, url: c.url, doi: c.doi })),
+    ...s.papers.map(c => ({ id: c.id, cat: '27 논문', kicker: c.kicker, title: c.title, paragraphs: c.paragraphs, url: c.url, doi: c.doi })),
     ...s.fields.map(c => ({ id: c.id, cat: '36 분과', kicker: c.kicker, title: c.title, paragraphs: c.paragraphs })),
   ];
   ALL_ITEMS = [...FEATURED_BOOK, ...extras];
