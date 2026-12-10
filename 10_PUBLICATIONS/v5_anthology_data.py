@@ -702,5 +702,7 @@ DIRECT_EXPERIMENTS = [
 ]
 
 from v5_vol1_chapters import VOL1_CHAPTERS
+from v5_vol10_chapters import VOL10_CHAPTERS
 CHAPTERS_CONTENT.update(VOL1_CHAPTERS)
+CHAPTERS_CONTENT.update(VOL10_CHAPTERS)
 

@@ -582,3 +582,7 @@ CREATOR_COMPARISONS = [
         "linked_cases": ["COR-A-006", "COR-A-004"],
     },
 ]
+
+from v5_creators_extra import EXTRA_CREATOR_PROFILES
+CREATOR_PROFILES.extend(EXTRA_CREATOR_PROFILES)
+
