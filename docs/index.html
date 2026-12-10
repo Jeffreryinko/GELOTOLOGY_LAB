@@ -423,6 +423,31 @@ function renderAnatomy(focusId) {
           <p><strong>학술 이론:</strong> ${active.theories}</p>
           <p><strong>실패 조건:</strong> ${active.fail_conditions}</p>
           <div class="spoiler-box"><strong>창작 실습:</strong> ${active.practice}</div>
+
+          ${(() => {
+            const det = (DATA.case_details || {})[active.id];
+            const uhn = det && det.uhn ? det.uhn : [];
+            if (!uhn.length) return '';
+            return `
+              <div style="margin-top:16px">
+                <button class="btn-ghost" onclick="document.getElementById('uhn-18-box').classList.toggle('hidden')">5단계. UHN 18축 학술 정밀 해부표 보기/접기 (${uhn.length}축) ↓</button>
+                <div id="uhn-18-box" class="hidden" style="margin-top:12px;overflow-x:auto">
+                  <table style="width:100%;border-collapse:collapse;font-size:0.84rem">
+                    <thead><tr style="border-bottom:2px solid var(--border);text-align:left">
+                      <th style="padding:6px">축</th><th style="padding:6px">항목</th><th style="padding:6px">근거 상태</th><th style="padding:6px">분석 내용</th>
+                    </tr></thead>
+                    <tbody>
+                      ${uhn.map(u => `<tr style="border-bottom:1px solid var(--border)">
+                        <td style="padding:6px;white-space:nowrap;font-weight:700">${u.axis_code}</td>
+                        <td style="padding:6px;white-space:nowrap">${u.axis_name || ''}</td>
+                        <td style="padding:6px;white-space:nowrap"><span class="pill">${u.epistemic_status}</span></td>
+                        <td style="padding:6px">${u.value_text || '-'}</td>
+                      </tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>`;
+          })()}
         </div>
       </div>
     </div>`;
@@ -546,18 +571,78 @@ function renderCreators() {
     ${bodyHtml}`;
 }
 
+let _activeWorldCode = null;
+window.openWorldDetail = (code) => { _activeWorldCode = code; renderWorld(); window.scrollTo(0, 0); };
+window.jumpToCreator = (aid) => { _activeCreatorId = aid; go('creators'); };
+
 function renderWorld() {
+  const list = DATA.v5.world_travel || [];
+  const profiles = DATA.v5.creator_profiles || [];
+  if (_activeWorldCode) {
+    const w = list.find(x => x.code === _activeWorldCode);
+    if (w) {
+      document.getElementById('app').innerHTML = `
+        <div class="reading-col" style="max-width:860px">
+          <button class="btn-ghost" onclick="_activeWorldCode=null;renderWorld()" style="margin-bottom:14px">← 세계 웃음 여행 지도로 돌아가기</button>
+          <div class="kicker">${w.code.toUpperCase()} · 연구 상태: ${w.status}</div>
+          <h1 style="font-family:var(--serif);margin:6px 0 8px">${w.region}</h1>
+          <p style="color:var(--muted);margin-bottom:18px"><strong>시대 흐름:</strong> ${w.eras} · <strong>주요 장르:</strong> ${w.genres}</p>
+
+          <div class="feature-card" style="cursor:default;margin-bottom:16px">
+            <h4>1. 언어적 특징과 핵심 맥락</h4>
+            <p>${w.language_features}</p>
+            <p style="font-size:0.88rem;color:var(--accent);margin-top:6px"><strong>연구 노트:</strong> ${w.note}</p>
+
+            <h4 style="margin-top:16px;color:#1b4332">2. 이 언어의 유머 구조적 강점 (Linguistic Strengths)</h4>
+            <ul style="padding-left:18px;margin:6px 0">
+              ${(w.linguistic_strengths || []).map(s => `<li style="margin-bottom:6px">${s}</li>`).join('')}
+            </ul>
+
+            <h4 style="margin-top:16px;color:#9b2c2c">3. 언어별 구조적 한계 능력치 및 취약점 (Linguistic Limits)</h4>
+            <ul style="padding-left:18px;margin:6px 0">
+              ${(w.linguistic_limits || []).map(l => `<li style="margin-bottom:6px">${l}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="spoiler-box" style="margin-bottom:16px">
+            <strong>4. 5단계 번역 생존율 및 손실 프로파일 (직역 · 의역 · 문화 치환 · 구조 재창작 · 비언어)</strong>
+            <p style="margin:6px 0 0">${w.translation_loss_profile || ''}</p>
+          </div>
+
+          <div style="margin-bottom:12px">
+            <strong>이 언어권 대표 창작자 (클릭하여 해부 보기):</strong><br/>
+            <div style="margin-top:6px">
+              ${(w.creators || []).map(aid => {
+                const cp = profiles.find(p => p.actor_id === aid);
+                return `<span class="pill pub" style="cursor:pointer;margin:2px" onclick="jumpToCreator('${aid}')">${cp ? cp.name : aid} ↗</span>`;
+              }).join(' ')}
+            </div>
+          </div>
+
+          <div>
+            <strong>연결된 실제 연구 사례 (클릭하여 해부 보기):</strong><br/>
+            <div style="margin-top:6px">
+              ${(w.cases || []).length
+                ? w.cases.map(cid => `<span class="pill pub" style="cursor:pointer;margin:2px" onclick="openCaseRef('${cid}')">${cid} ↗</span>`).join(' ')
+                : '<span style="color:var(--muted);font-size:0.88rem">1차 장면 사례 수집 대기 중 (인물·언어 구조 분석 선행 완료)</span>'}
+            </div>
+          </div>
+        </div>`;
+      return;
+    }
+  }
+
   document.getElementById('app').innerHTML = `
-    <h2 style="font-family:var(--serif)">05. 세계 웃음 여행 (언어·시대·문화 지도)</h2>
-    <p style="color:var(--muted)">문화적 고정관념을 일반화하지 않으며, 자료가 부족한 지역은 미조사 상태로 솔직하게 표시합니다.</p>
+    <h2 style="font-family:var(--serif)">05. 세계 웃음 여행 (10대 언어권 구조·한계 능력치 지도)</h2>
+    <p style="color:var(--muted)">각 언어권을 클릭하면 <strong>언어 구조적 강점</strong>, <strong>언어별 한계 능력치(어순·성조·경어·번역 손실 임계점)</strong>, 그리고 연결된 창작자·사례를 자세히 읽을 수 있습니다.</p>
     <div class="editorial-grid">
-      ${DATA.v5.world_travel.map(w => `<div class="feature-card" style="cursor:default">
+      ${list.map(w => `<div class="feature-card" onclick="openWorldDetail('${w.code}')">
         <div class="kicker">${w.code} · 상태: ${w.status}</div>
         <h3>${w.region}</h3>
         <p style="margin-bottom:6px"><strong>시대:</strong> ${w.eras}</p>
         <p style="margin-bottom:6px"><strong>언어 특징:</strong> ${w.language_features}</p>
-        <p style="margin-bottom:6px"><strong>주요 장르:</strong> ${w.genres}</p>
-        <p style="font-size:0.82rem;color:var(--accent)">${w.note}</p>
+        <p style="margin-bottom:8px"><strong>한계 요약:</strong> ${(w.linguistic_limits && w.linguistic_limits[0]) || w.note}</p>
+        <div><span class="pill pub">언어 한계치 & 상세 보기 →</span> <span class="pill">사례 ${(w.cases||[]).length}건</span></div>
       </div>`).join('')}
     </div>`;
 }
