@@ -436,6 +436,65 @@ let currentPage = parseInt(localStorage.getItem('gel_ebook_page') || '0', 10) ||
 let totalPages = 1;
 let currentDrawerTab = 'toc';
 let currentCat = '대표 12장';
+const navHistory = [];
+let lastBackExitPrompt = 0;
+
+// Toast for Back-button feedback
+const toastEl = document.createElement('div');
+toastEl.style.cssText = 'position:fixed;bottom:62px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--paper);padding:7px 14px;border-radius:999px;font-family:var(--font-sans);font-size:0.8rem;font-weight:700;z-index:99;opacity:0;pointer-events:none;transition:opacity 0.15s';
+document.body.appendChild(toastEl);
+let toastTimer = null;
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.style.opacity = '0.92';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1500);
+}
+
+// Keep Android / Fold 6 / Boox Go 7 Back gesture inside the E-Book Reader
+try {
+  history.replaceState({ gelRoot: true }, '');
+  history.pushState({ gelTrap: true }, '');
+} catch (_) {}
+
+window.addEventListener('popstate', () => {
+  // 1. If drawer is open, close it first
+  if (drawer.classList.contains('open')) {
+    closeDrawer();
+    history.pushState({ gelTrap: true }, '');
+    return;
+  }
+  // 2. If not on first page of current chapter, go to previous page
+  if (currentPage > 0) {
+    currentPage--;
+    recalcPagination();
+    history.pushState({ gelTrap: true }, '');
+    return;
+  }
+  // 3. If user jumped from another item/chapter, return to it
+  if (navHistory.length > 0) {
+    const prev = navHistory.pop();
+    openItem(prev.itemId, prev.page, false);
+    history.pushState({ gelTrap: true }, '');
+    return;
+  }
+  // 4. If not on very first chapter, go to previous chapter's last page
+  const idx = getItemIndex();
+  if (idx > 0) {
+    openItem(ALL_ITEMS[idx - 1].id, 9999, false);
+    history.pushState({ gelTrap: true }, '');
+    return;
+  }
+  // 5. At the very beginning: require double-back within 1.5s to leave
+  const now = Date.now();
+  if (now - lastBackExitPrompt < 1500) {
+    history.back();
+  } else {
+    lastBackExitPrompt = now;
+    showToast('첫 페이지입니다 · 한 번 더 뒤로가기 시 종료');
+    history.pushState({ gelTrap: true }, '');
+  }
+});
 
 const pageTrack = document.getElementById('pageTrack');
 const pageViewport = document.getElementById('pageViewport');
@@ -507,8 +566,12 @@ function getItemIndex() {
   return ALL_ITEMS.findIndex(x => x.id === currentItemId);
 }
 
-function openItem(id, targetPage = 0) {
+function openItem(id, targetPage = 0, recordHistory = true) {
   const item = ALL_ITEMS.find(x => x.id === id) || ALL_ITEMS[0];
+  if (recordHistory && currentItemId && item.id !== currentItemId) {
+    navHistory.push({ itemId: currentItemId, page: currentPage });
+    if (navHistory.length > 50) navHistory.shift();
+  }
   currentItemId = item.id;
   currentPage = targetPage;
   document.getElementById('topTitle').textContent = item.title;
