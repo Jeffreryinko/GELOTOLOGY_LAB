@@ -428,18 +428,122 @@ function renderAnatomy(focusId) {
     </div>`;
 }
 
+let _creatorTab = 'profiles';
+let _creatorLang = 'ALL';
+let _activeCreatorId = null;
+
+window.setCreatorTab = (t) => { _creatorTab = t; _activeCreatorId = null; renderCreators(); };
+window.setCreatorLang = (l) => { _creatorLang = l; renderCreators(); };
+window.openCreatorProfile = (aid) => { _activeCreatorId = aid; renderCreators(); window.scrollTo(0, 0); };
+
+window.openCaseRef = (cid) => {
+  const inAnat = (DATA.v5.anatomy || []).some(a => a.id === cid);
+  if (inAnat) { go('anatomy', cid); return; }
+  const c = (DATA.cases || []).find(x => x.case_id === cid);
+  if (c) {
+    alert(`[${c.case_id}] ${c.title}\n\n${c.summary || ''}\n\n(전체 UHN 18축 분석은 상단 '연구소 관리자 모드'에서 확인할 수 있습니다.)`);
+  }
+};
+
 function renderCreators() {
   const humanActors = DATA.creators.actors.filter(a => a.actor_type === 'human_creator');
+  const profiles = DATA.v5.creator_profiles || [];
+  const comparisons = DATA.v5.creator_comparisons || [];
+  const langs = ['ALL', ...new Set(humanActors.map(a => a.language_code).filter(Boolean))];
+
+  if (_activeCreatorId) {
+    const p = profiles.find(x => x.actor_id === _activeCreatorId);
+    if (p) {
+      document.getElementById('app').innerHTML = `
+        <div class="reading-col">
+          <button class="btn-ghost" onclick="_activeCreatorId=null;renderCreators()" style="margin-bottom:14px">← 인류를 웃긴 사람들 목록으로</button>
+          <div class="kicker">${p.actor_id} · ${p.era} · ${p.region} · ${p.language} · 상태: ${p.research_status}</div>
+          <h1 style="font-family:var(--serif);margin:6px 0 8px">${p.name}</h1>
+          <p style="color:var(--muted);margin-bottom:20px">${p.role}</p>
+
+          <div class="feature-card" style="cursor:default;margin-bottom:14px">
+            <h4>1. 성장 환경과 시대적 배경</h4>
+            <p>${p.background_and_formation}</p>
+            <h4 style="margin-top:14px">2. 대표 표현 기법과 반복 구조</h4>
+            <p>${p.signature_technique}</p>
+            <h4 style="margin-top:14px">3. 신체·표정·언어·타이밍</h4>
+            <p>${p.body_language_timing}</p>
+            <h4 style="margin-top:14px">4. 관객 상호작용과 사회적 권력</h4>
+            <p>${p.audience_and_power}</p>
+            <h4 style="margin-top:14px">5. 영향과 계보</h4>
+            <p>${p.influences_and_legacy}</p>
+            <h4 style="margin-top:14px">6. 실패 사례 및 한계</h4>
+            <p>${p.failure_and_limits}</p>
+          </div>
+
+          <div class="spoiler-box" style="margin-bottom:14px">
+            <strong>이 창작자에게서 배울 수 있는 기술 (Craft Lesson)</strong>
+            <p style="margin:6px 0 0">${p.craft_lesson}</p>
+          </div>
+
+          <div>
+            <strong>연결된 실제 연구 사례:</strong>
+            ${(p.linked_cases || []).length
+              ? p.linked_cases.map(cid => `<span class="pill pub" style="cursor:pointer" onclick="openCaseRef('${cid}')">${cid} 열기 ↗</span>`).join(' ')
+              : '<span style="color:var(--muted);font-size:0.88rem">개별 작품 장면 분석 대기 중 (PARTIAL_SOURCE)</span>'}
+          </div>
+        </div>`;
+      return;
+    }
+  }
+
+  let bodyHtml = '';
+  if (_creatorTab === 'profiles') {
+    bodyHtml = `
+      <div class="editorial-grid">
+        ${profiles.map(p => `<div class="feature-card" onclick="openCreatorProfile('${p.actor_id}')">
+          <div class="kicker">${p.era} · ${p.region} · ${p.research_status}</div>
+          <h3>${p.name}</h3>
+          <p style="margin-bottom:8px"><strong>핵심 기술:</strong> ${p.signature_technique}</p>
+          <div>${(p.linked_cases || []).map(c => `<span class="pill pub">${c}</span>`).join(' ')} <span class="pill">해부 읽기 →</span></div>
+        </div>`).join('')}
+      </div>`;
+  } else if (_creatorTab === 'comparisons') {
+    bodyHtml = `
+      <div class="reading-col" style="max-width:860px;margin:0">
+        ${comparisons.map(cmp => `<div class="feature-card" style="margin-bottom:16px;cursor:default">
+          <div class="kicker">${cmp.id} · ${cmp.actors.join(' vs ')}</div>
+          <h3>${cmp.title}</h3>
+          <p style="color:var(--text);margin-bottom:10px"><strong>공통 기반:</strong> ${cmp.shared_ground}</p>
+          <ul style="padding-left:18px;margin:0 0 10px;color:var(--text);font-size:0.92rem">
+            ${cmp.key_differences.map(d => `<li style="margin-bottom:6px">${d}</li>`).join('')}
+          </ul>
+          <div>${(cmp.linked_cases || []).map(c => `<span class="pill pub" style="cursor:pointer" onclick="openCaseRef('${c}')">${c} 열기 ↗</span>`).join(' ')}</div>
+        </div>`).join('')}
+      </div>`;
+  } else {
+    const filtered = _creatorLang === 'ALL' ? humanActors : humanActors.filter(a => a.language_code === _creatorLang);
+    bodyHtml = `
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
+        ${langs.map(l => `<button class="btn-ghost ${_creatorLang===l?'active':''}" onclick="setCreatorLang('${l}')">${l}</button>`).join('')}
+      </div>
+      <div class="editorial-grid">
+        ${filtered.map(a => {
+          const hasProfile = profiles.some(p => p.actor_id === a.actor_id);
+          return `<div class="feature-card" ${hasProfile ? `onclick="openCreatorProfile('${a.actor_id}')"` : 'style="cursor:default"'}>
+            <div class="kicker">${a.actor_id} · ${a.language_code || '-'} · ${a.region || '-'} · ${a.era_decade || '-'}</div>
+            <h3>${a.name}</h3>
+            <p>${a.notes || ''}</p>
+            ${hasProfile ? '<span class="pill pub" style="margin-top:8px">심층 해부 카드 있음 →</span>' : '<span class="pill" style="margin-top:8px">후보 슬롯 (CANDIDATE)</span>'}
+          </div>`;
+        }).join('')}
+      </div>`;
+  }
+
   document.getElementById('app').innerHTML = `
-    <h2 style="font-family:var(--serif)">04. 인류를 웃긴 사람들 (${humanActors.length}명 등록 · 650슬롯 장기 탐험)</h2>
-    <p style="color:var(--muted)">위키백과식 인물 나열이 아니라, 각 창작자만의 웃기는 기술과 시대적 맥락을 탐구합니다.</p>
-    <div class="editorial-grid">
-      ${humanActors.map(a => `<div class="feature-card" style="cursor:default">
-        <div class="kicker">${a.language_code || '-'} · ${a.region || '-'} · ${a.era_decade || '-'}</div>
-        <h3>${a.name}</h3>
-        <p>${a.notes || ''}</p>
-      </div>`).join('')}
-    </div>`;
+    <h2 style="font-family:var(--serif)">04. 인류를 웃긴 사람들 (${profiles.length}명 체계 해부 · ${humanActors.length}명 등록 / 650슬롯)</h2>
+    <p style="color:var(--muted)">위키백과식 인물 나열이 아니라, 각 창작자만의 웃기는 기술·타이밍·권력 역학·동서양 비교를 체계적으로 해부합니다.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
+      <button class="btn-ghost ${_creatorTab==='profiles'?'active':''}" onclick="setCreatorTab('profiles')">인물 심층 해부 (${profiles.length}명)</button>
+      <button class="btn-ghost ${_creatorTab==='comparisons'?'active':''}" onclick="setCreatorTab('comparisons')">동서양·시대 교차 비교 (${comparisons.length}편)</button>
+      <button class="btn-ghost ${_creatorTab==='all'?'active':''}" onclick="setCreatorTab('all')">전체 등록 후보 (${humanActors.length}명 · 언어 필터)</button>
+    </div>
+    ${bodyHtml}`;
 }
 
 function renderWorld() {
@@ -458,16 +562,52 @@ function renderWorld() {
     </div>`;
 }
 
+let _patLayer = 'ALL';
+window.setPatLayer = (l) => { _patLayer = l; renderPatterns(); };
+
 function renderPatterns() {
+  const allPats = DATA.v5.pattern_explorations || [];
+  const combos = DATA.v5.pattern_combinations || [];
+  const layers = [
+    ['ALL', `전체 (${allPats.length}종)`],
+    ['cognitive_mechanism', '인지 기제'],
+    ['delivery', '전달·타이밍·표현'],
+    ['social_function', '사회·권력·풍자'],
+    ['genre', '장르·패러디'],
+  ];
+  const list = _patLayer === 'ALL' ? allPats : allPats.filter(p => p.layer === _patLayer);
+
   document.getElementById('app').innerHTML = `
-    <div class="reading-col">
-      <h2 style="font-family:var(--serif)">07. 웃음의 기술 (핵심 유머 패턴 탐험)</h2>
-      ${DATA.v5.pattern_explorations.map(p => `<div class="feature-card" style="margin-bottom:14px;cursor:default">
-        <div class="kicker">${p.id}</div>
-        <h3>${p.title}</h3>
-        <p style="color:var(--text);margin-bottom:8px">${p.summary}</p>
-        <p style="font-size:0.88rem">${p.detail}</p>
-        <div style="margin-top:8px">${p.cases.map(c => `<span class="pill">${c}</span>`).join(' ')}</div>
+    <div class="reading-col" style="max-width:860px">
+      <h2 style="font-family:var(--serif)">07. 웃음의 기술 (12대 유머 패턴 체계 해부 & 조합 실험실)</h2>
+      <p style="color:var(--muted)">유머의 장르·전달 기술·인지 기제·사회적 기능을 서로 다른 층위로 분리해 정의, 필수 조건, 조합 시너지, 실패 조건, 측정 방법까지 체계적으로 정리합니다.</p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px">
+        ${layers.map(([k, lbl]) => `<button class="btn-ghost ${_patLayer===k?'active':''}" onclick="setPatLayer('${k}')">${lbl}</button>`).join('')}
+      </div>
+
+      ${list.map(p => `<div class="feature-card" style="margin-bottom:18px;cursor:default">
+        <div class="kicker">${p.id} · ${p.layer_ko || p.layer} · ${p.name_en || ''}</div>
+        <h3 style="margin-bottom:8px">${p.title}</h3>
+        <p style="color:var(--text);margin-bottom:10px"><strong>정의:</strong> ${p.definition || p.summary || ''}</p>
+        ${p.components ? `<p style="font-size:0.9rem;margin-bottom:6px"><strong>구성 요소:</strong> ${p.components.join(' → ')}</p>` : ''}
+        ${p.cognitive_structure ? `<p style="font-size:0.9rem;margin-bottom:6px"><strong>인지·시간 구조:</strong> ${p.cognitive_structure}</p>` : ''}
+        ${p.conditions ? `<p style="font-size:0.9rem;margin-bottom:6px"><strong>필수 조건:</strong> ${p.conditions.required.join(', ')} <span style="color:var(--muted)">| 선택: ${p.conditions.optional.join(', ')}</span></p>` : ''}
+        ${p.theories_and_sources ? `<p style="font-size:0.88rem;margin-bottom:6px"><strong>관련 이론·출처:</strong> ${p.theories_and_sources.join(' / ')}</p>` : ''}
+        ${p.combinations ? `<p style="font-size:0.88rem;margin-bottom:6px"><strong>패턴 조합:</strong> ${p.combinations.join(' · ')}</p>` : ''}
+        <p style="font-size:0.88rem;color:#9b2c2c;margin-bottom:6px"><strong>실패·경계 조건:</strong> ${p.failure_conditions || p.detail || ''}</p>
+        ${p.measurability_experiment ? `<p style="font-size:0.88rem;color:var(--muted);margin-bottom:8px"><strong>측정·실험 설계:</strong> ${p.measurability_experiment}</p>` : ''}
+        <div><strong>연결 사례:</strong> ${(p.cases || []).map(c => `<span class="pill pub" style="cursor:pointer" onclick="openCaseRef('${c}')">${c} ↗</span>`).join(' ')}</div>
+      </div>`).join('')}
+
+      <h3 style="font-family:var(--serif);margin-top:28px">유머 패턴 조합 및 요소 제거 실험실 (Ablation Matrix)</h3>
+      <p style="color:var(--muted);font-size:0.9rem">여러 기제를 결합했을 때 발생하는 시너지와, 개별 요소를 하나씩 제거했을 때 유머가 어떻게 붕괴하는지 비교합니다.</p>
+      ${combos.map(c => `<div class="spoiler-box" style="margin-bottom:12px">
+        <div class="kicker">${c.combo_id} · ${c.formula}</div>
+        <strong>${c.title}</strong>
+        <p style="margin:6px 0;font-size:0.9rem">${c.mechanism}</p>
+        <p style="margin:0 0 6px;font-size:0.88rem;color:#9b2c2c"><strong>요소 제거 실험:</strong> ${c.ablation_test}</p>
+        <div>${(c.representative_cases || []).map(cid => `<span class="pill pub" style="cursor:pointer" onclick="openCaseRef('${cid}')">${cid} ↗</span>`).join(' ')}</div>
       </div>`).join('')}
     </div>`;
 }

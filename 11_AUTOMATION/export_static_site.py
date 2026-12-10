@@ -133,6 +133,7 @@ def main() -> None:
     import sys
     sys.path.insert(0, str(ROOT_DIR / "10_PUBLICATIONS"))
     import v5_anthology_data as v5data
+    import v5_creators_patterns_data as v5cp
 
     v5_volumes = [
         {
@@ -147,10 +148,6 @@ def main() -> None:
     v5_curiosity = [
         {"id": qid, "question": q, "answer": ans, "cases": cids, "theories": tids, "volume": vid}
         for qid, q, ans, cids, tids, vid in v5data.CURIOSITY_EXPLORER
-    ]
-    v5_patterns = [
-        {"id": pid, "title": title, "summary": summ, "cases": cids, "detail": det}
-        for pid, title, summ, cids, det in v5data.PATTERN_EXPLORATIONS
     ]
 
     bundle = {
@@ -172,7 +169,10 @@ def main() -> None:
             "curiosity": v5_curiosity,
             "anatomy": v5data.ANATOMY_CASES,
             "world_travel": v5data.WORLD_TRAVEL,
-            "pattern_explorations": v5_patterns,
+            "pattern_explorations": v5cp.PATTERN_EXPLORATIONS_V2,
+            "pattern_combinations": v5cp.PATTERN_COMBINATIONS,
+            "creator_profiles": v5cp.CREATOR_PROFILES,
+            "creator_comparisons": v5cp.CREATOR_COMPARISONS,
             "experiments": v5data.DIRECT_EXPERIMENTS,
         },
     }
