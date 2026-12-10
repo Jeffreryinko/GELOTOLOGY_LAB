@@ -379,9 +379,41 @@ function renderCuriosity() {
     </div>`;
 }
 
+let _anatLang = 'ALL';
+let _anatEra = 'ALL';
+window.setAnatLang = (l) => { _anatLang = l; renderAnatomy(); };
+window.setAnatEra = (e) => { _anatEra = e; renderAnatomy(); };
+
 function renderAnatomy(focusId) {
-  const list = DATA.v5.anatomy;
-  const active = list.find(a => a.id === focusId) || list[0];
+  const allList = DATA.v5.anatomy || [];
+  const langs = [
+    ['ALL', '전체 언어'],
+    ['ko', '한국어'],
+    ['en', '영어/무언어'],
+    ['zh', '중국어'],
+    ['ja', '일본어'],
+    ['fr', '프랑스어'],
+    ['es', '스페인어'],
+    ['de', '독일어'],
+    ['ru', '러시아어'],
+    ['grc/la', '고대 그리스·라틴'],
+  ];
+  const eras = [
+    ['ALL', '전체 시대'],
+    ['ancient-17c', '고대~17세기'],
+    ['18-19c', '18~19세기'],
+    ['20c-early', '20세기 전반'],
+    ['20c-late', '20세기 후반~현대'],
+  ];
+  const filtered = allList.filter(a => {
+    const langStr = (a.lang || '').toLowerCase();
+    const okLang = _anatLang === 'ALL'
+      || (_anatLang === 'grc/la' ? (langStr.startsWith('grc') || langStr.startsWith('la')) : langStr.startsWith(_anatLang));
+    const okEra = _anatEra === 'ALL' || a.era_group === _anatEra;
+    return okLang && okEra;
+  });
+  const list = filtered.length ? filtered : allList;
+  const active = (focusId ? allList.find(a => a.id === focusId) : null) || list[0];
   const vizSvg = (steps) => {
     const w = 520, h = 130, pad = 40;
     const pts = steps.map((s, i) => [pad + i * ((w - 2*pad) / (steps.length - 1)), h - 30 - (s[1]/100)*(h - 55)]);
@@ -394,13 +426,20 @@ function renderAnatomy(focusId) {
   };
 
   document.getElementById('app').innerHTML = `
-    <div class="reading-col">
-      <h2 style="font-family:var(--serif)">03. 유머 해부학 (스포일러 방지 단계별 해부)</h2>
+    <div class="reading-col" style="max-width:860px">
+      <h2 style="font-family:var(--serif)">03. 유머 해부학 (언어·나라·역사별 ${allList.length}선 단계별 해부)</h2>
+      <p style="color:var(--muted)">고대 아테네·로마부터 르네상스·근대 문학·무성영화·현대 디지털 유머까지 언어와 시대를 교차하며 장면을 해부합니다.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+        ${langs.map(([k, lbl]) => `<button class="btn-ghost ${_anatLang===k?'active':''}" onclick="setAnatLang('${k}')">${lbl}</button>`).join('')}
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
+        ${eras.map(([k, lbl]) => `<button class="btn-ghost ${_anatEra===k?'active':''}" onclick="setAnatEra('${k}')">${lbl}</button>`).join('')}
+      </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px">
-        ${list.map(a => `<button class="btn-ghost ${a.id === active.id ? 'active' : ''}" onclick="go('anatomy', '${a.id}')">${a.id} · ${a.title.split('—')[0]}</button>`).join('')}
+        ${list.map(a => `<button class="btn-ghost ${a.id === active.id ? 'active' : ''}" onclick="go('anatomy', '${a.id}')">${a.id} · ${a.country || ''} · ${a.title.split('—')[0]}</button>`).join('')}
       </div>
       <div class="feature-card" style="cursor:default">
-        <div class="kicker">${active.id} · ${active.origin}</div>
+        <div class="kicker">${active.id} · ${active.country || ''} · ${active.lang || ''} · ${active.origin}</div>
         <h3 style="font-size:1.35rem;margin-bottom:10px">${active.title}</h3>
         <blockquote class="prose">${active.excerpt.replace(/\n/g, '<br/>')}</blockquote>
         <p style="font-size:0.84rem"><a href="${active.url}" target="_blank" style="color:var(--accent)">원본 출처 열기 ↗</a></p>
@@ -658,13 +697,16 @@ function renderPatterns() {
     ['cognitive_mechanism', '인지 기제'],
     ['delivery', '전달·타이밍·표현'],
     ['social_function', '사회·권력·풍자'],
-    ['genre', '장르·패러디'],
+    ['material', '소재·언어·음운'],
+    ['medium', '신체·소품·매체'],
+    ['genre', '장르·메타·밈'],
+    ['reaction', '반응·억제 역학'],
   ];
   const list = _patLayer === 'ALL' ? allPats : allPats.filter(p => p.layer === _patLayer);
 
   document.getElementById('app').innerHTML = `
     <div class="reading-col" style="max-width:860px">
-      <h2 style="font-family:var(--serif)">07. 웃음의 기술 (12대 유머 패턴 체계 해부 & 조합 실험실)</h2>
+      <h2 style="font-family:var(--serif)">07. 웃음의 기술 (${allPats.length}대 유머 패턴 체계 해부 & 조합 실험실)</h2>
       <p style="color:var(--muted)">유머의 장르·전달 기술·인지 기제·사회적 기능을 서로 다른 층위로 분리해 정의, 필수 조건, 조합 시너지, 실패 조건, 측정 방법까지 체계적으로 정리합니다.</p>
 
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px">

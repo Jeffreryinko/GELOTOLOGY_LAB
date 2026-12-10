@@ -135,6 +135,7 @@ def main() -> None:
     import v5_anthology_data as v5data
     import v5_creators_patterns_data as v5cp
     import v5_anatomy_extra as v5anat
+    import v5_anatomy_extra2 as v5anat2
     import v5_world_languages as v5world
 
     v5_volumes = [
@@ -152,7 +153,14 @@ def main() -> None:
         for qid, q, ans, cids, tids, vid in v5data.CURIOSITY_EXPLORER
     ]
 
-    all_anatomy = list(v5data.ANATOMY_CASES) + list(v5anat.EXTRA_ANATOMY_CASES)
+    all_anatomy = []
+    for item in list(v5data.ANATOMY_CASES) + list(v5anat.EXTRA_ANATOMY_CASES) + list(v5anat2.EXTRA_ANATOMY_CASES_2):
+        c = dict(item)
+        meta = v5anat2.ANATOMY_META_MAP.get(c["id"], {})
+        c.setdefault("lang", meta.get("lang", "en"))
+        c.setdefault("country", meta.get("country", "Global"))
+        c.setdefault("era_group", meta.get("era_group", "18-19c"))
+        all_anatomy.append(c)
     all_anatomy.sort(key=lambda x: x["id"])
 
     bundle = {
