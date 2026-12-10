@@ -2,902 +2,735 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>웃음의 뇌, 이야기의 해부학 — GELOTOLOGY LAB 북 리더</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>웃음의 뇌, 이야기의 해부학 — 이북 리더 (Go 7 · Fold 6)</title>
   <style>
     :root {
-      --bg: #f8f4ec;
+      --bg: #f6f1e7;
       --paper: #fffdf8;
-      --surface: #f1eadc;
-      --text: #1f1b16;
+      --surface: #efe8da;
+      --text: #1c1917;
       --muted: #5c5346;
       --border: #dfd6c3;
       --accent: #9a3412;
-      --accent-bg: #fff2e8;
-      --note-bg: #f4efe4;
+      --accent-soft: #ffedd5;
       --font-serif: "Noto Serif KR", "KoPubBatang", "Batang", Georgia, serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       --fs: 18px;
-      --lh: 1.88;
+      --lh: 1.82;
+      --col-gap: 44px;
+      --page-w: 680px;
+      --pad-x: 24px;
+      --pad-y: 18px;
+      --trans: transform 0.18s ease-out;
     }
     [data-theme="sepia"] {
-      --bg: #efe5ce; --paper: #f7eedb; --surface: #e6d8b9;
-      --text: #2a2117; --muted: #665541; --border: #d2c09d;
-      --accent: #7c2d12; --accent-bg: #efe0c6; --note-bg: #ecdfc4;
+      --bg: #ece0c7; --paper: #f7eedb; --surface: #e4d4b3;
+      --text: #2a2117; --muted: #665541; --border: #cfbda0;
+      --accent: #7c2d12; --accent-soft: #ead7b7;
     }
     [data-theme="dark"] {
-      --bg: #111214; --paper: #181a1e; --surface: #22252b;
-      --text: #eae6dc; --muted: #a1a1aa; --border: #2e323b;
-      --accent: #fb923c; --accent-bg: #2c1810; --note-bg: #20232a;
+      --bg: #0e0f12; --paper: #16181d; --surface: #20232a;
+      --text: #ebe7de; --muted: #a1a1aa; --border: #2c303a;
+      --accent: #fb923c; --accent-soft: #33190c;
     }
     [data-theme="eink"] {
-      --bg: #ffffff; --paper: #ffffff; --surface: #f5f5f5;
+      --bg: #ffffff; --paper: #ffffff; --surface: #f2f2f2;
       --text: #000000; --muted: #222222; --border: #000000;
-      --accent: #000000; --accent-bg: #f0f0f0; --note-bg: #f7f7f7;
+      --accent: #000000; --accent-soft: #e8e8e8;
+      --trans: none;
     }
     [data-theme="eink"] * { box-shadow: none !important; transition: none !important; }
     [data-theme="eink"] img { filter: grayscale(100%) contrast(1.25); border: 1.5px solid #000; }
 
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font-serif); }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
+      background: var(--bg); color: var(--text); font-family: var(--font-serif);
+    }
 
-    /* Top Reader Bar */
+    .app {
+      display: flex; flex-direction: column; width: 100%; height: 100dvh; overflow: hidden;
+    }
+
+    /* Top Bar */
     .topbar {
-      position: sticky; top: 0; z-index: 50;
-      background: var(--paper); border-bottom: 1px solid var(--border);
-      padding: 8px 14px; font-family: var(--font-sans);
+      flex: 0 0 auto; background: var(--paper); border-bottom: 1px solid var(--border);
+      padding: 7px 12px; font-family: var(--font-sans);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      z-index: 30;
     }
-    .topbar-inner {
-      max-width: 1120px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; flex-wrap: wrap;
+    .top-left, .top-right { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto; }
+    .book-title {
+      font-family: var(--font-serif); font-weight: 800; font-size: 0.92rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px;
     }
-    .brand-link { font-weight: 800; font-size: 0.92rem; color: var(--text); text-decoration: none; font-family: var(--font-serif); }
-    .toolbar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .tbtn {
       min-height: 36px; padding: 5px 10px; border-radius: 7px;
       border: 1px solid var(--border); background: var(--paper); color: var(--text);
-      font-size: 0.8rem; font-weight: 600; cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
-    .tbtn:hover, .tbtn.active { background: var(--surface); border-color: var(--accent); }
-    .tbtn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tbtn.active, .tbtn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    [data-theme="eink"] .tbtn.active, [data-theme="eink"] .tbtn-accent { background: #000; color: #fff; border-color: #000; }
 
-    /* Chapter Tabs */
-    .toc-strip {
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      overflow-x: auto; -webkit-overflow-scrolling: touch; font-family: var(--font-sans);
+    /* Zero-Scroll Paginated Stage */
+    .stage-wrap {
+      flex: 1 1 auto; position: relative; overflow: hidden;
+      display: flex; justify-content: center; align-items: stretch;
+      padding: 10px 12px;
     }
-    .toc-inner {
-      max-width: 1120px; margin: 0 auto; padding: 6px 12px;
-      display: flex; gap: 6px; white-space: nowrap;
-    }
-    .ch-pill {
-      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--paper); color: var(--muted); font-size: 0.8rem; font-weight: 600;
-      cursor: pointer;
-    }
-    .ch-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-    /* Book Page Container */
-    .book-shell {
-      max-width: 780px; margin: 22px auto 86px; padding: 34px 30px 44px;
+    .book-frame {
+      position: relative; width: 100%; max-width: 760px; height: 100%;
       background: var(--paper); border: 1px solid var(--border); border-radius: 10px;
-      font-size: var(--fs); line-height: var(--lh);
+      padding: var(--pad-y) var(--pad-x); overflow: hidden;
     }
-    /* Fold 6 Unfolded 2-Page Spread Mode */
-    body.spread-mode .book-shell {
-      max-width: 1160px; padding: 38px 46px 48px;
-    }
-    body.spread-mode .chapter-body {
-      column-count: 2; column-gap: 52px; column-rule: 1px solid var(--border);
-    }
-    body.spread-mode figure,
-    body.spread-mode .case-box,
-    body.spread-mode .yt-grid,
-    body.spread-mode .svg-card {
-      break-inside: avoid;
+    body.spread-mode .book-frame { max-width: 1180px; }
+    body.spread-mode .book-frame::after {
+      content: ""; position: absolute; top: 14px; bottom: 14px; left: 50%;
+      width: 1px; background: var(--border); pointer-events: none;
     }
     @media (max-width: 740px) {
-      .book-shell { margin: 0 0 76px; padding: 20px 18px 34px; border-radius: 0; border-left: none; border-right: none; }
-      body.spread-mode .chapter-body { column-count: 1; }
+      .stage-wrap { padding: 0; }
+      .book-frame { border: none; border-radius: 0; max-width: 100%; padding: 14px 18px; }
+      body.spread-mode .book-frame::after { display: none; }
     }
 
-    .chapter { display: none; }
-    .chapter.active { display: block; }
+    .page-viewport {
+      width: 100%; height: 100%; overflow: hidden; position: relative;
+    }
+    .page-track {
+      height: 100%;
+      column-width: var(--col-w, 680px);
+      column-gap: var(--col-gap);
+      column-fill: auto;
+      font-size: var(--fs);
+      line-height: var(--lh);
+      transition: var(--trans);
+      will-change: transform;
+    }
+
+    /* Typography inside paginated pages */
     .ch-kicker {
-      font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700;
-      letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
-      margin-bottom: 6px;
+      font-family: var(--font-sans); font-size: 0.74rem; font-weight: 700;
+      letter-spacing: 0.06em; color: var(--accent); margin-bottom: 4px;
+      break-after: avoid;
     }
-    h1.ch-title {
-      margin: 0 0 10px; font-size: 1.72em; line-height: 1.32; letter-spacing: -0.02em;
+    .page-track h1 {
+      margin: 0 0 8px; font-size: 1.48em; line-height: 1.3; break-after: avoid;
     }
-    .ch-lead {
-      font-size: 1.02em; color: var(--muted); margin: 0 0 24px;
-      padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    .page-track .ch-lead {
+      font-size: 0.94em; color: var(--muted); margin: 0 0 14px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+      break-after: avoid;
     }
-    h2 {
-      font-size: 1.24em; margin: 1.7em 0 0.65em; line-height: 1.4;
-      border-left: 3.5px solid var(--accent); padding-left: 11px;
+    .page-track h2 {
+      font-size: 1.15em; margin: 1.1em 0 0.45em; line-height: 1.35;
+      border-left: 3px solid var(--accent); padding-left: 9px;
+      break-after: avoid;
     }
-    p { margin: 0 0 1.15em; text-align: justify; word-break: keep-all; }
-    .dropcap::first-letter {
-      float: left; font-size: 3.2em; line-height: 0.9; padding-right: 9px; padding-top: 4px;
-      font-weight: 700; color: var(--accent);
+    .page-track p {
+      margin: 0 0 0.95em; text-align: justify; word-break: keep-all;
+      orphans: 2; widows: 2;
     }
-
-    figure {
-      margin: 24px 0; padding: 10px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 8px;
+    .page-track figure {
+      margin: 10px 0 14px; padding: 8px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 7px; break-inside: avoid;
     }
-    figure img { width: 100%; height: auto; display: block; border-radius: 5px; }
-    figcaption {
-      font-family: var(--font-sans); font-size: 0.8rem; color: var(--muted);
-      margin-top: 8px; line-height: 1.5;
+    .page-track figure img {
+      display: block; max-width: 100%; max-height: 34vh; width: auto;
+      margin: 0 auto; border-radius: 4px; object-fit: contain;
     }
-
+    .page-track figcaption {
+      font-family: var(--font-sans); font-size: 0.75rem; color: var(--muted);
+      margin-top: 6px; line-height: 1.42;
+    }
     .case-box {
-      background: var(--note-bg); border: 1px solid var(--border);
-      border-left: 4px solid var(--accent); border-radius: 8px;
-      padding: 15px 18px; margin: 20px 0; font-family: var(--font-sans); font-size: 0.88rem; line-height: 1.68;
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent); border-radius: 7px;
+      padding: 10px 13px; margin: 10px 0; font-family: var(--font-sans);
+      font-size: 0.84rem; line-height: 1.55; break-inside: avoid;
     }
-    .case-box h4 { margin: 0 0 6px; font-size: 0.98rem; color: var(--accent); font-family: var(--font-serif); }
-
-    .svg-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-      padding: 14px; margin: 22px 0; font-family: var(--font-sans);
-    }
-    .svg-card .cap { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
-
-    .yt-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 12px; margin: 18px 0; font-family: var(--font-sans);
-    }
+    .case-box h4 { margin: 0 0 4px; font-size: 0.9rem; color: var(--accent); font-family: var(--font-serif); }
     .yt-card {
-      background: var(--paper); border: 1px solid var(--border); border-radius: 9px;
-      padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 7px;
+      padding: 10px 12px; margin: 8px 0; font-family: var(--font-sans);
+      font-size: 0.82rem; line-height: 1.5; break-inside: avoid;
     }
-    .yt-card h4 { margin: 0 0 6px; font-size: 0.96rem; font-family: var(--font-serif); }
-    .yt-card p { font-size: 0.84rem; line-height: 1.6; color: var(--muted); margin: 0 0 10px; text-align: left; }
-    .yt-tag {
-      display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 7px;
-      border-radius: 999px; background: var(--accent-bg); color: var(--accent); margin-bottom: 6px;
-    }
+    .yt-card h4 { margin: 0 0 4px; font-size: 0.9rem; font-family: var(--font-serif); }
     .yt-link {
-      display: inline-flex; align-items: center; gap: 5px; font-size: 0.82rem; font-weight: 700;
-      color: var(--accent); text-decoration: none; padding: 6px 10px; border-radius: 6px;
-      border: 1px solid var(--border); background: var(--surface); align-self: flex-start;
-    }
-    .yt-link:hover { border-color: var(--accent); }
-
-    .people-search-wrap { font-family: var(--font-sans); margin: 18px 0; }
-    .people-search-wrap input {
-      width: 100%; padding: 10px 12px; font-size: 0.92rem; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--paper); color: var(--text); margin-bottom: 10px;
-    }
-    .people-card {
-      border: 1px solid var(--border); border-radius: 8px; padding: 11px 14px;
-      margin-bottom: 8px; background: var(--paper);
+      display: inline-block; margin-top: 5px; font-size: 0.78rem; font-weight: 700;
+      color: var(--accent); text-decoration: none; padding: 4px 8px;
+      border: 1px solid var(--border); border-radius: 5px; background: var(--paper);
+      position: relative; z-index: 15;
     }
 
-    /* Bottom Mobile / E-Ink Pager */
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
-      background: var(--paper); border-top: 1px solid var(--border);
-      padding: 8px 14px; font-family: var(--font-sans);
+    /* Invisible Left/Right Tap Zones for E-Ink Page Turning */
+    .tap-zone {
+      position: absolute; top: 0; bottom: 0; z-index: 10; cursor: pointer;
     }
-    .bottom-inner {
-      max-width: 780px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    .tap-left { left: 0; width: 22%; }
+    .tap-right { right: 0; width: 22%; }
+
+    /* Bottom Reader Status & Pager Bar */
+    .bottombar {
+      flex: 0 0 auto; background: var(--paper); border-top: 1px solid var(--border);
+      padding: 7px 14px; font-family: var(--font-sans);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      z-index: 30;
     }
-    .page-ind { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .prog-wrap { flex: 1; display: flex; flex-direction: column; gap: 4px; align-items: center; }
+    .prog-text { font-size: 0.78rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .prog-bar { width: 100%; max-width: 340px; height: 5px; background: var(--surface); border-radius: 99px; overflow: hidden; border: 1px solid var(--border); }
+    .prog-fill { height: 100%; background: var(--accent); width: 0%; }
+
+    /* Slide-over Drawer (TOC / Bookmarks / Notes / Settings) */
+    .drawer-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 60;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; bottom: 0; left: 0; width: min(420px, 92vw);
+      background: var(--paper); border-right: 1px solid var(--border);
+      z-index: 70; display: flex; flex-direction: column;
+      transform: translateX(-105%); transition: var(--trans);
+      font-family: var(--font-sans);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 12px 14px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .drawer-tabs {
+      display: flex; border-bottom: 1px solid var(--border); background: var(--surface);
+    }
+    .dtab {
+      flex: 1; padding: 10px 6px; border: none; background: transparent; color: var(--muted);
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; border-bottom: 2.5px solid transparent;
+    }
+    .dtab.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--paper); }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 12px 14px; }
+    .cat-pills { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+    .cpill {
+      padding: 5px 9px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    }
+    .cpill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .item-row {
+      padding: 9px 10px; border: 1px solid var(--border); border-radius: 7px;
+      margin-bottom: 6px; cursor: pointer; background: var(--paper);
+    }
+    .item-row:hover, .item-row.current { border-color: var(--accent); background: var(--accent-soft); }
+    .item-row .it-sub { font-size: 0.72rem; color: var(--muted); }
+    .item-row .it-ttl { font-size: 0.86rem; font-weight: 700; margin-top: 2px; }
+    .search-box {
+      width: 100%; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--paper); color: var(--text); font-size: 0.86rem; margin-bottom: 10px;
+    }
+    textarea.note-area {
+      width: 100%; min-height: 120px; padding: 9px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--paper); color: var(--text);
+      font-family: var(--font-sans); font-size: 0.86rem; line-height: 1.55;
+    }
   </style>
 </head>
 <body>
-
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand-link" href="./reader.html">📖 웃음의 뇌, 이야기의 해부학</a>
-    <div class="toolbar">
-      <button id="fsDown" class="tbtn" title="글자 작게">A-</button>
-      <button id="fsUp" class="tbtn" title="글자 크게">A+</button>
-      <button id="spreadToggle" class="tbtn" title="폴드 6 펼침 2단 보기">📖 폴드6 2단</button>
-      <button id="einkToggle" class="tbtn" title="오닉스 Go 7 E-Ink 고대비">📄 Go7 E-Ink</button>
-      <select id="themePick" class="tbtn" aria-label="테마">
+<div class="app">
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="top-left">
+      <button id="openDrawerBtn" class="tbtn tbtn-accent">☰ 목차 · 북마크</button>
+      <span id="topTitle" class="book-title">웃음의 뇌, 이야기의 해부학</span>
+    </div>
+    <div class="top-right">
+      <button id="bookmarkBtn" class="tbtn" title="현재 페이지 북마크">🔖 책갈피</button>
+      <button id="fsDown" class="tbtn">A-</button>
+      <button id="fsUp" class="tbtn">A+</button>
+      <button id="spreadBtn" class="tbtn" title="폴드6 펼침 2쪽 보기">📖 2쪽</button>
+      <button id="einkBtn" class="tbtn" title="오닉스 Go 7 E-Ink 모드">📄 Go7</button>
+      <select id="themeSel" class="tbtn" aria-label="테마">
         <option value="light">☀️ 종이</option>
         <option value="sepia">📜 세피아</option>
         <option value="dark">🌙 다크</option>
         <option value="eink">📄 E-Ink</option>
       </select>
-      <a class="tbtn" href="./masterplan.html">📊 연구 DB표</a>
-      <a class="tbtn" href="./encyclopedia.html">📚 V5.2 전집</a>
-      <a class="tbtn" href="./admin.html">🔬 관리자</a>
     </div>
+  </header>
+
+  <!-- PAGINATED BOOK STAGE (ZERO SCROLL) -->
+  <main class="stage-wrap">
+    <div class="book-frame" id="bookFrame">
+      <div class="tap-zone tap-left" id="tapLeft" title="이전 페이지"></div>
+      <div class="tap-zone tap-right" id="tapRight" title="다음 페이지"></div>
+      <div class="page-viewport" id="pageViewport">
+        <div class="page-track" id="pageTrack"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- BOTTOM PAGER -->
+  <footer class="bottombar">
+    <button id="prevPageBtn" class="tbtn">◀ 이전 쪽</button>
+    <div class="prog-wrap">
+      <div id="progText" class="prog-text">1 / 1쪽 (0%)</div>
+      <div class="prog-bar"><div id="progFill" class="prog-fill"></div></div>
+    </div>
+    <button id="nextPageBtn" class="tbtn tbtn-accent">다음 쪽 ▶</button>
+  </footer>
+</div>
+
+<!-- DRAWER: TOC / BOOKMARKS / NOTES / LINKS -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <strong>📚 GELOTOLOGY LAB 이북 서재</strong>
+    <button id="closeDrawerBtn" class="tbtn">✕ 닫기</button>
   </div>
-</header>
-
-<nav class="toc-strip" aria-label="이야기 서재 선택" style="background:var(--paper)">
-  <div class="toc-inner">
-    <button class="ch-pill active" data-lib="featured">📖 대표 완독 12장 (삽화 8장)</button>
-    <button class="ch-pill" data-lib="chapters180">📚 12권 180장 전체 이야기</button>
-    <button class="ch-pill" data-lib="cases100">🎭 사람·유튜브·임상 100편 이야기</button>
-    <button class="ch-pill" data-lib="concepts20">💡 20 근본 개념 이야기</button>
-    <button class="ch-pill" data-lib="theories34">🧠 34 이론 · 26 가설 이야기</button>
-    <button class="ch-pill" data-lib="papers17">🔬 17 실제 논문 이야기</button>
-    <button class="ch-pill" data-lib="fields36">🧭 36 분과 이야기</button>
+  <div class="drawer-tabs">
+    <button class="dtab active" data-dtab="toc">목차 (425편)</button>
+    <button class="dtab" data-dtab="bookmarks">🔖 북마크</button>
+    <button class="dtab" data-dtab="notes">📝 독서 메모</button>
+    <button class="dtab" data-dtab="links">🔗 전체 DB</button>
   </div>
-</nav>
-
-<nav id="featuredTocStrip" class="toc-strip" aria-label="대표 12장 목차">
-  <div class="toc-inner">
-    <button class="ch-pill active" data-ch="0">1장. 재미없는데 2분간 웃은 남자</button>
-    <button class="ch-pill" data-ch="1">2장. 15분 침묵과 무표정의 기술</button>
-    <button class="ch-pill" data-ch="2">3장. 침팬지 아지보의 장난과 눈빛</button>
-    <button class="ch-pill" data-ch="3">4장. 유튜브 시대 사람 사례 12선</button>
-    <button class="ch-pill" data-ch="4">5장. 인도의 6단계 웃음과 조선의 헛웃음</button>
-    <button class="ch-pill" data-ch="5">6장. 웃음을 두려워하는 뇌</button>
-    <button class="ch-pill" data-ch="6">7장. AI는 왜 우리를 웃기지 못하는가</button>
-    <button class="ch-pill" data-ch="7">8장. 권력의 코앞에서 웃긴 사람들</button>
-    <button class="ch-pill" data-ch="8">9장. 0.3초 침묵과 웃음의 악보</button>
-    <button class="ch-pill" data-ch="9">10장. 농담 없는 웃음, 사회적 접착제</button>
-    <button class="ch-pill" data-ch="10">11장. 번역하면 죽는 농담, 국경 넘는 몸짓</button>
-    <button class="ch-pill" data-ch="11">12장. 사람 도감 100사례 · 217인물</button>
-  </div>
-</nav>
-
-<article class="book-shell">
-
-  <!-- CHAPTER 1 -->
-  <section class="chapter active" data-ch="0">
-    <div class="ch-kicker">Chapter 01 · 임상 신경과학의 시선 (Oliver Sacks Style)</div>
-    <h1 class="ch-title">재미없는데 2분간 웃어버린 남자</h1>
-    <p class="ch-lead">웃음은 정말 '즐거움의 결과'일까? 뇌졸중 전조와 소아 뇌전증 병실에서 마주친 사람들은 우리 상식의 가장 단단한 벽을 조용히 무너뜨린다.</p>
-
-    <figure>
-      <img src="./assets/sacks_brain_laughter.jpg" alt="전전두엽, 편도체, 뇌간과 안면 신경을 연결하는 웃음의 신경 회로 일러스트" />
-      <figcaption>그림 1. 웃음은 단일 감정이 아니라, 전전두엽(인지 평가)·변연계(정서)·뇌간 및 안면신경(운동 출력)이 독립적으로 맞물리는 이중 경로 현상이다.</figcaption>
-    </figure>
-
-    <div class="chapter-body">
-      <p class="dropcap">59세의 한 남성이 신경과 진료실에 들어왔을 때, 그가 호소한 증상은 언뜻 들으면 기이한 농담 같았다. 아무도 웃긴 말을 하지 않았고, 본인 역시 조금도 즐겁지 않은데, 갑자기 호흡이 가빠지더니 거친 콧소리가 섞인 웃음이 약 2분 동안 멈추지 않고 터져 나온다는 것이었다. (Dulamea et al., 2015, <code>PMC4603769</code> / <code>COR-H-003</code>)</p>
-
-      <p>올리버 색스가 진료실에서 수많은 환자의 이상 행동 속에서 인간 뇌의 숨겨진 설계도를 읽어냈듯, 이 남성의 '재미없는 웃음'은 우리에게 결정적인 진실을 알려준다. 검사 결과, 그의 웃음은 유머 감각이 아니라 <strong>일과성 허혈발작(TIA)의 전구 증상</strong>이었다. 대뇌 피질과 뇌간(교뇌·소뇌)을 잇는 억제 회로에 일시적으로 혈류가 막히자, 뇌간에 대기하고 있던 '웃음 운동 프로그램'이 주인의 허락도 없이 혼자 발사되어 버린 것이다.</p>
-
-      <h2>뇌의 두 갈래 길: "웃기다"와 "웃음이 난다"는 다르다</h2>
-      <p>우리는 보통 <em>유머를 이해한다 → 재미를 느낀다 → 그래서 웃는다</em>는 일직선을 당연하게 믿는다. 하지만 실제 임상 사례들은 이 직선을 깔끔하게 두 동강 낸다. 2023년 보고된 또 다른 젊은 환자는 뇌 속의 작은 양성 종양(신경교종, ganglioglioma) 때문에 하루에도 수차례 웃음 발작(gelastic seizure)을 겪었다. 그런데 종양을 절제하자마자 그 웃음은 3년 넘게 단 한 번도 재발하지 않았다. (<code>PMC10285542</code> / <code>COR-H-004</code>)</p>
-
-      <p>더 놀라운 사례도 있다. 2025년 보고된 엔젤만 증후군(Angelman Syndrome) 연구(<code>PMC11872623</code> / <code>COR-H-006</code>)는 웃음이 오히려 실신(gelastic syncope)의 방아쇠가 될 수 있음을 보여준다. 반면, 반대의 해리도 일상에서 매일 일어난다. 혼자 밤늦게 기가 막힌 풍자 글을 읽으며 속으로 "정말 천재적이다"라고 감탄하지만, 얼굴에는 미소 하나 짓지 않고 입도 열지 않는 순간. 유머 인지와 재미는 100% 작동했지만, 웃음 출력은 0%인 상태다.</p>
-
-      <div class="svg-card">
-        <svg viewBox="0 0 640 190" width="100%" aria-label="유머 인지와 웃음 출력의 이중 해리 도해">
-          <rect x="10" y="18" width="175" height="62" rx="8" fill="#fff2e8" stroke="#9a3412" stroke-width="1.6"/>
-          <text x="97" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#1f1b16">경로 A · 인지 평가</text>
-          <text x="97" y="65" text-anchor="middle" font-size="11" fill="#5c5346">전전두엽 · 측두엽 (부조화 해석)</text>
-
-          <rect x="10" y="108" width="175" height="62" rx="8" fill="#f1eadc" stroke="#5c5346" stroke-width="1.6"/>
-          <text x="97" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#1f1b16">경로 B · 운동 출력</text>
-          <text x="97" y="155" text-anchor="middle" font-size="11" fill="#5c5346">뇌간 · 안면신경 · 횡격막</text>
-
-          <line x1="185" y1="49" x2="250" y2="49" stroke="#9a3412" stroke-width="2"/>
-          <line x1="185" y1="139" x2="250" y2="139" stroke="#5c5346" stroke-width="2"/>
-
-          <rect x="250" y="18" width="180" height="62" rx="8" fill="#ffffff" stroke="#9a3412" stroke-width="1.4"/>
-          <text x="340" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">해리 1: 재미 O · 웃음 X</text>
-          <text x="340" y="64" text-anchor="middle" font-size="11" fill="#1f1b16">단독 독서 · 무표정 감상</text>
-
-          <rect x="250" y="108" width="180" height="62" rx="8" fill="#ffffff" stroke="#5c5346" stroke-width="1.4"/>
-          <text x="340" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#1f1b16">해리 2: 재미 X · 웃음 O</text>
-          <text x="340" y="154" text-anchor="middle" font-size="11" fill="#5c5346">TIA 병리 웃음 · 헛웃음 · 간지럼</text>
-
-          <line x1="430" y1="49" x2="475" y2="92" stroke="#9a3412" stroke-width="1.8" stroke-dasharray="4 3"/>
-          <line x1="430" y1="139" x2="475" y2="96" stroke="#5c5346" stroke-width="1.8" stroke-dasharray="4 3"/>
-
-          <rect x="475" y="54" width="155" height="78" rx="8" fill="#9a3412"/>
-          <text x="552" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">통합 웃음학 (HY-001)</text>
-          <text x="552" y="104" text-anchor="middle" font-size="11" fill="#ffedd5">두 경로가 만날 때만</text>
-          <text x="552" y="120" text-anchor="middle" font-size="11" fill="#ffedd5">'유머 웃음'이 된다</text>
-        </svg>
-        <div class="cap">도해 1. 웃음학 제1원칙: '웃음'이라는 행동과 '유머'라는 인지는 서로 필요충분조건이 아니다.</div>
-      </div>
-
-      <div class="case-box">
-        <h4>📌 이 장에서 기억할 실제 임상 사람 사례 3건</h4>
-        • <strong>59세 TIA 남성 (<code>PMC4603769</code>)</strong>: 유머 자극 0, 재미 0 상태에서 2분간 비자발적 웃음 발작.<br/>
-        • <strong>신경교종 소아 환자 (<code>PMC10285542</code>)</strong>: 종양 절제 직후 3년 이상 웃음 발작 완전 소실 — 뇌 회로의 직접 인과 증거.<br/>
-        • <strong>엔젤만 증후군 코호트 (<code>PMC11872623</code>)</strong>: 웃음이 기쁨이 아니라 실신(syncope)을 유발하는 의학적 반례.
-      </div>
-    </div>
-  </section>
-
-  <!-- CHAPTER 2 -->
-  <section class="chapter" data-ch="1">
-    <div class="ch-kicker">Chapter 02 · 타이밍과 무표정의 심리학</div>
-    <h1 class="ch-title">15분을 버틴 뒤 "그 사람 죽었나요?"라고 묻는 법</h1>
-    <p class="ch-lead">마크 트웨인, 버스터 키튼, 그리고 최양락. 시대와 대륙이 전혀 다른 세 사람의 공통점은 '절대 먼저 웃지 않는 얼굴'과 '기다림의 시간'에 있다.</p>
-
-    <figure>
-      <img src="./assets/comedy_stage_anatomy.jpg" alt="무성영화 버스터 키튼의 붕괴하는 집, 스탠드업 무대, 현대 유튜브 스케치 촬영을 나란히 그린 일러스트" />
-      <figcaption>그림 2. 1928년 무너지는 집 아래의 버스터 키튼부터 1970년대 스탠드업, 2020년대 유튜브 스튜디오까지 — 코미디의 무대는 바뀌어도 '예측과 어긋남'의 리듬은 살아남는다.</figcaption>
-    </figure>
-
-    <div class="chapter-body">
-      <p class="dropcap">1869년, 이탈리아를 여행하던 마크 트웨인은 온갖 유적지를 과장되게 자랑하는 현지 가이드들을 골탕 먹일 완벽한 무기 하나를 발명했다. 가이드가 고대 청동 조각상이나 콜럼버스의 업적을 열정적으로 떠들고 나면, 트웨인과 친구들은 곧바로 농담을 던지지 않았다. 대신 <em>"5분, 10분, 15분 — 우리가 버틸 수 있는 한 최대한 오래"</em> 멍하니 침묵하며 조각상을 쳐다보았다. 그리고 마침내 세상에서 가장 순진하고 더듬거리는 목소리로 딱 한 마디를 던졌다.</p>
-
-      <p><strong>"저… 그 사람 죽었나요?(Is—is he dead?)"</strong> (<code>Twain_pg3176.txt</code> 8347·8436행 / <code>COR-A-012</code>)</p>
-
-      <p>이 장면이 150년이 지난 오늘에도 생생하게 살아 있는 이유는 단순한 말장난 때문이 아니다. 존 레이티가 뇌과학에서 강조하듯, 인간의 뇌는 본질적으로 <strong>'예측 기계(prediction machine)'</strong>다. 가이드가 열변을 토하는 동안, 그리고 여행객들이 15분간 침묵하며 경건하게 쳐다보는 동안, 뇌는 "이제 감탄사가 나오겠지"라는 예측 텐션을 끝까지 끌어올린다. 바로 그 정점에서 300년 전 위인에게 "죽었나요?"라고 묻는 순간, 예측 오차(prediction error)가 한꺼번에 터져 나온다.</p>
-
-      <h2>무표정(Deadpan)이 웃음을 키우는 뇌의 역설</h2>
-      <p>1928년 영화 〈스팀보트 빌 주니어〉에서 2톤짜리 집 앞면 전체가 버스터 키튼의 머리 위로 쏟아져 내린다. 단 몇 센티미터만 어긋났어도 목숨을 잃을 장면에서, 열린 다락방 창문 구멍이 정확히 키튼의 몸을 통과한다. 그런데 키튼은 환호하지도, 놀라지도 않고 돌부처 같은 무표정으로 서 있다. (<code>COR-A-014</code>)</p>
-
-      <p>한국의 최양락 역시 같은 원리를 목소리와 정적(침묵)으로 구현했다. 상대가 잔뜩 흥분해 있을 때 느린 충청도식 호흡으로 한 박자, 두 박자 쉬었다가 아무렇지 않게 툭 던지는 반어 한 마디(<code>COR-A-017</code>). 만약 전달자가 먼저 낄낄거리며 웃어버리면, 관객의 뇌는 "아, 농담이구나"라고 미리 예측을 수정해 버려 충격이 반감된다. 반대로 전달자가 끝까지 진지할수록, 관객의 뇌 안에서 <strong>'상황의 황당함'과 '전달자의 진지함' 사이의 간극</strong>이 최대치로 벌어진다.</p>
-
-      <div class="case-box">
-        <h4>🎬 직접 보고 느끼기 (유튜브 바로가기)</h4>
-        • <a href="https://www.youtube.com/results?search_query=Buster+Keaton+Steamboat+Bill+Jr+house+falling" target="_blank" rel="noopener">버스터 키튼 〈스팀보트 빌 주니어〉 집 붕괴 장면 보기 ↗</a><br/>
-        • <a href="https://www.youtube.com/results?search_query=Charlie+Chaplin+The+Great+Dictator+globe+scene" target="_blank" rel="noopener">찰리 채플린 〈위대한 독재자〉 지구본 발레 장면 보기 ↗</a><br/>
-        • <a href="https://www.youtube.com/results?search_query=%EC%B5%9C%EC%96%91%EB%9D%BD+%EC%95%8C%EA%B9%8C%EA%B8%B0" target="_blank" rel="noopener">최양락 〈알까기〉 느린 호흡·정적 반어 장면 보기 ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHAPTER 3 -->
-  <section class="chapter" data-ch="2">
-    <div class="ch-kicker">Chapter 03 · 진화와 뇌의 기원 (John Ratey Style)</div>
-    <h1 class="ch-title">침팬지 아지보가 형의 등을 찌르고 눈을 쳐다본 이유</h1>
-    <p class="ch-lead">유머는 인간만의 고고한 지적 특권일까? 동물원 관찰 기록 142건과 실험실 쥐의 초음파 녹음기는 웃음의 뿌리가 언어보다 수천만 년 먼저 시작되었음을 증언한다.</p>
-
-    <figure>
-      <img src="./assets/ape_human_play.jpg" alt="어린 침팬지가 성체 유인원의 등을 찌르며 얼굴을 쳐다보는 장면과 웃고 있는 아기와 부모를 대비한 자연사 판화풍 일러스트" />
-      <figcaption>그림 3. 어린 침팬지가 상대의 등을 찌르고 얼굴을 응시하는 '장난 놀림(playful teasing)'은 생후 8개월 인간 아기의 '까꿍' 및 밀당 놀이와 놀라울 만큼 닮아 있다.</figcaption>
-    </figure>
-
-    <div class="chapter-body">
-      <p class="dropcap">2017년 8월 1일, 어린 침팬지 아지보(Azibo)는 가만히 앉아 있는 성체 로보(Lobo)의 등 뒤로 슬금슬금 다가갔다. 그리고 손가락으로 등을 툭 찌른 뒤, 도망치지 않고 <strong>로보의 얼굴을 뚫어져라 쳐다보았다.</strong> (Laumer et al., 2024, <code>PMC10864999</code> / <code>COR-C-008</code>)</p>
-
-      <p>이 사소해 보이는 행동 하나에 유머의 핵심 설계도가 전부 들어 있다. 연구진이 오랑우탄·침팬지·보노보·고릴라 4종 대형 유인원의 75시간 영상을 분석해 찾아낸 142건의 자발적 장난 놀림에서, 가해자가 상대를 찌르거나 물건을 뺐다가 <strong>상대의 얼굴 반응을 응시(visual monitoring)한 비율은 무려 87%</strong>에 달했다. 반면, 우리가 흔히 '웃는 표정'으로 아는 놀이 표정(playface)이 동반된 경우는 10%에 불과했다.</p>
-
-      <h2>웃음은 언어 이전에 '신뢰를 시험하는 놀이'였다</h2>
-      <p>왜 아지보는 웃지 않으면서도 굳이 로보의 얼굴을 쳐다보았을까? 장난이 진짜 싸움으로 번지지 않는지, 상대가 내 예측 위반에 어떻게 반응하는지를 실시간으로 확인하기 위해서다. 놀랍게도 이 행동은 말을 배우기 전인 <strong>생후 8개월 된 인간 아기</strong>가 엄마에게 장난감을 건네는 척하다가 쓱 빼며 엄마의 눈을 쳐다보는 행동과 구조적으로 똑같다.</p>
-
-      <p>심지어 설치류인 쥐(rat)에게도 비슷한 원형 회로가 존재한다. 연구자가 쥐의 배를 간지럽히면 쥐는 인간 귀에는 들리지 않는 <strong>50kHz 초음파 발성</strong>을 쏟아내며, 이 발성 빈도는 쥐의 긍정적 정서 편향과 강한 상관관계(<code>r = 0.8911</code>, n=16, <code>PMC7533284</code>)를 보인다. 물론 쥐의 50kHz 소리를 인간의 풍자적 웃음과 곧바로 동일시해서는 안 되지만, <strong>"안전한 신체 접촉과 예측 가능한 놀이가 뇌의 보상 회로를 켜고 사회적 발성으로 이어진다"</strong>는 진화적 바닥층만큼은 수천만 년 전부터 공유되어 온 것이다.</p>
-
-      <div class="case-box">
-        <h4>🔬 원자료로 검증된 동물·인간 진화 포인트</h4>
-        • <strong>유인원 142건 원자료 (<code>PMC10864999</code>)</strong>: 4종 유인원 모두에서 의도적 방해 + 반응 응시(87%) 확인 — 언어 이전의 '예측 위반 놀이'.<br/>
-        • <strong>래트 50kHz 발성 (<code>PMC7533284</code>)</strong>: 간지럼 유발 긍정 정서와 50kHz 발성의 강한 상관(단, 수컷 소표본 한계 명시).<br/>
-        • <strong>로버트 프로빈 일상 코퍼스 (<code>COR-A-038</code>)</strong>: 인간 일상 웃음의 80% 이상도 기발한 농담이 아니라 평범한 대화 뒤의 사회적 결속 신호다.
-      </div>
-    </div>
-  </section>
-
-  <!-- CHAPTER 4 -->
-  <section class="chapter" data-ch="3">
-    <div class="ch-kicker">Chapter 04 · 현대 사람 사례 &amp; 유튜브 해부 (Edward Hallowell &amp; John Ratey Style)</div>
-    <h1 class="ch-title">유튜브 시대, 왜 우리는 '장기연애'와 '문쌤'에 무너지는가</h1>
-    <p class="ch-lead">화려한 세트도, 억지 펀치라인도 없다. 스마트폰 화면 속 현대 코미디언들이 인간의 뇌를 단 10초 만에 무장해제시키는 12가지 실제 사람 사례를 해부한다.</p>
-
-    <div class="chapter-body">
-      <p class="dropcap">에드워드 할로웰이 인간의 마음과 관계를 이야기할 때 늘 강조하듯, 사람은 <strong>"나만 그런 게 아니었구나!"</strong>라고 느끼는 순간 가장 깊고 따뜻한 안도감을 얻는다. 2020년대 한국과 세계의 유튜브 코미디가 과거 TV 공개 코미디를 압도하게 된 결정적 비밀도 바로 여기에 있다. 과거의 개그가 "저 바보 좀 봐"라는 거리두기(우월성)에 많이 기대었다면, 오늘날 유튜브의 명장면들은 우리 일상의 너무나 사소하고 부끄러운 미세 습관을 현미경처럼 확대해 보여준다.</p>
-
-      <p>아래 12개 사례는 모두 우리 연구소 DB(<code>COR-A-024</code>~<code>COR-A-038</code>)에 UHN 18축으로 등록된 실제 사람·유튜브 사례들이다. 카드를 눌러 실제 영상을 찾아보며 <strong>"내 뇌가 정확히 어느 순간에 예측이 빗나가며 터지는지"</strong> 직접 관찰해 보라.</p>
-
-      <div class="yt-grid">
-        <div class="yt-card">
-          <div>
-            <span class="yt-tag">하이퍼리얼리즘 · COR-A-024</span>
-            <h4>숏박스 〈장기연애〉</h4>
-            <p>11년 차 커플의 무심한 말투·생활 습관·작은 눈치를 소름 돋을 정도로 정확히 복제한다. 뇌의 기억 회로가 "내 얘기잖아!"를 외치며 인식의 전율과 웃음이 동시에 터진다.</p>
-          </div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=%EC%88%8F%EB%B0%95%EC%8A%A4+%EC%9E%A5%EA%B8%B0%EC%97%B0%EC%95%A0" target="_blank" rel="noopener">▶ 유튜브에서 장면 보기</a>
-        </div>
-
-        <div class="yt-card">
-          <div>
-            <span class="yt-tag">정서 급전환 · COR-A-025</span>
-            <h4>빠더너스 문상훈 〈일타강사 문쌤〉</h4>
-            <p>극도로 정중한 학원 강사 말투가 분필 소리·사소한 방해에 0.5초 만에 분노로 폭발했다가 다시 완벽한 미소로 복귀한다. 사회적 가면과 본심의 극단적 낙차.</p>
-          </div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=%EB%B9%A0%EB%8D%94%EB%84%88%EC%8A%A4+%EB%AC%B8%EC%8C%A4+%ED%95%9C%EA%B5%AD%EC%A7%80%EB%A6%AC" target="_blank" rel="noopener">▶ 유튜브에서 장면 보기</a>
-        </div>
-
-        <div class="yt-card">
-          <div>
-            <span class="yt-tag">세대 공감 부캐 · COR-A-026</span>
-            <h4>피식대학 〈한사랑산악회〉</h4>
-            <p>등산복·선글라스·"열정! 열정!" 같은 5060 중년 세대의 언어 습관을 조롱이 아닌 애정 어린 해학(<code>CON-006</code>)으로 구현해 세대 갈등을 친밀감으로 바꾼다.</p>
-          </div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=%ED%94%BC%EC%8B%9D%EB%8C%80%ED%95%99+%ED%95%9C%EC%82%AC%EB%9E%91%EC%82%B0%EC%95%85%ED%9A%8C" target="_blank" rel="noopener">▶ 유튜브에서 장면 보기</a>
-        </div>
-
-        <div class="yt-card">
-          <div>
-            <span class="yt-tag">초정밀 관찰 모사 · COR-A-027</span>
-            <h4>이수지 〈핫이슈지 / SNL〉</h4>
-            <p>특정 직업·인플루언서의 호흡, 손짓, 시선 처리를 과장 없이 복제한다. 관객은 대사 내용보다 '행동 패턴의 정확한 포착' 그 자체에서 강렬한 쾌감을 느낀다.</p>
-          </div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=%EC%9D%B4%EC%88%98%EC%A7%80+%ED%95%AB%EC%9D%B4%EC%8A%88%EC%A7%80" target="_blank" rel="noopener">▶ 유튜브에서 장면 보기</a>
-        </div>
-
-        <div class="yt-card">
-          <div>
-            <span class="yt-tag">즉흥 역공 · COR-A-028</span>
-            <h4>탁재훈 〈노빠꾸 탁재훈〉</h4>
-            <p>게스트가 준비해 온 완벽한 홍보 멘트와 예의 바른 방어선을 0.5초 만에 건조한 딴지로 무너뜨린다. 대본이 깨지는 순간 발생하는 '예측 불가능한 진실'의 웃음.</p>
-          </div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=%EB%85%B8%EB%B9%A0%EA%BE%B8+%ED%83%81%EC%9E%AC%ED%9B%88" target="_blank" rel="noopener">▶ 유튜브에서 장면 보기</a>
-        </div>
-
-        <div class="yt-card">
-          <div>
-            <span class="yt-tag">정중한 반어 · COR-A-029</span>
-            <h4>장도연 〈살롱드립〉</h4>
-            <p>상대를 한껏 높여주는 극존칭과 정중한 태도 속에 날카로운 재치와 자기비하를 숨긴다. 공격성 0%의 안전 프레임(<code>THY-004</code>)을 지키는 최상급 화용 기술.</p>
-          </div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=%EC%9E%A5%EB%8F%84%EC%97%B0+%EC%82%B4%EB%A1%B1%EB%93%9C%EB%A6%BD" target="_blank" rel="noopener">▶ 유튜브에서 장면 보기</a>
-        </div>
-
-        <div class="yt-card">
-          <div>
-            <span class="yt-tag">격하(Bathos)·궤변 · COR-A-030</span>
-            <h4>침착맨 〈침착맨 삼국지〉</h4>
-            <p>장엄한 영웅 서사를 동네 직장인·동창회 수준으로 태연하게 끌어내리고(Bathos), 채팅창의 반박을 뻔뻔한 궤변으로 받아치는 실시간 상호작용 유머.</p>
-          </div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=%EC%B9%A8%EC%B0%A9%EB%A7%A8+%EC%82%BC%EA%B5%AD%EC%A7%80" target="_blank" rel="noopener">▶ 유튜브에서 장면 보기</a>
-        </div>
-
-        <div class="yt-card">
-          <div>
-            <span class="yt-tag">억제 역설 실험 · COR-A-031</span>
-            <h4>유병재 〈웃으면 안 되는 생일파티〉</h4>
-            <p>"웃으면 퇴장"이라는 금지 규칙이 오히려 뇌의 전전두엽 억제 긴장을 극대화해, 평범한 자극에도 실소와 폭소가 폭발하게 만드는 완벽한 행동심리 실험 포맷.</p>
-          </div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=%EC%9C%A0%EB%B3%91%EC%9E%AC+%EC%9B%83%EC%9C%BC%EB%A9%B4+%EC%95%88%EB%90%98%EB%8A%94+%EC%83%9D%EC%9D%BC%ED%8C%8C%ED%8B%B0" target="_blank" rel="noopener">▶ 유튜브에서 장면 보기</a>
-        </div>
-
-        <div class="yt-card">
-          <div>
-            <span class="yt-tag">모크-에픽 편집 · COR-A-032</span>
-            <h4>너덜트 〈당근마켓 / 중고거래〉</h4>
-            <p>사소한 중고거래 눈치 싸움을 스릴러 영화급 클로즈업과 음악으로 격상(Mock-epic)한다. 사소한 내용 × 거창한 형식의 정면 충돌.</p>
-          </div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=%EB%84%88%EB%8D%9C%ED%8A%B8+%EB%8B%B9%EA%B7%BC" target="_blank" rel="noopener">▶ 유튜브에서 장면 보기</a>
-        </div>
-
-        <div class="yt-card">
-          <div>
-            <span class="yt-tag">언어 0% 글로벌 · COR-A-034</span>
-            <h4>미스터 빈 〈수영장 다이빙대〉</h4>
-            <p>대사 한 마디 없이 오직 표정·눈동자·신체 리듬만으로 전 세계 모든 언어권에서 번역 손실 0%로 작동하는 비언어 유희학(<code>G31</code>)의 교과서.</p>
-          </div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=Mr+Bean+Swimming+Pool+Official" target="_blank" rel="noopener">▶ 유튜브에서 장면 보기</a>
-        </div>
-
-        <div class="yt-card">
-          <div>
-            <span class="yt-tag">통제된 분노 · COR-A-036</span>
-            <h4>빌 버 (Bill Burr) 스탠드업</h4>
-            <p>위험한 금기와 일상의 모순을 폭발적 성량으로 쏟아내다가, 마지막 순간 스스로를 '멍청한 중년'으로 낮춰 안전 착지(benign landing)하는 고난도 스탠드업.</p>
-          </div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=Bill+Burr+stand+up+comedy" target="_blank" rel="noopener">▶ 유튜브에서 장면 보기</a>
-        </div>
-
-        <div class="yt-card">
-          <div>
-            <span class="yt-tag">메타 블랙코미디 · COR-A-037</span>
-            <h4>보 버넘 〈Inside〉</h4>
-            <p>방 안에 갇힌 현대인의 디지털 과잉 자극과 우울을 경쾌한 뮤지컬 리듬에 실어, '재미있는 웃음'과 '씁쓸한 헛웃음'의 경계를 정면으로 파고든다.</p>
-          </div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=Bo+Burnham+Welcome+to+the+Internet" target="_blank" rel="noopener">▶ 유튜브에서 장면 보기</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHAPTER 5 -->
-  <section class="chapter" data-ch="4">
-    <div class="ch-kicker">Chapter 05 · 세계 문화사와 웃음의 스펙트럼</div>
-    <h1 class="ch-title">기원전 인도의 6단계 웃음부터 조선 선비의 헛웃음까지</h1>
-    <p class="ch-lead">서구 철학이 웃음을 '우월성' 하나로 묶던 시절, 인도의 연극학자들은 이미 웃음을 6단계로 해부했고, 조선의 이야기꾼들은 권력 앞에서 다치지 않고 웃는 법을 발명했다.</p>
-
-    <figure>
-      <img src="./assets/laughter_spectrum_art.jpg" alt="고요한 미소, 실소, 헛웃음, 밝은 웃음, 폭소, 평온을 여섯 개의 인간 옆모습으로 표현한 고대비 잉크 일러스트" />
-      <figcaption>그림 4. 웃음은 하나의 단어가 아니다. 잔잔한 미소(Smita)에서 실소·헛웃음을 거쳐 온몸이 흔들리는 폭소(Atihasita)까지 정교한 연속 스펙트럼을 이룬다.</figcaption>
-    </figure>
-
-    <div class="chapter-body">
-      <p class="dropcap">기원전후 인도의 고전 연극학 저서 『나티야샤스트라(Nāṭyaśāstra)』 제6장을 펼쳐 보면 현대 심리학자들도 깜짝 놀랄 분류표가 등장한다. 저자 바라타 무니는 웃음(<em>Hāsya Rasa</em>)을 뭉뚱그려 부르지 않고, 입꼬리만 살짝 올라가는 고요한 미소(<em>Smita</em>)부터 치아가 살짝 보이는 웃음, 어깨가 들썩이는 웃음, 눈물이 핑 돌며 몸을 가누지 못하는 폭소(<em>Atihasita</em>)까지 정확히 <strong>6단계 신체 강도 스펙트럼</strong>으로 나누어 기록했다. (<code>COR-B-007</code>)</p>
-
-      <h2>권력 아래서 피어난 동아시아와 중동의 우회 지혜</h2>
-      <p>신분과 권력이 서슬 퍼렇던 시대에는 직설적인 조롱이 곧 목숨을 위협했다. 그래서 조선의 소화집 『용재총화』·『어우야담』(<code>COR-B-006</code>)과 김유정의 「동백꽃」·「봄·봄」(<code>COR-A-004</code>, <code>COR-A-015</code>)은 완전히 다른 전략을 택했다. 화자 스스로를 한없이 순박하고 어수룩한 사람으로 낮춘다. 마름 딸 점순이가 호의로 건넨 감자를 "느 집엔 이거 없지?"라는 말에 자존심이 상해 뿌리치는 「동백꽃」의 화자 '나'를 보며, 독자는 화자보다 더 많은 진실(점순이의 호감)을 알고 있기에 따뜻한 <strong>극적 아이러니와 해학</strong>을 느낀다.</p>
-
-      <p>9세기 바그다드의 문호 알자히즈가 쓴 『구두쇠의 책』(<code>COR-B-008</code>) 역시 경이롭다. 아랍 문화에서 가장 신성한 덕목인 '손님 환대'를 어기는 구두쇠들을 단순히 바보로 그리지 않고, 오히려 그들이 자신의 인색함을 <strong>극도로 정교한 철학 논리로 합리화</strong>하게 만든다. 규범 위반에 '과잉 합리화'가 결합할 때, 인간의 위선은 가장 지적인 웃음거리로 변모한다.</p>
-    </div>
-  </section>
-
-  <!-- CHAPTER 6 -->
-  <section class="chapter" data-ch="5">
-    <div class="ch-kicker">Chapter 06 · 따뜻한 임상과 살아있는 사람 도감 (80사례 · 139인물)</div>
-    <h1 class="ch-title">웃음을 두려워하는 뇌와, 웃음을 배우는 우리</h1>
-    <p class="ch-lead">어떤 이에게 웃음은 가장 따뜻한 포옹이지만, 어떤 이에게는 온몸이 굳어지는 공포다. 그리고 이 모든 이야기의 끝에서, 우리는 80건의 실제 사람 사례를 직접 펼쳐 볼 수 있다.</p>
-
-    <div class="chapter-body">
-      <p class="dropcap">에드워드 할로웰이 평생 ADHD와 불안으로 고통받는 이들에게 건넨 가장 중요한 메시지는 "당신의 뇌가 고장 난 것이 아니라, 다르게 연결되어 있을 뿐"이라는 따뜻한 이해였다. 웃음학에서도 똑같은 임상적 연민이 필요한 사람들이 있다. 바로 타인의 웃음소리를 들을 때마다 "저 사람들이 나를 비웃고 있다"고 느끼며 심장이 뛰고 위축되는 <strong>비웃음 공포증(Gelotophobia)</strong>을 겪는 이들이다.</p>
-
-      <p>2026년 788명을 대상으로 한 최신 연구(Lau et al., <code>PMC13739008</code> / <code>HY-006</code>)는 일반 사회불안과 성격 요인을 모두 통제한 뒤에도, 비웃음 공포증이 특히 <strong>'스스로를 웃어넘기는 힘(자기비웃음)'과 '스트레스 속에서 유머를 쓰는 능력'</strong>을 선택적으로 억제한다는 사실을 밝혀냈다. 반면 같은 해 발표된 직장인 302명 연구(<code>PMC13811938</code>)는 리더의 따뜻한 친화 유머가 구성원에게 심리적 안전감을 주어, 오히려 조직을 위해 용기 있게 이의를 제기하는 건설적 행동으로 이어진다는 사실을 보여주었다.</p>
-
-      <div class="case-box">
-        <h4>🌿 에드워드 할로웰식 임상 통찰</h4>
-        웃음을 두려워하는 사람에게 필요한 것은 "농담을 더 잘하라"는 압박이 아니라, <strong>"이 공간의 웃음은 너를 겨냥한 공격이 아니라 우리를 묶는 안전 신호"</strong>라는 반복된 경험이다. 유재석의 진행(<code>COR-A-047</code>)이나 장도연의 인터뷰(<code>COR-A-029</code>)가 수많은 내향적 게스트의 긴장을 풀어주는 이유도 바로 이 안전 프레임 덕분이다.
-      </div>
-    </div>
-  </section>
-
-  <!-- CHAPTER 7 -->
-  <section class="chapter" data-ch="6">
-    <div class="ch-kicker">Chapter 07 · 계산 웃음학과 인간 vs AI (P13)</div>
-    <h1 class="ch-title">AI는 왜 완벽한 문장을 쓰고도 우리를 웃기지 못하는가</h1>
-    <p class="ch-lead">문법도 완벽하고, 반전 구조도 교과서 그대로다. 그런데 왜 대규모 언어모델이 만든 농담을 읽으면 입꼬리가 올라가지 않을까?</p>
-
-    <figure>
-      <img src="./assets/ch7_ai_vs_human.jpg" alt="따뜻한 관객 앞에서 웃으며 이야기하는 인간 코미디언과 텅 빈 방에서 기계적으로 퍼즐을 치는 자동 타자기 인형을 대비한 일러스트" />
-      <figcaption>그림 5. 인간 코미디언은 관객의 호흡·표정·공유된 상처를 실시간으로 느끼며 농담을 조율하지만, 기계는 확률적으로 가장 안전한 패턴만 조립한다.</figcaption>
-    </figure>
-
-    <div class="chapter-body">
-      <p class="dropcap">최신 인공지능에게 "재미있는 농담 하나 만들어 줘"라고 부탁하면, 1초 만에 놀랄 만큼 매끄러운 문장을 내놓는다. 설정(setup)이 있고, 기대를 비트는 펀치라인(punchline)도 있다. 그런데 이상하게도 우리는 웃지 않는다. 그저 "아, 농담 형식이네" 하고 고개만 끄덕이고 만다. 왜일까?</p>
-
-      <p>2026년 발표된 <strong>이중 경로 부조화 이론</strong>(<code>PMC13714042</code> / <code>THY-005</code>)은 그 비밀을 명쾌하게 짚어낸다. 유머에는 두 가지 길이 있다. 하나는 사전적 의미와 논리만 비트는 <em>명제적 경로(propositional route)</em>이고, 다른 하나는 머릿속에 생생한 신체 감각과 장면을 떠올리게 만드는 <em>심상적·체화된 경로(imagistic/embodied route)</em>다. AI는 텍스트 통계로 명제적 말장난은 쉽게 조립하지만, 실제로 배고파 본 적도, 짝사랑에 차여 본 적도, 직장 상사 눈치를 보며 헛웃음을 지어 본 적도 없다.</p>
-
-      <h2>예측 오차의 역설: 너무 모범적인 농담은 죽는다</h2>
-      <p>더 결정적인 이유는 <strong>확률의 평균화</strong>다. 언어모델은 학습 데이터에서 가장 '그럴듯하고 안전한' 다음 단어를 고른다. 하지만 존 레이티의 뇌과학 관점에서, 웃음은 뇌가 전혀 예상하지 못한 <strong>날카로운 예측 오차(prediction error)</strong>를 맞았을 때 터진다. 안전하게 평균화된 문장은 예측 오차가 작다. 반대로 데이브 샤펠(<code>COR-A-055</code>)이나 유병재(<code>COR-A-031</code>)가 무대에서 관객의 눈치를 보며 금기선 바로 1밀리미터 앞까지 다가갔다가 돌아올 때, 인간의 뇌는 진짜 위험과 안전의 경계에서 짜릿한 도파민 스파이크를 경험한다.</p>
-
-      <div class="case-box">
-        <h4>🤖 인간 vs AI 유머 핵심 3대 차이 (`P13`)</h4>
-        • <strong>체화된 기억의 유무</strong>: 숏박스 〈장기연애〉처럼 실제 인간이 겪은 미세한 민망함은 텍스트 통계만으로 나오지 않는다.<br/>
-        • <strong>실시간 피드백 루프</strong>: 인간 코미디언은 관객의 0.2초 침묵만 봐도 다음 문장의 속도와 톤을 바꾼다.<br/>
-        • <strong>위험 감수(Skin in the Game)</strong>: 빌 버나 박명수(<code>COR-A-048</code>)가 욕먹을 위험을 무릅쓰고 진심을 던질 때, 관객은 그 용기 자체에 웃는다.
-      </div>
-    </div>
-  </section>
-
-  <!-- CHAPTER 8 -->
-  <section class="chapter" data-ch="7">
-    <div class="ch-kicker">Chapter 08 · 권력, 풍자, 그리고 검열의 역사 (G33)</div>
-    <h1 class="ch-title">권력의 코앞에서 목숨을 걸고 웃긴 사람들</h1>
-    <p class="ch-lead">폭군도 총칼은 막을 수 있지만, 자신을 향한 웃음소리는 끝내 막지 못한다. 아테네의 아리스토파네스부터 1986년 김형곤, 이집트의 바셈 유세프까지 — 풍자는 인류 가장 오래된 거울이다.</p>
-
-    <figure>
-      <img src="./assets/ch8_power_satire.jpg" alt="거대한 왕관과 옥좌 앞에 선 작은 광대와 현대 풍자가가 권력의 우스꽝스러움을 비추는 손거울을 들고 있는 일러스트" />
-      <figcaption>그림 6. 풍자(CON-007)는 약자를 밟는 조롱(CON-008)과 정반대다. 위를 향해 거울을 들이밀어 권력의 거품을 빼는 '상향 전복'의 기술이다.</figcaption>
-    </figure>
-
-    <div class="chapter-body">
-      <p class="dropcap">기원전 423년 아테네 야외극장. 관객석에 앉아 있던 철학자 소크라테스는 무대 위를 보고 스스로 자리에서 일어났다. 극작가 아리스토파네스가 〈구름〉(<code>COR-A-020</code>)에서 소크라테스를 공중 바구니에 매달아 놓고 "나는 공기를 밟고 태양을 사유한다"고 허세를 부리게 만들었기 때문이다. 17세기 프랑스에서는 몰리에르가 〈타르튀프〉(<code>COR-A-009</code>)로 성직자의 위선을 폭로했다가 5년간 상연 금지 처분을 받았다.</p>
-
-      <p>1986년 한국, 군사정권 말기의 엄혹한 TV 검열 속에서 코미디언 <strong>김형곤</strong>은 배 나온 회장님 분장을 하고 무대에 올랐다. 아부하는 임원들에게 <em>"잘 돼야 될 텐데~"</em>라고 한 마디 던졌을 뿐인데, 전국의 시청자들은 그것이 누구를 향한 화살인지 단번에 알아채고 통쾌하게 웃었다. (<code>COR-A-046</code>) 2011년 이집트에서는 심장외과 의사 <strong>바셈 유세프</strong>가 유튜브와 TV 쇼 〈알 베르나메그〉(<code>COR-A-054</code>)로 권력의 모순을 뉴스 패러디로 해부해 아랍 전역 수천만 명을 열광시켰다.</p>
-
-      <div class="yt-grid">
-        <div class="yt-card">
-          <div><span class="yt-tag">한국 정치 풍자 · COR-A-046</span><h4>김형곤 〈회장님 회장님 우리 회장님〉</h4><p>검열을 뚫기 위해 직접 비판 대신 '아부하는 임원진 + 반복 유행어'라는 우회 프레임을 설계한 한국 풍자의 기념비.</p></div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=%EA%B9%80%ED%98%95%EA%B3%A4+%ED%9A%8C%EC%9E%A5%EB%8B%98+%EC%9A%B0%EB%A6%AC+%ED%9A%8C%EC%9E%A5%EB%8B%98" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
-        </div>
-        <div class="yt-card">
-          <div><span class="yt-tag">아랍 뉴스 풍자 · COR-A-054</span><h4>바셈 유세프 〈Al-Bernameg〉</h4><p>의사 출신 풍자가가 권위적 언론의 과장을 그대로 되비추어(mirroring) 공포를 웃음으로 바꾼 현대 풍자 사례.</p></div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=Bassem+Youssef+Al+Bernameg" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
-        </div>
-        <div class="yt-card">
-          <div><span class="yt-tag">권위 실험 · COR-A-045</span><h4>하페 케르켈링 〈Hurz!〉</h4><p>가짜 현대 성악가로 잠입해 무의미한 노래를 부르자 교양 관객들이 심오한 예술이라 진지하게 토론하는 허세 폭로 실험.</p></div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=Hape+Kerkeling+Hurz" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
-        </div>
-        <div class="yt-card">
-          <div><span class="yt-tag">인도 대구법 풍자 · COR-A-056</span><h4>비르 다스 〈Two Indias〉</h4><p>"나는 ~하는 인도에서 왔고, 동시에 ~하는 인도에서 왔다"는 시적 대구로 사회 모순을 관통한 글로벌 스탠드업.</p></div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=Vir+Das+Two+Indias" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHAPTER 9 -->
-  <section class="chapter" data-ch="8">
-    <div class="ch-kicker">Chapter 09 · 웃음의 악보(UHN)와 리듬의 뇌과학</div>
-    <h1 class="ch-title">0.3초의 침묵이 운명을 가른다 — 웃음의 악보</h1>
-    <p class="ch-lead">같은 농담을 해도 어떤 사람은 폭소를 터뜨리고 어떤 사람은 분위기를 얼린다. 그 차이는 단어가 아니라 '박자, 쉼표, 그리고 음높이'라는 음악적 악보에 숨어 있다.</p>
-
-    <figure>
-      <img src="./assets/ch9_music_rhythm_comedy.jpg" alt="오선지 위 두 음표 사이에 놓인 강렬한 쉼표 직후 웃음의 음파와 미소 짓는 얼굴들이 터져 나오는 에디토리얼 일러스트" />
-      <figcaption>그림 7. 코미디의 타이밍은 음악의 쉼표(rest)와 같다. 펀치라인 직전의 짧은 정적이 뇌의 주의력을 한 점에 모은다.</figcaption>
-    </figure>
-
-    <div class="chapter-body">
-      <p class="dropcap">1948년 미국 라디오 방송 역사상 가장 긴 웃음을 끌어낸 장면은 기발한 문장이 아니었다. 강도가 구두쇠 캐릭터 <strong>잭 베니(Jack Benny)</strong>의 등 뒤에 총을 대고 소리쳤다. <em>"돈이냐, 목숨이냐!(Your money or your life!)"</em> 그러자 스튜디오에는 무거운 침묵이 흘렀다. 1초, 2초, 3초… 관객들이 베니가 무슨 고민을 하는지 깨닫고 킥킥거리기 시작할 무렵, 강도가 답답해서 다시 외쳤다. "어서 말해!" 그때 베니가 투덜거리듯 던진 한 마디: <strong>"생각 중이오!(I'm thinking it over!)"</strong> (<code>COR-A-040</code>)</p>
-
-      <p>이것이 바로 우리 연구소가 <strong>웃음의 악보(UHN 18축)</strong>를 만든 이유다. 텍스트만 적으면 평범해 보이는 문장도, <strong>설정(U04) → 침묵 쉼표(U08) → 표정·억양(U09) → 반전(U05)</strong>의 시간 축에 올려놓으면 완전히 다른 생물처럼 살아 움직인다. 1895년 오스카 와일드의 〈진지함의 중요성〉에서 브랙넬 부인이 버려진 아기가 가방에서 발견됐다는 말을 듣고 충격에 차서 되묻는 딱 두 단어 <em>"A hand-bag?"</em>(<code>Wilde_pg844.txt</code> 1022행 / <code>COR-A-007</code>) 역시, 앞선 귀족적 엄숙함과 뒤따르는 한 박자의 정적이 없으면 절대 웃기지 않다.</p>
-
-      <div class="yt-grid">
-        <div class="yt-card">
-          <div><span class="yt-tag">침묵 타이밍 · COR-A-040</span><h4>잭 베니 〈돈이냐 목숨이냐〉</h4><p>대사보다 '침묵의 길이' 자체가 펀치라인의 절반을 완성하는 라디오 코미디의 전설.</p></div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=Jack+Benny+your+money+or+your+life" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
-        </div>
-        <div class="yt-card">
-          <div><span class="yt-tag">지시어 충돌 · COR-A-039</span><h4>애벗과 코스텔로 〈Who's on First?〉</h4><p>의문사와 고유명사가 초고속 리듬으로 충돌하며 연쇄 오해를 쌓아 올리는 만담 악보의 교과서.</p></div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=Abbott+and+Costello+Whos+on+First" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
-        </div>
-        <div class="yt-card">
-          <div><span class="yt-tag">반격언 타이밍 · COR-A-048</span><h4>박명수 〈무한도전 어록〉</h4><p>"늦었다고 생각할 때가 진짜 너무 늦었다" — 익숙한 격언의 리듬을 그대로 타다 마지막 2음절에서 뒤집는 기술.</p></div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=%EB%B0%95%EB%AA%85%EC%88%98+%EB%AC%B4%ED%95%9C%EB%8F%84%EC%A0%84+%EC%96%B4%EB%A1%9D" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
-        </div>
-        <div class="yt-card">
-          <div><span class="yt-tag">억제 역설 · COR-A-051</span><h4>다운타운 〈절대 웃으면 안 되는〉</h4><p>웃음 금지 규칙과 미세 자극의 반복 타이밍이 전염성 폭소를 일으키는 일본 예능 구조.</p></div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=Gaki+no+Tsukai+No+Laughing" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHAPTER 10 -->
-  <section class="chapter" data-ch="9">
-    <div class="ch-kicker">Chapter 10 · 일상의 뇌과학과 사회적 접착제 (Edward Hallowell Style)</div>
-    <h1 class="ch-title">농담 없는 웃음 — 평범한 하루를 버티게 하는 접착제</h1>
-    <p class="ch-lead">하루 동안 우리가 터뜨리는 웃음 열 번 중 여덟 번은 농담 때문이 아니다. 친구와 차를 마시며 나누는 사소한 한마디 뒤에 숨은 진화의 선물을 들여다본다.</p>
-
-    <figure>
-      <img src="./assets/ch10_everyday_bonding.jpg" alt="작은 나무 식탁에 둘러앉아 차를 마시며 자연스럽게 웃는 네 친구와 그 사이를 부드럽게 잇는 황금빛 연결선 일러스트" />
-      <figcaption>그림 8. 로버트 프로빈의 현장 관찰이 증명했듯, 웃음은 혼자 있을 때보다 함께 있을 때 30배 더 자주 터지는 '인간의 사회적 접착제'다.</figcaption>
-    </figure>
-
-    <div class="chapter-body">
-      <p class="dropcap">신경과학자 로버트 프로빈은 실험실 대신 대학 캠퍼스와 쇼핑몰로 걸어 나가 평범한 사람들이 웃는 순간 1,200건을 몰래 기록했다. 그리고 웃음 바로 직전에 어떤 말이 오갔는지 적어 내려가다 깜짝 놀랐다. <em>"어디 갔다 왔어? 하하하!"</em>, <em>"만나서 반가워! 하하하!"</em>, <em>"나 먼저 갈게! 하하하!"</em> 놀랍게도 일상 웃음의 <strong>80% 이상은 전혀 웃기지 않은 평범한 문장</strong> 직후에 터져 나왔다. (<code>COR-A-038</code>)</p>
-
-      <p>게다가 사람들은 혼자 있을 때보다 누군가와 함께 있을 때 <strong>약 30배 더 자주 웃었다.</strong> 2025년 철학·신경과학 통합 연구(Sugano et al., <code>PMC12378946</code>)는 웃음이 뇌의 <strong>메타안정성(metastability)과 인지적 유연성</strong>을 열어주고, 타인의 정서와 빠르게 동기화되는 전신적(embodied) 상태임을 강조한다. 곽튜브·빠니보틀의 여행 유튜브(<code>COR-A-057</code>)나 김숙·송은이의 〈비밀보장〉(<code>COR-A-058</code>)이 화려한 개그 없이도 우리를 웃게 만드는 이유는, 화면 너머로 <strong>"우리 같이 이 어설픈 하루를 건너가고 있어"</strong>라는 따뜻한 사회적 신호가 건너오기 때문이다.</p>
-
-      <div class="case-box">
-        <h4>☕ 오늘 하루를 위한 존 레이티 · 에드워드 할로웰의 처방</h4>
-        웃음은 특별한 재능을 가진 코미디언만의 전유물이 아니다. 누군가의 평범한 말끝에 1초 먼저 웃어주는 것만으로도 상대의 편도체 경계심이 내려가고, 대화의 뇌파가 동기화된다. <strong>최고의 유머는 상대를 이기는 재치가 아니라, 상대가 숨 쉴 공간을 열어주는 친화적 웃음</strong>이다.
-      </div>
-    </div>
-  </section>
-
-  <!-- CHAPTER 11 -->
-  <section class="chapter" data-ch="10">
-    <div class="ch-kicker">Chapter 11 · 다언어 유머와 국경을 넘는 몸짓 (G16 · G31)</div>
-    <h1 class="ch-title">번역하면 죽는 농담, 국경을 넘는 몸짓</h1>
-    <p class="ch-lead">왜 한국어 아재 개그와 광둥어 주성치의 말장난은 영어로 옮기는 순간 식어버리는데, 미스터 빈과 자크 타티의 몸짓은 지구 반대편에서도 똑같이 터질까?</p>
-
-    <div class="chapter-body">
-      <p class="dropcap">홍콩의 주성치 영화 〈소림축구〉(<code>COR-A-006</code>)를 광둥어 원어로 볼 때와 자막으로 볼 때의 온도 차이는 언어 유머학(<code>G16</code>)의 가장 흥미로운 실험실이다. 광둥어는 성조(9성)와 동음이의어가 극도로 풍부해, 한 문장 안에 겹겹의 말장난(무리두, 無厘頭)이 숨어 있다. 하지만 이를 성조가 없는 영어·한국어로 직역하면 음운 충돌이 증발해 버린다. (<code>HY-003</code>: 음운 의존 유머의 직역 손실 필연성 가설)</p>
-
-      <p>반면 프랑스의 <strong>자크 타티</strong> 〈플레이타임〉(<code>COR-A-043</code>), 영국의 <strong>미스터 빈</strong> 〈수영장 다이빙대〉(<code>COR-A-034</code>), 중국의 <strong>천페이쓰</strong> 〈국수 먹기〉 마임(<code>COR-A-053</code>), 독일 <strong>로리오</strong>의 〈식당의 국수〉(<code>COR-A-044</code>)는 언어의 벽을 가볍게 뛰어넘는다. 중력, 체면, 실수, 눈치, 허세처럼 <strong>인간이라는 종(species)이 공통으로 가진 신체와 사회적 본능</strong>을 건드리기 때문이다.</p>
-
-      <div class="yt-grid">
-        <div class="yt-card">
-          <div><span class="yt-tag">프랑스 시각 무언극 · COR-A-043</span><h4>자크 타티 〈Playtime〉</h4><p>현대 유리 빌딩과 자동문 앞에서 벌어지는 인간의 미세한 착각을 대사 없이 포착한 걸작.</p></div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=Jacques+Tati+Playtime+glass+door" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
-        </div>
-        <div class="yt-card">
-          <div><span class="yt-tag">독일 예절 풍자 · COR-A-044</span><h4>로리오 〈식당의 국수 (Die Nudel)〉</h4><p>프로포즈 도중 얼굴에 붙은 국수 한 가닥과 예의를 지키려는 시선의 사투 — 독일 유머의 정점.</p></div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=Loriot+Die+Nudel" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
-        </div>
-        <div class="yt-card">
-          <div><span class="yt-tag">중국 무소품 마임 · COR-A-053</span><h4>천페이쓰 〈국수 먹기 (吃面条)〉</h4><p>빈 그릇과 젓가락만으로 NG가 반복되며 과식하는 고통을 표현한 중국 현대 소품극의 효시.</p></div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=%E9%99%88%E4%BD%A9%E6%96%AF+%E5%90%83%E9%9D%A2%E6%9D%A1" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
-        </div>
-        <div class="yt-card">
-          <div><span class="yt-tag">영국 부조리극 · COR-A-042</span><h4>몬티 파이선 〈죽은 앵무새〉</h4><p>명백히 죽은 앵무새를 놓고 "쉬고 있을 뿐"이라 우기는 끝없는 동의어 연쇄의 논리 붕괴.</p></div>
-          <a class="yt-link" href="https://www.youtube.com/results?search_query=Monty+Python+Dead+Parrot+sketch" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHAPTER 12 -->
-  <section class="chapter" data-ch="11">
-    <div class="ch-kicker">Chapter 12 · 연구소장의 서재 — 사람 사례 100선 &amp; 글로벌 217인물 도감</div>
-    <h1 class="ch-title">웃음을 연구하는 사람의 노트</h1>
-    <p class="ch-lead">이 책은 여기서 끝나지 않는다. 지금까지 100건의 실제 사람·유튜브·임상·고전 사례와 217명의 인물이 모였고, 아래 검색창에서 지금 바로 펼쳐 볼 수 있다.</p>
-
-    <div class="chapter-body">
-      <p class="dropcap">올리버 색스는 평생 진료 노트를 적으며 "질병을 연구하는 것이 아니라, 그 질병을 겪고 있는 한 사람을 연구한다"고 말했다. 웃음학 역시 마찬가지다. 우리가 36개 분과를 세우고, 178개의 연구 표준을 만들고, 650인의 세계 유머 인물 지도를 그리는 이유는 결국 <strong>인간이 왜 웃고, 어떻게 서로를 살리며, 어떤 순간에 삶이 가벼워지는지</strong>를 내 눈으로 직접 이해하기 위해서다.</p>
-
-      <h2>실제 사람 · 유튜브 · 임상 사례 100건 바로 찾아 읽기</h2>
-      <div class="people-search-wrap">
-        <input id="readerCaseSearch" type="search" placeholder="사례 100건 검색 (예: 숏박스, 문상훈, 김형곤, 잭 베니, 로리오, 유재석, 침팬지, TIA)..." />
-        <div id="readerCaseResults"></div>
-      </div>
-
-      <h2>글로벌 유머 인물 217명 (10개 언어권 · 207슬롯 배정)</h2>
-      <div class="people-search-wrap">
-        <input id="readerActorSearch" type="search" placeholder="인물 217명 검색 (예: 한국어, 일본어, 프랑스어, 채플린, 이수지, 바셈 유세프)..." />
-        <div id="readerActorResults"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DYNAMIC STORYBOOK LIBRARY VIEW (180 Chapters / 100 Cases / 20 Concepts / 34 Theories / 26 Hypotheses / 17 Papers / 36 Fields) -->
-  <section id="storyLibraryView" style="display:none">
-    <div id="libHeader" style="margin-bottom:18px;font-family:var(--font-sans)">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
-        <input id="libSearch" type="search" placeholder="이야기 검색 (제목, 인물, 키워드)..." style="flex:1;min-width:200px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--paper);color:var(--text);font-size:0.9rem" />
-        <select id="libVolFilter" style="display:none;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--paper);color:var(--text);font-size:0.88rem"></select>
-      </div>
-      <div id="libCount" style="font-size:0.82rem;color:var(--muted)"></div>
-    </div>
-    <div id="libStoryList"></div>
-  </section>
-
-</article>
-
-<footer class="bottom-nav">
-  <div class="bottom-inner">
-    <button id="prevCh" class="tbtn">← 이전 장</button>
-    <span id="pageInd" class="page-ind">1 / 12장</span>
-    <button id="nextCh" class="tbtn tbtn-accent">다음 장 →</button>
-  </div>
-</footer>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
 
 <script>
-let curCh = parseInt(localStorage.getItem('gelotology_reader_ch') || '0', 10) || 0;
-let curFs = parseInt(localStorage.getItem('gelotology_reader_fs') || '18', 10) || 18;
-let curLib = 'featured';
-let BUNDLE = null;
+// 12 Featured Illustrated Narrative Chapters (Oliver Sacks / Hallowell / Ratey Style)
+const FEATURED_BOOK = [
+  {
+    id: "FEAT-01", cat: "대표 12장", kicker: "Chapter 01 · 임상 신경과학 (Oliver Sacks Style)",
+    title: "재미없는데 2분간 웃어버린 남자",
+    lead: "웃음은 정말 '즐거움의 결과'일까? 뇌졸중 전조와 소아 뇌전증 병실에서 마주친 사람들은 우리 상식의 가장 단단한 벽을 조용히 무너뜨린다.",
+    html: `
+      <figure><img src="./assets/sacks_brain_laughter.jpg" alt="뇌와 웃음 신경 회로"/><figcaption>그림 1. 웃음은 전전두엽(인지 평가)·변연계(정서)·뇌간 및 안면신경(운동 출력)이 독립적으로 맞물리는 이중 경로 현상이다.</figcaption></figure>
+      <p>59세의 한 남성이 신경과 진료실에 들어왔을 때, 그가 호소한 증상은 언뜻 들으면 기이한 농담 같았다. 아무도 웃긴 말을 하지 않았고, 본인 역시 조금도 즐겁지 않은데, 갑자기 호흡이 가빠지더니 거친 콧소리가 섞인 웃음이 약 2분 동안 멈추지 않고 터져 나온다는 것이었다. (Dulamea et al., 2015, <code>PMC4603769</code> / <code>COR-H-003</code>)</p>
+      <p>올리버 색스가 진료실에서 수많은 환자의 이상 행동 속에서 인간 뇌의 숨겨진 설계도를 읽어냈듯, 이 남성의 '재미없는 웃음'은 우리에게 결정적인 진실을 알려준다. 검사 결과, 그의 웃음은 유머 감각이 아니라 <strong>일과성 허혈발작(TIA)의 전구 증상</strong>이었다. 대뇌 피질과 뇌간을 잇는 억제 회로에 일시적으로 혈류가 막히자, 뇌간에 대기하고 있던 '웃음 운동 프로그램'이 주인의 허락도 없이 혼자 발사되어 버린 것이다.</p>
+      <h2>뇌의 두 갈래 길: "웃기다"와 "웃음이 난다"는 다르다</h2>
+      <p>우리는 보통 <em>유머를 이해한다 → 재미를 느낀다 → 그래서 웃는다</em>는 일직선을 믿는다. 하지만 2023년 보고된 젊은 환자는 뇌 속의 작은 양성 종양(신경교종, <code>PMC10285542</code> / <code>COR-H-004</code>) 때문에 하루에도 수차례 웃음 발작을 겪었고, 종양을 절제하자마자 3년 넘게 발작이 완전히 사라졌다. 2025년 엔젤만 증후군 연구(<code>PMC11872623</code> / <code>COR-H-006</code>)는 웃음이 오히려 실신(gelastic syncope)을 유발할 수 있음을 증명했다.</p>
+      <p>반대의 해리도 매일 일어난다. 밤늦게 기가 막힌 풍자 글을 읽으며 속으로 감탄하지만 얼굴에는 미소 하나 짓지 않는 순간. 유머 인지와 재미는 100% 작동했지만, 웃음 출력은 0%다. 웃음학의 제1원칙은 여기서 시작한다: <strong>웃음(행동)과 유머(인지)는 뇌에서 서로 분리 가능한 두 회로다(HY-001).</strong></p>
+      <div class="case-box"><h4>📌 핵심 임상 사람 사례 3건</h4>• 59세 TIA 남성 (<code>PMC4603769</code>): 재미 0 상태에서 2분간 병리적 웃음 발작.<br/>• 신경교종 소아 환자 (<code>PMC10285542</code>): 종양 절제 직후 웃음 발작 완전 소실.<br/>• 엔젤만 증후군 (<code>PMC11872623</code>): 웃음 유발 실신(gelastic syncope) 감별.</div>
+    `
+  },
+  {
+    id: "FEAT-02", cat: "대표 12장", kicker: "Chapter 02 · 타이밍과 무표정의 심리학",
+    title: "15분을 버틴 뒤 '그 사람 죽었나요?'라고 묻는 법",
+    lead: "마크 트웨인, 버스터 키튼, 최양락. 시대와 대륙이 다른 세 사람의 공통점은 '절대 먼저 웃지 않는 얼굴'과 '기다림의 시간'이다.",
+    html: `
+      <figure><img src="./assets/comedy_stage_anatomy.jpg" alt="무성영화 키튼부터 스탠드업, 유튜브까지"/><figcaption>그림 2. 1928년 버스터 키튼부터 1970년대 스탠드업, 2020년대 유튜브까지 — 무대는 바뀌어도 '예측과 어긋남'의 리듬은 살아남는다.</figcaption></figure>
+      <p>1869년 이탈리아를 여행하던 마크 트웨인은 온갖 유적지를 과장되게 자랑하는 가이드들을 골탕 먹일 무기를 발명했다. 가이드가 고대 조각상이나 콜럼버스의 업적을 열정적으로 떠들고 나면, 트웨인과 친구들은 곧바로 농담을 던지지 않았다. 대신 <em>"5분, 10분, 15분 — 버틸 수 있는 한 최대한 오래"</em> 멍하니 침묵하며 쳐다보다가, 세상에서 가장 순진하고 더듬거리는 목소리로 딱 한 마디를 물었다.</p>
+      <p><strong>"저… 그 사람 죽었나요?(Is—is he dead?)"</strong> (<code>Twain_pg3176.txt</code> 8347·8436행 / <code>COR-A-012</code>)</p>
+      <h2>무표정(Deadpan)이 뇌의 예측 오차를 키우는 법</h2>
+      <p>존 레이티가 강조하듯 인간의 뇌는 <strong>'예측 기계'</strong>다. 15분 침묵 동안 뇌는 "이제 감탄사가 나오겠지"라는 텐션을 끝까지 끌어올린다. 바로 그 정점에서 300년 전 위인에게 "죽었나요?"라고 묻는 순간, 예측 오차가 폭발한다. 1928년 〈스팀보트 빌 주니어〉에서 2톤짜리 집 앞면이 쏟아져 내리는 찰나 창문 구멍을 통과하고도 돌부처처럼 서 있는 버스터 키튼(<code>COR-A-014</code>), 느린 호흡과 침묵 끝에 반어를 던지는 최양락(<code>COR-A-017</code>) 모두 같은 원리다.</p>
+      <div class="yt-card"><h4>🎬 유튜브 바로보기</h4><a class="yt-link" href="https://www.youtube.com/results?search_query=Buster+Keaton+Steamboat+Bill+Jr+house+falling" target="_blank" rel="noopener">▶ 버스터 키튼 집 붕괴 장면</a> <a class="yt-link" href="https://www.youtube.com/results?search_query=%EC%B5%9C%EC%96%91%EB%9D%BD+%EC%95%8C%EA%B9%8C%EA%B8%B0" target="_blank" rel="noopener">▶ 최양락 알까기</a></div>
+    `
+  },
+  {
+    id: "FEAT-03", cat: "대표 12장", kicker: "Chapter 03 · 진화와 뇌의 기원 (John Ratey Style)",
+    title: "침팬지 아지보가 형의 등을 찌르고 눈을 쳐다본 이유",
+    lead: "동물원 관찰 기록 142건과 실험실 쥐의 초음파 녹음기는 웃음의 뿌리가 언어보다 수천만 년 먼저 시작되었음을 증언한다.",
+    html: `
+      <figure><img src="./assets/ape_human_play.jpg" alt="어린 침팬지의 장난 놀림과 인간 아기의 웃음"/><figcaption>그림 3. 어린 침팬지가 상대의 등을 찌르고 얼굴을 응시하는 '장난 놀림'은 생후 8개월 인간 아기의 '까꿍' 놀이와 놀라울 만큼 닮아 있다.</figcaption></figure>
+      <p>2017년 8월 1일, 어린 침팬지 아지보(Azibo)는 성체 로보(Lobo)의 등 뒤로 슬금슬금 다가가 손가락으로 등을 툭 찌른 뒤, 도망치지 않고 <strong>로보의 얼굴을 뚫어져라 쳐다보았다.</strong> (Laumer et al., 2024, <code>PMC10864999</code> / <code>COR-C-008</code>)</p>
+      <p>4종 대형 유인원의 75시간 영상에서 찾아낸 142건의 자발적 장난 놀림 중, 가해자가 상대의 얼굴 반응을 응시한 비율은 <strong>87%</strong>에 달했다. 반면 놀이 표정(playface)은 10%에 불과했다. 장난이 싸움으로 번지지 않는지, 상대가 내 예측 위반에 어떻게 반응하는지를 확인하기 위해서다. 생후 8개월 인간 아기가 장난감을 건네는 척하다 쓱 빼며 엄마 눈을 쳐다보는 행동과 똑같다.</p>
+      <p>실험실 쥐(rat) 역시 배를 간지럽히면 인간 귀에 들리지 않는 <strong>50kHz 초음파 발성</strong>을 쏟아내며 긍정 정서 편향과 강한 상관(<code>r = 0.8911</code>, <code>PMC7533284</code>)을 보인다. 안전한 신체 접촉과 예측 위반 놀이가 뇌의 보상 회로를 켜는 바닥층은 수천만 년 전부터 공유되어 왔다.</p>
+    `
+  },
+  {
+    id: "FEAT-04", cat: "대표 12장", kicker: "Chapter 04 · 현대 사람 & 유튜브 사례 (Hallowell & Ratey Style)",
+    title: "유튜브 시대, 왜 우리는 '장기연애'와 '문쌤'에 무너지는가",
+    lead: "화려한 세트도 억지 펀치라인도 없다. 스마트폰 화면 속 현대 코미디언들이 인간의 뇌를 단 10초 만에 무장해제시키는 실제 사람 사례들.",
+    html: `
+      <p>에드워드 할로웰이 늘 강조하듯 사람은 <strong>"나만 그런 게 아니었구나!"</strong>라고 느끼는 순간 가장 따뜻한 안도감을 얻는다. 오늘날 유튜브 코미디의 명장면들은 우리 일상의 너무나 사소하고 부끄러운 미세 습관을 현미경처럼 확대해 보여준다.</p>
+      <div class="yt-card"><h4>숏박스 〈장기연애〉 (COR-A-024)</h4>11년 차 커플의 무심한 말투·생활 습관을 소름 돋게 복제해 '인식의 전율'과 웃음을 동시에 유발한다.<br/><a class="yt-link" href="https://www.youtube.com/results?search_query=%EC%88%8F%EB%B0%95%EC%8A%A4+%EC%9E%A5%EA%B8%B0%EC%97%B0%EC%95%A0" target="_blank" rel="noopener">▶ 유튜브에서 보기</a></div>
+      <div class="yt-card"><h4>빠더너스 문상훈 〈일타강사 문쌤〉 (COR-A-025)</h4>극도로 정중한 학원 강사 말투가 분필 소리에 0.5초 만에 분노로 폭발했다가 다시 미소로 복귀하는 정서 급전환.<br/><a class="yt-link" href="https://www.youtube.com/results?search_query=%EB%B9%A0%EB%8D%94%EB%84%88%EC%8A%A4+%EB%AC%B8%EC%8C%A4+%ED%95%9C%EA%B5%AD%EC%A7%80%EB%A6%AC" target="_blank" rel="noopener">▶ 유튜브에서 보기</a></div>
+      <div class="yt-card"><h4>피식대학 〈한사랑산악회〉 (COR-A-026)</h4>5060 중년 세대의 언어 습관을 조롱 대신 애정 어린 해학(<code>CON-006</code>)으로 재현해 세대 공감을 끌어낸다.<br/><a class="yt-link" href="https://www.youtube.com/results?search_query=%ED%94%BC%EC%8B%9D%EB%8C%80%ED%95%99+%ED%95%9C%EC%82%AC%EB%9E%91%EC%82%B0%EC%95%85%ED%9A%8C" target="_blank" rel="noopener">▶ 유튜브에서 보기</a></div>
+      <div class="yt-card"><h4>이수지 〈핫이슈지 / SNL〉 (COR-A-027)</h4>특정 직업·인플루언서의 호흡·손짓·억양을 과장 없이 초정밀 복제하는 관찰 모사.<br/><a class="yt-link" href="https://www.youtube.com/results?search_query=%EC%9D%B4%EC%88%98%EC%A7%80+%ED%95%AB%EC%9D%B4%EC%8A%88%EC%A7%80" target="_blank" rel="noopener">▶ 유튜브에서 보기</a></div>
+      <div class="yt-card"><h4>탁재훈 〈노빠꾸 탁재훈〉 (COR-A-028) &amp; 장도연 〈살롱드립〉 (COR-A-029)</h4>준비된 대본을 0.5초 만에 깨는 즉흥 역공(탁재훈)과, 공격성 0%의 극존칭 속에 재치를 숨기는 안전 프레임(장도연).<br/><a class="yt-link" href="https://www.youtube.com/results?search_query=%EB%85%B8%EB%B9%A0%EA%BE%B8+%ED%83%81%EC%9E%AC%ED%9B%88" target="_blank" rel="noopener">▶ 탁재훈</a> <a class="yt-link" href="https://www.youtube.com/results?search_query=%EC%9E%A5%EB%8F%84%EC%97%B0+%EC%82%B4%EB%A1%B1%EB%93%9C%EB%A6%BD" target="_blank" rel="noopener">▶ 장도연</a></div>
+      <div class="yt-card"><h4>침착맨 〈삼국지〉 (COR-A-030) &amp; 유병재 〈웃으면 안 되는 생일파티〉 (COR-A-031)</h4>장엄한 고전을 직장인 수준으로 끌어내리는 격하(Bathos)와, 금지 규칙이 오히려 폭소를 부르는 억제 역설.<br/><a class="yt-link" href="https://www.youtube.com/results?search_query=%EC%B9%A8%EC%B0%A9%EB%A7%A8+%EC%82%BC%EA%B5%AD%EC%A7%80" target="_blank" rel="noopener">▶ 침착맨</a> <a class="yt-link" href="https://www.youtube.com/results?search_query=%EC%9C%A0%EB%B3%91%EC%9E%AC+%EC%9B%83%EC%9C%BC%EB%A9%B4+%EC%95%88%EB%90%98%EB%8A%94+%EC%83%9D%EC%9D%BC%ED%8C%8C%ED%8B%B0" target="_blank" rel="noopener">▶ 유병재</a></div>
+    `
+  },
+  {
+    id: "FEAT-05", cat: "대표 12장", kicker: "Chapter 05 · 세계 문화사와 웃음의 스펙트럼",
+    title: "기원전 인도의 6단계 웃음부터 조선 선비의 헛웃음까지",
+    lead: "인도의 연극학자들은 이미 기원전후에 웃음을 6단계로 해부했고, 조선의 이야기꾼들은 권력 앞에서 다치지 않고 웃는 법을 발명했다.",
+    html: `
+      <figure><img src="./assets/laughter_spectrum_art.jpg" alt="6단계 웃음 스펙트럼"/><figcaption>그림 4. 잔잔한 미소(Smita)에서 실소·헛웃음을 거쳐 온몸이 흔들리는 폭소(Atihasita)까지 정교한 연속 스펙트럼.</figcaption></figure>
+      <p>기원전후 인도의 고전 연극학 저서 『나티야샤스트라』 제6장은 웃음(<em>Hāsya Rasa</em>)을 입꼬리만 살짝 올라가는 고요한 미소(<em>Smita</em>)부터 눈물이 핑 돌며 몸을 가누지 못하는 폭소(<em>Atihasita</em>)까지 정확히 <strong>6단계 신체 강도 스펙트럼</strong>으로 나누어 기록했다. (<code>COR-B-007</code>)</p>
+      <p>신분과 권력이 서슬 퍼렇던 조선의 소화집 『용재총화』·『어우야담』(<code>COR-B-006</code>)과 김유정의 「동백꽃」·「봄·봄」(<code>COR-A-004</code>, <code>COR-A-015</code>)은 화자 스스로를 순박하고 어수룩하게 낮추는 전략으로 따뜻한 극적 아이러니를 빚어냈다. 9세기 바그다드 알자히즈의 『구두쇠의 책』(<code>COR-B-008</code>)은 인색함이라는 규범 위반을 정교한 철학 논리로 과잉 합리화시켜 인간의 위선을 지적 웃음으로 승화시켰다.</p>
+    `
+  },
+  {
+    id: "FEAT-06", cat: "대표 12장", kicker: "Chapter 06 · 따뜻한 임상 심리학 (Edward Hallowell Style)",
+    title: "웃음을 두려워하는 뇌",
+    lead: "어떤 이에게 웃음은 가장 따뜻한 포옹이지만, 어떤 이에게는 온몸이 굳어지는 공포다.",
+    html: `
+      <p>타인의 웃음소리를 들을 때마다 "저 사람들이 나를 비웃고 있다"고 느끼며 심장이 뛰고 위축되는 <strong>비웃음 공포증(Gelotophobia)</strong>을 겪는 이들이 있다. 2026년 788명을 대상으로 한 최신 연구(Lau et al., <code>PMC13739008</code> / <code>HY-006</code>)는 일반 사회불안과 성격 요인을 모두 통제한 뒤에도, 비웃음 공포증이 특히 <strong>'스스로를 웃어넘기는 힘'과 '스트레스 속 유머 사용'</strong>을 선택적으로 억제함을 입증했다.</p>
+      <p>반면 같은 해 직장인 302명 연구(<code>PMC13811938</code>)는 리더의 따뜻한 친화 유머가 구성원에게 심리적 안전감을 주어, 조직을 위해 용기 있게 이의를 제기하는 건설적 행동으로 이어진다는 사실을 보여주었다. 유재석(<code>COR-A-047</code>)이나 장도연(<code>COR-A-029</code>)이 내향적 게스트의 긴장을 풀어주는 힘 역시 "이 공간의 웃음은 공격이 아니라 안전 신호"라는 확신에서 나온다.</p>
+    `
+  },
+  {
+    id: "FEAT-07", cat: "대표 12장", kicker: "Chapter 07 · 계산 웃음학과 인간 vs AI (P13)",
+    title: "AI는 왜 완벽한 문장을 쓰고도 우리를 웃기지 못하는가",
+    lead: "문법도 완벽하고 반전 구조도 교과서 그대로다. 그런데 왜 언어모델이 만든 농담을 읽으면 입꼬리가 올라가지 않을까?",
+    html: `
+      <figure><img src="./assets/ch7_ai_vs_human.jpg" alt="인간 코미디언 vs 자동 타자기 인형"/><figcaption>그림 5. 인간 코미디언은 관객의 호흡과 공유된 상처를 실시간으로 느끼며 조율하지만, 기계는 확률적으로 안전한 패턴만 조립한다.</figcaption></figure>
+      <p>2026년 발표된 <strong>이중 경로 부조화 이론</strong>(<code>PMC13714042</code> / <code>THY-005</code>)은 유머를 사전적 논리만 비트는 <em>명제적 경로</em>와, 생생한 신체 감각을 떠올리게 하는 <em>심상적·체화된 경로</em>로 나눈다. AI는 텍스트 통계로 명제적 말장난은 쉽게 조립하지만, 배고파 본 적도, 직장 상사 눈치를 보며 헛웃음을 지어 본 적도 없다.</p>
+      <p>게다가 언어모델은 확률적으로 가장 '그럴듯하고 안전한' 다음 단어를 고른다. 하지만 웃음은 뇌가 전혀 예상하지 못한 <strong>날카로운 예측 오차</strong>를 맞았을 때 터진다. 데이브 샤펠(<code>COR-A-055</code>)이나 빌 버(<code>COR-A-036</code>)가 금기선 바로 앞까지 다가갔다가 자기비하로 안전 착지할 때, 관객은 그 위험 감수 자체에서 짜릿한 쾌감을 느낀다.</p>
+    `
+  },
+  {
+    id: "FEAT-08", cat: "대표 12장", kicker: "Chapter 08 · 권력, 풍자, 그리고 검열의 역사 (G33)",
+    title: "권력의 코앞에서 목숨을 걸고 웃긴 사람들",
+    lead: "폭군도 총칼은 막을 수 있지만, 자신을 향한 웃음소리는 끝내 막지 못한다.",
+    html: `
+      <figure><img src="./assets/ch8_power_satire.jpg" alt="권력 앞에 손거울을 비추는 광대와 풍자가"/><figcaption>그림 6. 풍자(CON-007)는 약자를 밟는 조롱(CON-008)과 정반대다. 위를 향해 거울을 들이밀어 권력의 거품을 빼는 '상향 전복'의 기술이다.</figcaption></figure>
+      <p>기원전 423년 아테네에서 아리스토파네스는 〈구름〉(<code>COR-A-020</code>)으로 소크라테스를 공중 바구니에 매달았고, 17세기 몰리에르는 〈타르튀프〉(<code>COR-A-009</code>)로 5년간 상연 금지를 겪었다. 1986년 한국 군사정권 말기, 코미디언 <strong>김형곤</strong>은 아부하는 임원들에게 <em>"잘 돼야 될 텐데~"</em>라고 한 마디 던져 검열을 뚫고 전 국민을 통쾌하게 웃겼다(<code>COR-A-046</code>). 2011년 이집트 심장외과 의사 <strong>바셈 유세프</strong>(<code>COR-A-054</code>)는 뉴스 패러디로 공포를 웃음으로 바꿨다.</p>
+      <div class="yt-card"><h4>🎬 풍자 명장면 바로보기</h4><a class="yt-link" href="https://www.youtube.com/results?search_query=%EA%B9%80%ED%98%95%EA%B3%A4+%ED%9A%8C%EC%9E%A5%EB%8B%98+%EC%9A%B0%EB%A6%AC+%ED%9A%8C%EC%9E%A5%EB%8B%98" target="_blank" rel="noopener">▶ 김형곤 회장님</a> <a class="yt-link" href="https://www.youtube.com/results?search_query=Bassem+Youssef+Al+Bernameg" target="_blank" rel="noopener">▶ 바셈 유세프</a> <a class="yt-link" href="https://www.youtube.com/results?search_query=Hape+Kerkeling+Hurz" target="_blank" rel="noopener">▶ 하페 케르켈링 Hurz!</a></div>
+    `
+  },
+  {
+    id: "FEAT-09", cat: "대표 12장", kicker: "Chapter 09 · 웃음의 악보(UHN)와 리듬의 뇌과학",
+    title: "0.3초의 침묵이 운명을 가른다 — 웃음의 악보",
+    lead: "같은 농담을 해도 어떤 사람은 폭소를 터뜨리고 어떤 사람은 분위기를 얼린다. 그 차이는 '박자와 쉼표'라는 악보에 있다.",
+    html: `
+      <figure><img src="./assets/ch9_music_rhythm_comedy.jpg" alt="오선지 위 쉼표와 웃음 음파"/><figcaption>그림 7. 코미디의 타이밍은 음악의 쉼표(rest)와 같다. 펀치라인 직전의 짧은 정적이 뇌의 주의력을 한 점에 모은다.</figcaption></figure>
+      <p>1948년 라디오 방송에서 강도가 구두쇠 캐릭터 <strong>잭 베니</strong>에게 "돈이냐, 목숨이냐!"고 소리쳤다. 3초가 넘는 무거운 침묵 끝에 베니가 투덜거리듯 던진 한 마디: <strong>"생각 중이오!(I'm thinking it over!)"</strong> (<code>COR-A-040</code>). 오스카 와일드의 <em>"A hand-bag?"</em>(<code>COR-A-007</code>) 역시 앞선 귀족적 엄숙함과 뒤따르는 한 박자 정적이 없으면 절대 웃기지 않다.</p>
+      <div class="yt-card"><h4>🎬 타이밍 명장면 바로보기</h4><a class="yt-link" href="https://www.youtube.com/results?search_query=Jack+Benny+your+money+or+your+life" target="_blank" rel="noopener">▶ 잭 베니</a> <a class="yt-link" href="https://www.youtube.com/results?search_query=Abbott+and+Costello+Whos+on+First" target="_blank" rel="noopener">▶ 애벗과 코스텔로</a> <a class="yt-link" href="https://www.youtube.com/results?search_query=%EB%B0%95%EB%AA%85%EC%88%98+%EB%AC%B4%ED%95%9C%EB%8F%84%EC%A0%84+%EC%96%B4%EB%A1%9D" target="_blank" rel="noopener">▶ 박명수 어록</a></div>
+    `
+  },
+  {
+    id: "FEAT-10", cat: "대표 12장", kicker: "Chapter 10 · 일상의 뇌과학과 사회적 접착제 (Hallowell Style)",
+    title: "농담 없는 웃음 — 평범한 하루를 버티게 하는 접착제",
+    lead: "하루 동안 우리가 터뜨리는 웃음 열 번 중 여덟 번은 농담 때문이 아니다.",
+    html: `
+      <figure><img src="./assets/ch10_everyday_bonding.jpg" alt="차를 마시며 웃는 네 친구와 황금빛 연결선"/><figcaption>그림 8. 로버트 프로빈의 현장 관찰이 증명했듯, 웃음은 혼자 있을 때보다 함께 있을 때 30배 더 자주 터지는 '인간의 사회적 접착제'다.</figcaption></figure>
+      <p>로버트 프로빈이 일상 대화 1,200건을 기록한 결과, 웃음의 <strong>80% 이상은 '어디 갔다 왔어?', '만나서 반가워' 같은 평범한 문장</strong> 뒤에 터져 나왔다(<code>COR-A-038</code>). 게다가 혼자 있을 때보다 함께 있을 때 <strong>약 30배</strong> 더 자주 웃었다. 2025년 철학·신경과학 통합 연구(<code>PMC12378946</code>)는 웃음이 뇌의 메타안정성과 인지적 유연성을 열어주는 전신적 상태임을 보여준다. 최고의 유머는 상대를 이기는 재치가 아니라, 상대가 숨 쉴 공간을 열어주는 친화적 웃음이다.</p>
+    `
+  },
+  {
+    id: "FEAT-11", cat: "대표 12장", kicker: "Chapter 11 · 다언어 유머와 국경을 넘는 몸짓 (G16 · G31)",
+    title: "번역하면 죽는 농담, 국경을 넘는 몸짓",
+    lead: "왜 광둥어 주성치의 말장난은 번역하면 식어버리는데, 미스터 빈과 자크 타티의 몸짓은 지구 반대편에서도 똑같이 터질까?",
+    html: `
+      <p>주성치의 〈소림축구〉(<code>COR-A-006</code>)는 성조가 풍부한 광둥어 동음이의어 위에 서 있기에 직역하면 음운 충돌이 증발한다(<code>HY-003</code>). 반면 프랑스의 <strong>자크 타티</strong>(<code>COR-A-043</code>), 영국의 <strong>미스터 빈</strong>(<code>COR-A-034</code>), 중국의 <strong>천페이쓰</strong>(<code>COR-A-053</code>), 독일의 <strong>로리오</strong>(<code>COR-A-044</code>)는 중력·체면·실수·눈치처럼 인류 공통의 신체와 사회적 본능을 건드려 번역 손실 0%로 작동한다.</p>
+      <div class="yt-card"><h4>🎬 국경을 넘는 명장면</h4><a class="yt-link" href="https://www.youtube.com/results?search_query=Jacques+Tati+Playtime+glass+door" target="_blank" rel="noopener">▶ 자크 타티</a> <a class="yt-link" href="https://www.youtube.com/results?search_query=Loriot+Die+Nudel" target="_blank" rel="noopener">▶ 로리오 국수</a> <a class="yt-link" href="https://www.youtube.com/results?search_query=Mr+Bean+Swimming+Pool+Official" target="_blank" rel="noopener">▶ 미스터 빈</a></div>
+    `
+  },
+  {
+    id: "FEAT-12", cat: "대표 12장", kicker: "Chapter 12 · 연구소장의 서재",
+    title: "웃음을 연구하는 사람의 노트",
+    lead: "좌측 상단 '☰ 목차 · 북마크'를 열면 12권 180장, 사람 사례 100편, 20개념, 34이론, 26가설, 17논문, 36분과, 그리고 650/650 세계 유머 인물 662명 전부를 이북 페이지로 읽고 북마크할 수 있습니다.",
+    html: `
+      <p>올리버 색스는 "질병을 연구하는 것이 아니라, 그 질병을 겪고 있는 한 사람을 연구한다"고 말했다. 우리가 36개 분과를 세우고 650인의 세계 유머 인물 지도를 완성한 이유 역시 결국 인간이 왜 웃고 어떻게 서로를 살리는지 내 눈으로 직접 이해하기 위해서다.</p>
+      <div class="case-box"><h4>📖 오닉스 Go 7 · 폴드 6 이북 리더 사용 팁</h4>• <strong>페이지 넘기기</strong>: 화면 좌/우 가장자리 터치, 좌우 스와이프, 또는 <strong>Go 7 물리 페이지 버튼(볼륨/화살표 키)</strong> 그대로 사용 가능!<br/>• <strong>폴드 6 펼침</strong>: 상단 <code>📖 2쪽</code> 버튼으로 종이책 2단 펼침 전환.<br/>• <strong>북마크 &amp; 메모</strong>: 읽던 쪽에서 <code>🔖 책갈피</code> 탭 한 번이면 정확한 장·페이지가 저장되고, <code>☰ 목차 · 북마크</code>에서 언제든 바로 점프합니다.</div>
+    `
+  }
+];
+
 let STORIES = null;
+let BUNDLE = null;
+let ALL_ITEMS = [...FEATURED_BOOK];
+let currentItemId = localStorage.getItem('gel_ebook_item') || 'FEAT-01';
+let currentPage = parseInt(localStorage.getItem('gel_ebook_page') || '0', 10) || 0;
+let totalPages = 1;
+let currentDrawerTab = 'toc';
+let currentCat = '대표 12장';
+
+const pageTrack = document.getElementById('pageTrack');
+const pageViewport = document.getElementById('pageViewport');
 
 function esc(v) {
   return String(v ?? '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 }
 
+// Theme, Font Size, Spread Mode
+let curFs = parseInt(localStorage.getItem('gel_ebook_fs') || '18', 10) || 18;
 function applyFs() {
   document.documentElement.style.setProperty('--fs', curFs + 'px');
-  localStorage.setItem('gelotology_reader_fs', String(curFs));
+  localStorage.setItem('gel_ebook_fs', String(curFs));
+  requestAnimationFrame(recalcPagination);
 }
 document.getElementById('fsDown').onclick = () => { curFs = Math.max(14, curFs - 1); applyFs(); };
 document.getElementById('fsUp').onclick = () => { curFs = Math.min(26, curFs + 1); applyFs(); };
-applyFs();
 
 function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t === 'light' ? '' : t);
-  document.getElementById('themePick').value = t;
-  document.getElementById('einkToggle').classList.toggle('active', t === 'eink');
-  localStorage.setItem('gelotology_reader_theme', t);
+  document.getElementById('themeSel').value = t;
+  document.getElementById('einkBtn').classList.toggle('active', t === 'eink');
+  localStorage.setItem('gel_ebook_theme', t);
 }
-document.getElementById('themePick').onchange = e => applyTheme(e.target.value);
-document.getElementById('einkToggle').onclick = () => {
-  const now = document.documentElement.getAttribute('data-theme') === 'eink' ? 'light' : 'eink';
-  applyTheme(now);
+document.getElementById('themeSel').onchange = e => applyTheme(e.target.value);
+document.getElementById('einkBtn').onclick = () => {
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'eink' ? 'light' : 'eink');
 };
-applyTheme(localStorage.getItem('gelotology_reader_theme') || 'light');
 
-const spreadBtn = document.getElementById('spreadToggle');
 function applySpread(on) {
   document.body.classList.toggle('spread-mode', on);
-  spreadBtn.classList.toggle('active', on);
-  localStorage.setItem('gelotology_reader_spread', on ? '1' : '0');
+  document.getElementById('spreadBtn').classList.toggle('active', on);
+  localStorage.setItem('gel_ebook_spread', on ? '1' : '0');
+  requestAnimationFrame(recalcPagination);
 }
-spreadBtn.onclick = () => applySpread(!document.body.classList.contains('spread-mode'));
-applySpread(localStorage.getItem('gelotology_reader_spread') === '1');
+document.getElementById('spreadBtn').onclick = () => applySpread(!document.body.classList.contains('spread-mode'));
 
-const chapters = document.querySelectorAll('.chapter');
-const pills = document.querySelectorAll('[data-ch]');
-function showChapter(idx) {
-  curCh = Math.max(0, Math.min(chapters.length - 1, idx));
-  chapters.forEach((c, i) => c.classList.toggle('active', curLib === 'featured' && i === curCh));
-  pills.forEach((p, i) => p.classList.toggle('active', i === curCh));
-  document.getElementById('pageInd').textContent = `${curCh + 1} / ${chapters.length}장`;
-  document.getElementById('prevCh').disabled = curCh === 0;
-  document.getElementById('nextCh').disabled = curCh === chapters.length - 1;
-  localStorage.setItem('gelotology_reader_ch', String(curCh));
-  window.scrollTo({ top: 0, behavior: document.documentElement.getAttribute('data-theme') === 'eink' ? 'auto' : 'smooth' });
+// Pagination Engine (Zero Scroll)
+function recalcPagination() {
+  const vw = pageViewport.clientWidth;
+  if (!vw) return;
+  const isSpread = document.body.classList.contains('spread-mode') && window.innerWidth >= 740;
+  const gap = isSpread ? 48 : 36;
+  const colW = isSpread ? Math.floor((vw - gap) / 2) : vw;
+  document.documentElement.style.setProperty('--col-gap', gap + 'px');
+  document.documentElement.style.setProperty('--col-w', colW + 'px');
+
+  // Force layout read after setting column width
+  const step = vw + gap;
+  const sw = pageTrack.scrollWidth;
+  totalPages = Math.max(1, Math.round((sw + gap) / step));
+  currentPage = Math.max(0, Math.min(totalPages - 1, currentPage));
+  pageTrack.style.transform = `translateX(-${currentPage * step}px)`;
+  updateProgressUI();
 }
-pills.forEach(p => p.onclick = () => { switchLib('featured'); showChapter(parseInt(p.dataset.ch, 10)); });
-document.getElementById('prevCh').onclick = () => showChapter(curCh - 1);
-document.getElementById('nextCh').onclick = () => showChapter(curCh + 1);
 
-function renderStoryCards(items, isChapter180) {
-  const q = (document.getElementById('libSearch').value || '').toLowerCase();
-  const vf = document.getElementById('libVolFilter').value;
-  let filtered = items.filter(it => {
-    if (isChapter180 && vf && String(it.volume_num) !== vf) return false;
-    if (!q) return true;
-    const blob = (it.title + ' ' + (it.kicker || '') + ' ' + (it.core_question || '') + ' ' + (it.paragraphs || []).join(' ')).toLowerCase();
-    return blob.includes(q);
+function updateProgressUI() {
+  const pct = totalPages <= 1 ? 100 : Math.round(((currentPage + 1) / totalPages) * 100);
+  document.getElementById('progText').textContent = `${currentPage + 1} / ${totalPages}쪽 (${pct}%)`;
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('prevPageBtn').disabled = (currentPage === 0 && getItemIndex() === 0);
+  document.getElementById('nextPageBtn').disabled = (currentPage >= totalPages - 1 && getItemIndex() >= ALL_ITEMS.length - 1);
+  localStorage.setItem('gel_ebook_item', currentItemId);
+  localStorage.setItem('gel_ebook_page', String(currentPage));
+  updateBookmarkBtnState();
+}
+
+function getItemIndex() {
+  return ALL_ITEMS.findIndex(x => x.id === currentItemId);
+}
+
+function openItem(id, targetPage = 0) {
+  const item = ALL_ITEMS.find(x => x.id === id) || ALL_ITEMS[0];
+  currentItemId = item.id;
+  currentPage = targetPage;
+  document.getElementById('topTitle').textContent = item.title;
+
+  if (item.html) {
+    pageTrack.innerHTML = `<div class="ch-kicker">${esc(item.kicker)}</div><h1>${esc(item.title)}</h1><p class="ch-lead">${esc(item.lead || '')}</p>${item.html}`;
+  } else {
+    const paras = (item.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('');
+    const yt = item.youtube_url ? `<div class="yt-card"><a class="yt-link" href="${esc(item.youtube_url)}" target="_blank" rel="noopener">▶ 유튜브에서 실제 장면 보기</a></div>` : '';
+    const link = item.url && !item.youtube_url ? `<div class="yt-card"><a class="yt-link" href="${esc(item.url)}" target="_blank" rel="noopener">📄 원문 논문 열기 (${esc(item.doi || item.id)})</a></div>` : '';
+    pageTrack.innerHTML = `<div class="ch-kicker">${esc(item.kicker || item.cat)}</div><h1>${esc(item.title)}</h1>${item.lead ? `<p class="ch-lead">${esc(item.lead)}</p>` : ''}${paras}${yt}${link}`;
+  }
+
+  // Recalculate once images finish loading
+  pageTrack.querySelectorAll('img').forEach(img => {
+    if (!img.complete) img.addEventListener('load', () => requestAnimationFrame(recalcPagination), { once: true });
   });
-  document.getElementById('libCount').textContent = `총 ${filtered.length}편의 이야기가 펼쳐져 있습니다 (검색·스크롤로 바로 읽기)`;
-  const listEl = document.getElementById('libStoryList');
-  listEl.innerHTML = filtered.slice(0, 60).map((it, idx) => {
-    const kicker = isChapter180 ? `제${it.volume_num}권 〈${it.volume_title}〉 · ${it.chapter_num}장 (${it.chapter_id})` : (it.kicker || it.id);
-    const paras = (it.paragraphs || []).map((p, pi) => `<p class="${pi === 0 ? 'dropcap' : ''}">${esc(p)}</p>`).join('');
-    const ytBtn = it.youtube_url ? `<p style="margin-top:8px"><a class="yt-link" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">▶ 유튜브에서 실제 장면 보기</a></p>` : '';
-    const doiBtn = it.url && !it.youtube_url ? `<p style="margin-top:8px"><a class="yt-link" href="${esc(it.url)}" target="_blank" rel="noopener">📄 원문 논문 열기 (${esc(it.doi || it.id)})</a></p>` : '';
-    return `<article style="padding:22px 0;border-bottom:1px solid var(--border)">
-      <div class="ch-kicker">${esc(kicker)}</div>
-      <h2 style="margin-top:4px;border-left:none;padding-left:0;font-size:1.35em">${esc(it.title)}</h2>
-      <div class="chapter-body">${paras}${ytBtn}${doiBtn}</div>
-    </article>`;
-  }).join('') || '<p>검색 조건에 맞는 이야기가 없습니다.</p>';
+  requestAnimationFrame(recalcPagination);
 }
 
-function renderLibrary() {
-  if (!STORIES) return;
-  const volSel = document.getElementById('libVolFilter');
-  volSel.style.display = curLib === 'chapters180' ? 'inline-block' : 'none';
-  if (curLib === 'chapters180') renderStoryCards(STORIES.chapters_180, true);
-  else if (curLib === 'cases100') renderStoryCards(STORIES.cases, false);
-  else if (curLib === 'concepts20') renderStoryCards(STORIES.concepts, false);
-  else if (curLib === 'theories34') renderStoryCards([...STORIES.theories, ...STORIES.hypotheses], false);
-  else if (curLib === 'papers17') renderStoryCards(STORIES.papers, false);
-  else if (curLib === 'fields36') renderStoryCards(STORIES.fields, false);
+function nextPage() {
+  if (currentPage < totalPages - 1) {
+    currentPage++;
+    recalcPagination();
+  } else {
+    const idx = getItemIndex();
+    if (idx >= 0 && idx < ALL_ITEMS.length - 1) openItem(ALL_ITEMS[idx + 1].id, 0);
+  }
 }
-
-function switchLib(lib) {
-  curLib = lib;
-  document.querySelectorAll('[data-lib]').forEach(b => b.classList.toggle('active', b.dataset.lib === lib));
-  const isFeat = lib === 'featured';
-  document.getElementById('featuredTocStrip').style.display = isFeat ? 'block' : 'none';
-  document.getElementById('storyLibraryView').style.display = isFeat ? 'none' : 'block';
-  document.querySelector('.bottom-nav').style.display = isFeat ? 'block' : 'none';
-  chapters.forEach((c, i) => c.classList.toggle('active', isFeat && i === curCh));
-  if (!isFeat) {
-    document.getElementById('libSearch').value = '';
-    renderLibrary();
-    window.scrollTo({ top: 0, behavior: 'auto' });
+function prevPage() {
+  if (currentPage > 0) {
+    currentPage--;
+    recalcPagination();
+  } else {
+    const idx = getItemIndex();
+    if (idx > 0) {
+      openItem(ALL_ITEMS[idx - 1].id, 9999);
+    }
   }
 }
 
-document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => switchLib(b.dataset.lib));
-document.getElementById('libSearch').addEventListener('input', renderLibrary);
-document.getElementById('libVolFilter').addEventListener('change', renderLibrary);
+document.getElementById('nextPageBtn').onclick = nextPage;
+document.getElementById('prevPageBtn').onclick = prevPage;
+document.getElementById('tapRight').onclick = nextPage;
+document.getElementById('tapLeft').onclick = prevPage;
 
-showChapter(curCh);
+// Keyboard & Onyx Boox Go 7 Physical Page-Turn Buttons
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); nextPage(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevPage(); }
+});
 
-// Live 100-case & 217-actor explorer inside Chapter 12
-function renderReaderCases() {
-  if (!BUNDLE) return;
-  const q = (document.getElementById('readerCaseSearch').value || '').toLowerCase();
-  const list = BUNDLE.cases.filter(c =>
-    !q || (c.case_id + c.title + (c.summary || '') + (c.traceable_locator || '')).toLowerCase().includes(q)
-  ).slice(0, 30);
-  document.getElementById('readerCaseResults').innerHTML = list.map(c => {
-    const isYt = (c.traceable_locator || '').includes('youtube.com');
-    return `<div class="people-card">
-      <div style="font-size:0.78rem;color:var(--muted)"><code>${esc(c.case_id)}</code> · 유형 ${esc(c.epistemic_type)}</div>
-      <div style="font-weight:700;margin:3px 0">${esc(c.title)}</div>
-      <div style="font-size:0.86rem;color:var(--muted);line-height:1.55">${esc(c.summary || '')}</div>
-      ${isYt ? `<div style="margin-top:6px"><a class="yt-link" href="${esc(c.traceable_locator)}" target="_blank" rel="noopener">▶ 유튜브에서 보기</a></div>` : ''}
-    </div>`;
-  }).join('') || '<p>검색 결과가 없습니다.</p>';
+// Touch Swipe for Mobile / Fold 6 / Boox Go 7
+let touchX = 0, touchY = 0;
+document.getElementById('bookFrame').addEventListener('touchstart', e => {
+  touchX = e.changedTouches[0].clientX;
+  touchY = e.changedTouches[0].clientY;
+}, { passive: true });
+document.getElementById('bookFrame').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchX;
+  const dy = e.changedTouches[0].clientY - touchY;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (dx < 0) nextPage(); else prevPage();
+  }
+}, { passive: true });
+
+window.addEventListener('resize', () => requestAnimationFrame(recalcPagination));
+
+// Bookmarks Management
+function getBookmarks() {
+  return JSON.parse(localStorage.getItem('gel_ebook_bookmarks') || '[]');
 }
-function renderReaderActors() {
-  if (!BUNDLE || !BUNDLE.creators) return;
-  const q = (document.getElementById('readerActorSearch').value || '').toLowerCase();
-  const list = (BUNDLE.creators.actors || []).filter(a =>
-    !q || (a.actor_id + a.name + (a.language_code || '') + (a.era_decade || '') + (a.notes || '')).toLowerCase().includes(q)
-  ).slice(0, 40);
-  document.getElementById('readerActorResults').innerHTML = list.map(a =>
-    `<div class="people-card">
-      <div style="font-size:0.78rem;color:var(--muted)"><code>${esc(a.actor_id)}</code> · ${esc(a.language_code || '-')} · ${esc(a.era_decade || '-')}</div>
-      <div style="font-weight:700;margin:2px 0">${esc(a.name)}</div>
-      <div style="font-size:0.85rem;color:var(--muted)">${esc(a.notes || '')}</div>
-    </div>`
-  ).join('') || '<p>검색 결과가 없습니다.</p>';
+function saveBookmarks(arr) {
+  localStorage.setItem('gel_ebook_bookmarks', JSON.stringify(arr));
 }
-document.getElementById('readerCaseSearch').addEventListener('input', renderReaderCases);
-document.getElementById('readerActorSearch').addEventListener('input', renderReaderActors);
+function isCurrentBookmarked() {
+  return getBookmarks().some(b => b.itemId === currentItemId && b.page === currentPage);
+}
+function updateBookmarkBtnState() {
+  const on = isCurrentBookmarked();
+  const btn = document.getElementById('bookmarkBtn');
+  btn.classList.toggle('active', on);
+  btn.textContent = on ? '🔖 저장됨' : '🔖 책갈피';
+}
+document.getElementById('bookmarkBtn').onclick = () => {
+  const bms = getBookmarks();
+  const idx = bms.findIndex(b => b.itemId === currentItemId && b.page === currentPage);
+  if (idx >= 0) {
+    bms.splice(idx, 1);
+  } else {
+    const item = ALL_ITEMS.find(x => x.id === currentItemId);
+    bms.unshift({
+      itemId: currentItemId, page: currentPage, total: totalPages,
+      title: item ? item.title : currentItemId, cat: item ? item.cat : '',
+      ts: new Date().toLocaleString('ko-KR')
+    });
+  }
+  saveBookmarks(bms);
+  updateBookmarkBtnState();
+  if (currentDrawerTab === 'bookmarks') renderDrawer();
+};
 
-Promise.all([
-  fetch('./data/bundle.json').then(r => r.json()),
-  fetch('./data/stories.json').then(r => r.json())
-]).then(([b, s]) => {
-  BUNDLE = b;
+// Drawer Controls
+const drawer = document.getElementById('drawer');
+const backdrop = document.getElementById('drawerBackdrop');
+function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); renderDrawer(); }
+function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
+document.getElementById('openDrawerBtn').onclick = openDrawer;
+document.getElementById('closeDrawerBtn').onclick = closeDrawer;
+backdrop.onclick = closeDrawer;
+
+document.querySelectorAll('.dtab').forEach(btn => btn.onclick = () => {
+  document.querySelectorAll('.dtab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentDrawerTab = btn.dataset.dtab;
+  renderDrawer();
+});
+
+function renderDrawer() {
+  const body = document.getElementById('drawerBody');
+  if (currentDrawerTab === 'toc') {
+    const cats = ['대표 12장', '12권 180장', '사람·유튜브 100편', '20 개념', '34 이론·26 가설', '17 논문', '36 분과'];
+    body.innerHTML = `<div class="cat-pills">${cats.map(c => `<button class="cpill ${c===currentCat?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+      <input id="tocSearch" class="search-box" type="search" placeholder="제목·인물·키워드 검색..." />
+      <div id="tocList"></div>`;
+    body.querySelectorAll('.cpill').forEach(p => p.onclick = () => { currentCat = p.dataset.cat; renderDrawer(); });
+    const renderList = () => {
+      const q = (document.getElementById('tocSearch').value || '').toLowerCase();
+      const items = ALL_ITEMS.filter(x => x.cat === currentCat && (!q || (x.title + ' ' + (x.kicker||'') + ' ' + x.id).toLowerCase().includes(q)));
+      document.getElementById('tocList').innerHTML = items.map(it =>
+        `<div class="item-row ${it.id===currentItemId?'current':''}" data-open="${esc(it.id)}">
+          <div class="it-sub">${esc(it.kicker || it.id)}</div>
+          <div class="it-ttl">${esc(it.title)}</div>
+        </div>`
+      ).join('') || '<p style="font-size:0.84rem;color:var(--muted)">항목이 없습니다.</p>';
+      document.querySelectorAll('[data-open]').forEach(el => el.onclick = () => {
+        openItem(el.dataset.open, 0);
+        closeDrawer();
+      });
+    };
+    document.getElementById('tocSearch').addEventListener('input', renderList);
+    renderList();
+  } else if (currentDrawerTab === 'bookmarks') {
+    const bms = getBookmarks();
+    body.innerHTML = bms.length ? bms.map((b, i) =>
+      `<div class="item-row">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+          <div data-jump="${i}" style="flex:1">
+            <div class="it-sub">${esc(b.cat)} · <strong>${b.page + 1} / ${b.total}쪽</strong> · ${esc(b.ts)}</div>
+            <div class="it-ttl">${esc(b.title)}</div>
+          </div>
+          <button class="tbtn" data-delbm="${i}">삭제</button>
+        </div>
+      </div>`
+    ).join('') : '<p style="font-size:0.86rem;color:var(--muted)">아직 저장한 북마크가 없습니다. 읽다가 상단 <strong>🔖 책갈피</strong> 버튼을 누르면 정확한 장과 페이지가 저장됩니다.</p>';
+    body.querySelectorAll('[data-jump]').forEach(el => el.onclick = () => {
+      const b = bms[parseInt(el.dataset.jump, 10)];
+      openItem(b.itemId, b.page);
+      closeDrawer();
+    });
+    body.querySelectorAll('[data-delbm]').forEach(el => el.onclick = () => {
+      bms.splice(parseInt(el.dataset.delbm, 10), 1);
+      saveBookmarks(bms);
+      updateBookmarkBtnState();
+      renderDrawer();
+    });
+  } else if (currentDrawerTab === 'notes') {
+    const notes = JSON.parse(localStorage.getItem('gel_ebook_notes') || '{}');
+    const key = `${currentItemId}::p${currentPage + 1}`;
+    const item = ALL_ITEMS.find(x => x.id === currentItemId);
+    body.innerHTML = `<p style="font-size:0.82rem;color:var(--muted);margin-top:0">현재 위치: <strong>${esc(item ? item.title : currentItemId)} (${currentPage + 1}쪽)</strong></p>
+      <textarea id="noteBox" class="note-area" placeholder="이 페이지에서 떠오른 생각, 반례, 가설 메모를 적어두세요...">${esc(notes[key] || '')}</textarea>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <button id="saveNoteBtn" class="tbtn tbtn-accent">메모 저장</button>
+        <button id="exportNotesBtn" class="tbtn">전체 메모 복사</button>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0"/>
+      <div style="font-size:0.82rem;font-weight:700;margin-bottom:6px">저장된 메모 (${Object.keys(notes).length}건)</div>` +
+      Object.entries(notes).map(([k, v]) => `<div class="item-row"><div class="it-sub">${esc(k)}</div><div style="font-size:0.82rem;white-space:pre-wrap;margin-top:3px">${esc(v)}</div></div>`).join('');
+    document.getElementById('saveNoteBtn').onclick = () => {
+      const val = document.getElementById('noteBox').value.trim();
+      if (val) notes[key] = val; else delete notes[key];
+      localStorage.setItem('gel_ebook_notes', JSON.stringify(notes));
+      renderDrawer();
+    };
+    document.getElementById('exportNotesBtn').onclick = () => {
+      const md = Object.entries(notes).map(([k, v]) => `### ${k}\n${v}\n`).join('\n');
+      navigator.clipboard.writeText(md || '# 저장된 메모 없음');
+      alert('전체 독서 메모가 Markdown으로 복사되었습니다.');
+    };
+  } else {
+    body.innerHTML = `
+      <div class="item-row" onclick="location.href='./masterplan.html'"><div class="it-sub">24개 시트 · 650/650 인물 슬롯 · 178 연구표준</div><div class="it-ttl">📊 학문 마스터플랜 전체 DB표 열기</div></div>
+      <div class="item-row" onclick="location.href='./encyclopedia.html'"><div class="it-sub">기존 V5.2 49장 서사 + 24언어 아카이브</div><div class="it-ttl">📚 기존 V5.2 세계 웃음학 전집 열기</div></div>
+      <div class="item-row" onclick="location.href='./admin.html'"><div class="it-sub">SQLite 실측 · 문헌 278건 · 30일 대학원</div><div class="it-ttl">🔬 V4.0 연구소 관리자 열기</div></div>
+      <div class="case-box" style="margin-top:12px"><h4>📱 이북 리더 조작 안내</h4>• <strong>Go 7 물리 버튼</strong>: 볼륨/페이지 버튼 그대로 작동<br/>• <strong>터치</strong>: 화면 왼쪽/오른쪽 끝 터치 또는 좌우 스와이프<br/>• <strong>폴드 6</strong>: 펼친 화면에서 상단 <code>📖 2쪽</code> 버튼</div>
+    `;
+  }
+}
+
+// Init
+applyTheme(localStorage.getItem('gel_ebook_theme') || 'light');
+applyFs();
+applySpread(localStorage.getItem('gel_ebook_spread') === '1');
+openItem(currentItemId, currentPage);
+
+fetch('./data/stories.json').then(r => r.json()).then(s => {
   STORIES = s;
-  renderReaderCases();
-  renderReaderActors();
-  // Populate 12 volumes dropdown
-  const volSel = document.getElementById('libVolFilter');
-  const vols = new Map();
-  s.chapters_180.forEach(ch => { if (!vols.has(ch.volume_num)) vols.set(ch.volume_num, ch.volume_title); });
-  volSel.innerHTML = '<option value="">전체 12권 (180장)</option>' +
-    [...vols.entries()].sort((a,b) => a[0]-b[0]).map(([n, t]) => `<option value="${n}">제${n}권 · ${esc(t)}</option>`).join('');
+  const extras = [
+    ...s.chapters_180.map(c => ({ id: c.chapter_id, cat: '12권 180장', kicker: `제${c.volume_num}권 〈${c.volume_title}〉 · ${c.chapter_num}장`, title: c.title, lead: c.core_question, paragraphs: c.paragraphs })),
+    ...s.cases.map(c => ({ id: c.id, cat: '사람·유튜브 100편', kicker: `${c.id} · ${c.kicker}`, title: c.title, paragraphs: c.paragraphs, youtube_url: c.youtube_url })),
+    ...s.concepts.map(c => ({ id: c.id, cat: '20 개념', kicker: c.kicker, title: c.title, paragraphs: c.paragraphs })),
+    ...s.theories.map(c => ({ id: c.id, cat: '34 이론·26 가설', kicker: c.kicker, title: c.title, paragraphs: c.paragraphs })),
+    ...s.hypotheses.map(c => ({ id: c.id, cat: '34 이론·26 가설', kicker: c.kicker, title: c.title, paragraphs: c.paragraphs })),
+    ...s.papers.map(c => ({ id: c.id, cat: '17 논문', kicker: c.kicker, title: c.title, paragraphs: c.paragraphs, url: c.url, doi: c.doi })),
+    ...s.fields.map(c => ({ id: c.id, cat: '36 분과', kicker: c.kicker, title: c.title, paragraphs: c.paragraphs })),
+  ];
+  ALL_ITEMS = [...FEATURED_BOOK, ...extras];
+  if (ALL_ITEMS.some(x => x.id === currentItemId)) {
+    openItem(currentItemId, currentPage);
+  }
 }).catch(() => {});
 </script>
 </body>
