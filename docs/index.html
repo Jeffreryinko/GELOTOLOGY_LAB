@@ -290,9 +290,10 @@
   <!-- 4. KNOWLEDGE -->
   <section id="tab-knowledge" class="panel">
     <div class="subtabs">
-      <button class="subtab active" data-kview="concepts">근본 개념 20개</button>
-      <button class="subtab" data-kview="theories">이론 30후보 (+검증 5)</button>
-      <button class="subtab" data-kview="hypotheses">가설 20후보 (+검증 6)</button>
+      <button class="subtab active" data-kview="concepts">근본 개념 20개 (전원 ACTIVE)</button>
+      <button class="subtab" data-kview="papers">신경·임상 전문 논문 (17편)</button>
+      <button class="subtab" data-kview="theories">이론 34개</button>
+      <button class="subtab" data-kview="hypotheses">가설 26개</button>
       <button class="subtab" data-kview="experiments">10대 실험 프로토콜</button>
       <button class="subtab" data-kview="tsk020">TSK-020 30이론 보고서</button>
     </div>
@@ -523,20 +524,21 @@ function renderKnowledge() {
   const q = (document.getElementById('knowSearch').value || '').toLowerCase();
   const box = document.getElementById('knowContent');
   if (currentKnow === 'concepts') {
-    const rows = MP.concepts.filter(x => !q || (x.concept_id + x.term_ko + x.term_en + (x.operational_def||'')).toLowerCase().includes(q));
-    box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>ID</th><th>개념</th><th>영문</th><th>조작적 정의 / 관측 수준</th><th>경계 질문 / 후보 정의</th><th>상태</th></tr></thead><tbody>` +
-      rows.map(x => `<tr><td><code>${esc(x.concept_id)}</code></td><td><strong>${esc(x.term_ko)}</strong></td><td>${esc(x.term_en)}</td><td>${esc(x.operational_def || '')}</td><td>${esc(x.candidate_def || '')}</td><td><span class="badge ${x.status==='ACTIVE'?'b-ok':'b-warn'}">${esc(x.status || 'CANDIDATE')}</span></td></tr>`).join('') + `</tbody></table></div>`;
+    const rows = MP.concepts.filter(x => !q || (x.concept_id + x.term_ko + x.term_en + (x.operational_def||'') + (x.philosophical_def||'')).toLowerCase().includes(q));
+    box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>ID</th><th>개념</th><th>영문</th><th>조작적 정의</th><th>학술적 핵심·후보 정의</th><th>상태</th></tr></thead><tbody>` +
+      rows.map(x => `<tr><td><code>${esc(x.concept_id)}</code></td><td><strong>${esc(x.term_ko)}</strong></td><td>${esc(x.term_en)}</td><td>${esc(x.operational_def || '')}</td><td>${esc(x.candidate_def || x.philosophical_def || '')}</td><td><span class="badge ${x.status==='ACTIVE'?'b-ok':'b-warn'}">${esc(x.status || 'ACTIVE')}</span></td></tr>`).join('') + `</tbody></table></div>`;
+  } else if (currentKnow === 'papers') {
+    const rows = (MP.extracted_papers || []).filter(p => !q || (p.source_id + p.title + (p.authors||'') + (p.venue||'') + (p.doi||'')).toLowerCase().includes(q));
+    box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Source ID</th><th>연도</th><th>논문 제목 · 저자 · 학술지</th><th>DOI / 원문</th><th>상태</th></tr></thead><tbody>` +
+      rows.map(p => `<tr><td><code>${esc(p.source_id)}</code></td><td>${esc(p.year || '')}</td><td><strong>${esc(p.title)}</strong><div style="font-size:0.8rem;color:var(--muted)">${esc(p.authors || '')} · <em>${esc(p.venue || '')}</em></div></td><td>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.doi || p.url)}</a>` : esc(p.doi || '-')}</td><td><span class="badge b-ok">${esc(p.source_status)}</span></td></tr>`).join('') + `</tbody></table></div>`;
   } else if (currentKnow === 'theories') {
-    const rows = MP.theory_candidates.filter(x => !q || (x.candidate_id + x.name + x.core_claim + (x.counterexample_focus||'')).toLowerCase().includes(q));
-    box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>후보 ID</th><th>이론명</th><th>제창자·시기</th><th>핵심 주장</th><th>경쟁 설명 · 반례 초점</th><th>기존 매핑</th></tr></thead><tbody>` +
-      rows.map(x => `<tr><td><code>${esc(x.candidate_id)}</code></td><td><strong>${esc(x.name)}</strong></td><td>${esc(x.proponent_era)}</td><td>${esc(x.core_claim)}</td><td>${esc(x.competing_explanation)} / ${esc(x.counterexample_focus)}</td><td>${x.mapped_theory_id ? `<span class="badge b-ok">${esc(x.mapped_theory_id)}</span>` : '<span class="badge b-warn">CANDIDATE</span>'}</td></tr>`).join('') + `</tbody></table></div>`;
+    const rows = MP.theories.filter(x => !q || (x.theory_id + x.name_ko + x.name_en + (x.proponents||'') + (x.core_claim||'')).toLowerCase().includes(q));
+    box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>이론 ID</th><th>이론명</th><th>제창자</th><th>핵심 주장</th><th>한계 · 경쟁설명 · 반례</th></tr></thead><tbody>` +
+      rows.map(x => `<tr><td><code>${esc(x.theory_id)}</code></td><td><strong>${esc(x.name_ko)}</strong></td><td>${esc(x.proponents)}</td><td>${esc(x.core_claim)}</td><td>${esc(x.known_limits || '')}</td></tr>`).join('') + `</tbody></table></div>`;
   } else if (currentKnow === 'hypotheses') {
-    const legacyHtml = `<div class="card"><h3>기존 검증/등록 가설 (HY-001 ~ HY-006)</h3><div class="table-wrap"><table><thead><tr><th>ID</th><th>가설명</th><th>상태</th><th>반증 조건</th></tr></thead><tbody>` +
-      MP.hypotheses.map(h => `<tr><td><code>${esc(h.hypothesis_id)}</code></td><td><strong>${esc(h.title)}</strong></td><td><span class="badge b-ok">${esc(h.status)}</span></td><td>${esc(h.falsification_conditions || '')}</td></tr>`).join('') + `</tbody></table></div></div>`;
-    const rows = MP.hypothesis_candidates.filter(x => !q || (x.candidate_id + x.title + x.statement + (x.falsification_condition||'')).toLowerCase().includes(q));
-    const candHtml = `<div class="card"><h3>학문15 반증 가능 가설 후보 20개 (H01 ~ H20)</h3><div class="table-wrap"><table><thead><tr><th>ID</th><th>분야</th><th>가설 후보</th><th>반증 조건</th><th>상태</th></tr></thead><tbody>` +
-      rows.map(x => `<tr><td><code>${esc(x.candidate_id)}</code></td><td>${esc(x.branch_or_field)}</td><td><strong>${esc(x.title)}</strong><div style="font-size:0.8rem;color:var(--muted)">${esc(x.statement)}</div></td><td>${esc(x.falsification_condition)}</td><td><span class="badge b-warn">CANDIDATE</span></td></tr>`).join('') + `</tbody></table></div></div>`;
-    box.innerHTML = legacyHtml + candHtml;
+    const rows = MP.hypotheses.filter(h => !q || (h.hypothesis_id + h.title + (h.statement||'') + (h.falsification_conditions||'')).toLowerCase().includes(q));
+    box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>ID</th><th>가설명 · 진술</th><th>반증 조건</th><th>상태</th></tr></thead><tbody>` +
+      rows.map(h => `<tr><td><code>${esc(h.hypothesis_id)}</code></td><td><strong>${esc(h.title)}</strong><div style="font-size:0.8rem;color:var(--muted)">${esc(h.statement || '')}</div></td><td>${esc(h.falsification_conditions || '')}</td><td><span class="badge ${h.status==='supported'||h.status==='refined'||h.status==='revised'?'b-ok':'b-warn'}">${esc(h.status)}</span></td></tr>`).join('') + `</tbody></table></div>`;
   } else if (currentKnow === 'experiments') {
     box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>실험 ID</th><th>제목</th><th>설계·변수·통제·반증·윤리</th><th>상태</th></tr></thead><tbody>` +
       MP.experiments.map(e => `<tr><td><code>${esc(e.experiment_id)}</code></td><td><strong>${esc(e.title)}</strong></td><td>${esc(e.design_summary)}</td><td><span class="badge b-warn">${esc(e.status)}</span></td></tr>`).join('') + `</tbody></table></div>`;
@@ -570,9 +572,14 @@ function renderAnthology() {
         `</tbody></table></div></details>`;
     }).join('');
   } else if (currentAnth === 'slots') {
-    box.innerHTML = `<div class="card"><h3>650 인물 슬롯 언어권별 현황 (<code>PLAN-* ↔ SLOT-*</code> 650건 매핑 완료)</h3>
-      <div class="table-wrap"><table><thead><tr><th>언어 코드</th><th>언어권</th><th>전체 슬롯</th><th>현재 배정</th><th>상태</th></tr></thead><tbody>` +
-      MP.creator_slot_summary.map(s => `<tr><td><code>${esc(s.language_code)}</code></td><td><strong>${esc(s.language_name)}</strong></td><td>${esc(s.total)}</td><td>${esc(s.filled)}</td><td><span class="badge b-info">연구 계획표</span></td></tr>`).join('') +
+    const filled = MP.filled_slots || [];
+    box.innerHTML = `<div class="card"><h3>650 인물 슬롯 언어권별 현황 (현재 배정: ${filled.length} / 650 · 전체 등록 인물 ${MP.actors ? MP.actors.length : 0}명/종)</h3>
+      <div class="table-wrap"><table><thead><tr><th>언어 코드</th><th>언어권</th><th>전체 슬롯</th><th>배정 완료</th></tr></thead><tbody>` +
+      MP.creator_slot_summary.map(s => `<tr><td><code>${esc(s.language_code)}</code></td><td><strong>${esc(s.language_name)}</strong></td><td>${esc(s.total)}</td><td><strong>${esc(s.filled)}</strong></td></tr>`).join('') +
+      `</tbody></table></div></div>
+      <div class="card"><h3>배정 완료 글로벌 유머 인물 전수 목록 (${filled.length}명)</h3>
+      <div class="table-wrap" style="max-height:560px;overflow-y:auto"><table><thead><tr><th>슬롯 ID</th><th>언어</th><th>연대</th><th>인물명</th><th>역할</th><th>특징 · 연구 메모</th></tr></thead><tbody>` +
+      filled.map(f => `<tr><td><code>${esc(f.slot_id)}</code></td><td>${esc(f.language_name)}</td><td>${esc(f.decade)}</td><td><strong>${esc(f.actor_name || f.actor_id)}</strong></td><td>${esc(f.creator_role || '')}</td><td>${esc(f.actor_notes || '')}</td></tr>`).join('') +
       `</tbody></table></div></div>`;
   } else {
     box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>ID</th><th>구분</th><th>대상</th><th>연구 초점</th><th>원전/사료 후보</th><th>주의·한계</th></tr></thead><tbody>` +

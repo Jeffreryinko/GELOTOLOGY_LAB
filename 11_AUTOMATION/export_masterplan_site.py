@@ -97,6 +97,9 @@ def main() -> None:
             conn,
             "SELECT language_code, language_name, COUNT(*) AS total, SUM(CASE WHEN status != 'EMPTY' THEN 1 ELSE 0 END) AS filled FROM creator_slots GROUP BY language_code, language_name ORDER BY filled DESC, language_name",
         ),
+        "actors": fetch_all(conn, "SELECT * FROM actors ORDER BY actor_id"),
+        "filled_slots": fetch_all(conn, "SELECT cs.*, a.name AS actor_name, a.notes AS actor_notes FROM creator_slots cs LEFT JOIN actors a ON cs.actor_id = a.actor_id WHERE cs.status != 'EMPTY' ORDER BY cs.language_code, cs.decade, cs.slot_num"),
+        "extracted_papers": fetch_all(conn, "SELECT source_id, title, authors, year, venue, doi, url, source_status, abstract_text FROM sources WHERE source_status = 'EVIDENCE_EXTRACTED' ORDER BY year DESC, source_id"),
         "tasks": fetch_all(conn, "SELECT * FROM research_tasks ORDER BY priority, task_id"),
         "audits": fetch_all(conn, "SELECT * FROM audit_history ORDER BY audited_at DESC LIMIT 30"),
         "reports": {
