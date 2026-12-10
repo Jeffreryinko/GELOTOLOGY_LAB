@@ -579,10 +579,11 @@ function openItem(id, targetPage = 0, recordHistory = true) {
   if (item.html) {
     pageTrack.innerHTML = `<div class="ch-kicker">${esc(item.kicker)}</div><h1>${esc(item.title)}</h1><p class="ch-lead">${esc(item.lead || '')}</p>${item.html}`;
   } else {
+    const imgHtml = item.image ? `<figure><img src="${esc(item.image)}" alt="${esc(item.title)}"/><figcaption>${esc(item.image_cap || item.title)}</figcaption></figure>` : '';
     const paras = (item.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('');
     const yt = item.youtube_url ? `<div class="yt-card"><a class="yt-link" href="${esc(item.youtube_url)}" target="_blank" rel="noopener">▶ 유튜브에서 실제 장면 보기</a></div>` : '';
     const link = item.url && !item.youtube_url ? `<div class="yt-card"><a class="yt-link" href="${esc(item.url)}" target="_blank" rel="noopener">📄 원문 논문 열기 (${esc(item.doi || item.id)})</a></div>` : '';
-    pageTrack.innerHTML = `<div class="ch-kicker">${esc(item.kicker || item.cat)}</div><h1>${esc(item.title)}</h1>${item.lead ? `<p class="ch-lead">${esc(item.lead)}</p>` : ''}${paras}${yt}${link}`;
+    pageTrack.innerHTML = `<div class="ch-kicker">${esc(item.kicker || item.cat)}</div><h1>${esc(item.title)}</h1>${item.lead ? `<p class="ch-lead">${esc(item.lead)}</p>` : ''}${imgHtml}${paras}${yt}${link}`;
   }
 
   // Recalculate once images finish loading
@@ -781,8 +782,24 @@ openItem(currentItemId, currentPage);
 
 fetch('./data/stories.json').then(r => r.json()).then(s => {
   STORIES = s;
+  const VOL_ART = {
+    'V01-C01': ['./assets/ch10_everyday_bonding.jpg', '일상 대화 속 80%의 웃음은 농담이 아니라 사람을 잇는 사회적 접착제다.'],
+    'V02-C01': ['./assets/ape_human_play.jpg', '어린 침팬지의 장난 놀림과 인간 아기의 웃음이 만나는 진화의 기원.'],
+    'V03-C01': ['./assets/sacks_brain_laughter.jpg', '인지 평가 회로와 운동 출력 회로가 맞물리는 웃음의 뇌 지도.'],
+    'V04-C01': ['./assets/laughter_spectrum_art.jpg', '고대 인도의 6단계 분류부터 현대까지 이어진 웃음의 스펙트럼.'],
+    'V06-C01': ['./assets/comedy_stage_anatomy.jpg', '무성영화 슬랩스틱에서 스탠드업, 현대 유튜브 스케치까지.'],
+    'V07-C09': ['./assets/ch9_music_rhythm_comedy.jpg', '0.3초의 침묵과 리듬이 만들어내는 웃음의 악보(UHN).'],
+    'V08-C01': ['./assets/ch8_power_satire.jpg', '권력의 거품을 비추는 풍자의 거울과 조직 내 유머의 힘.'],
+    'V12-C01': ['./assets/ch7_ai_vs_human.jpg', '인간의 체화된 웃음과 기계의 확률적 농담이 갈라지는 경계.'],
+  };
   const extras = [
-    ...s.chapters_180.map(c => ({ id: c.chapter_id, cat: '12권 180장', kicker: `제${c.volume_num}권 〈${c.volume_title}〉 · ${c.chapter_num}장`, title: c.title, lead: c.core_question, paragraphs: c.paragraphs })),
+    ...s.chapters_180.map(c => ({
+      id: c.chapter_id, cat: '12권 180장',
+      kicker: `제${c.volume_num}권 〈${c.volume_title}〉 · ${c.chapter_num}장`,
+      title: c.title, lead: c.core_question, paragraphs: c.paragraphs,
+      image: VOL_ART[c.chapter_id] ? VOL_ART[c.chapter_id][0] : '',
+      image_cap: VOL_ART[c.chapter_id] ? VOL_ART[c.chapter_id][1] : ''
+    })),
     ...s.cases.map(c => ({ id: c.id, cat: '사람·유튜브 150편', kicker: `${c.id} · ${c.kicker}`, title: c.title, paragraphs: c.paragraphs, youtube_url: c.youtube_url })),
     ...s.concepts.map(c => ({ id: c.id, cat: '20 개념', kicker: c.kicker, title: c.title, paragraphs: c.paragraphs })),
     ...s.theories.map(c => ({ id: c.id, cat: '34 이론·26 가설', kicker: c.kicker, title: c.title, paragraphs: c.paragraphs })),
