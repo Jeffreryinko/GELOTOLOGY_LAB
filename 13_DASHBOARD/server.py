@@ -16,7 +16,10 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT_DIR / "12_DATABASE" / "gelotology.sqlite"
 INDEX_HTML = Path(__file__).resolve().parent / "index.html"
 
-app = FastAPI(title="GELOTOLOGY LAB V4.0 Dashboard", version="2.0.0")
+V5_HTML = Path(__file__).resolve().parent / "v5_platform.html"
+BUNDLE_JSON = ROOT_DIR / "docs" / "data" / "bundle.json"
+
+app = FastAPI(title="GELOTOLOGY LAB V5.0 Platform", version="5.0.0")
 
 
 def get_conn() -> sqlite3.Connection:
@@ -32,8 +35,23 @@ class IdeaInput(BaseModel):
 
 
 @app.get("/", response_class=HTMLResponse)
-def read_index():
-    return INDEX_HTML.read_text(encoding="utf-8")
+def read_v5_home():
+    return V5_HTML.read_text(encoding="utf-8")
+
+
+@app.get("/admin.html", response_class=HTMLResponse)
+def read_admin():
+    return INDEX_HTML.read_text(encoding="utf-8").replace(
+        '<span class="badge EVIDENCE_EXTRACTED">SQLite 실측 연동 · 전문/원자료/문헌/출판 전체 열람</span>',
+        '<a href="/" class="btn" style="text-decoration:none">📖 독서 모드로 돌아가기</a>'
+    )
+
+
+@app.get("/data/bundle.json")
+def read_bundle():
+    if not BUNDLE_JSON.exists():
+        raise HTTPException(status_code=404, detail="bundle.json not found")
+    return json.loads(BUNDLE_JSON.read_text(encoding="utf-8"))
 
 
 @app.get("/api/overview")

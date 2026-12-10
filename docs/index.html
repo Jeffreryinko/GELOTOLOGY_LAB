@@ -1,449 +1,537 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GELOTOLOGY LAB V4.0 — 통합 웃음학 연구소</title>
+  <title>우리는 도대체 왜 웃는가 — GELOTOLOGY LAB 전집 & 지식 탐험</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f172a; --surface: #1e293b; --surface2: #162032; --border: #334155;
-      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8;
-      --ok: #34d399; --warn: #fbbf24; --bad: #f87171; --purple: #a78bfa;
+      --bg: #FAF8F4; --surface: #FFFFFF; --surface2: #F2EFE9; --border: #E5E0D5;
+      --text: #1F2421; --muted: #5C635E; --accent: #1D4ED8; --accent-soft: rgba(29,78,216,0.08);
+      --serif: 'Noto Serif KR', Georgia, serif;
+      --sans: 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      --fs: 18.5px; --lh: 1.82;
+    }
+    html[data-theme="sepia"] {
+      --bg: #F4ECD8; --surface: #FBF6EA; --surface2: #EAE0C8; --border: #D9CCA8;
+      --text: #3B2F23; --muted: #6B5B4B; --accent: #9A3412; --accent-soft: rgba(154,52,18,0.08);
+    }
+    html[data-theme="dark"] {
+      --bg: #13171D; --surface: #1B212B; --surface2: #222936; --border: #2E3748;
+      --text: #E5E9F0; --muted: #94A3B8; --accent: #60A5FA; --accent-soft: rgba(96,165,250,0.12);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
-    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    header h1 { margin: 0; font-size: 1.15rem; color: var(--accent); }
-    nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 20px; background: var(--surface2); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
-    nav button { background: transparent; color: var(--muted); border: 1px solid transparent; padding: 6px 11px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
-    nav button.active { background: var(--surface); color: var(--accent); border-color: var(--accent); font-weight: 600; }
-    main { max-width: 1280px; margin: 0 auto; padding: 18px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
-    .stat-val { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
-    .stat-lbl { font-size: 0.78rem; color: var(--muted); }
-    .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; border: 1px solid var(--border); color: var(--muted); margin: 1px; }
-    .badge.observed, .badge.EVIDENCE_EXTRACTED, .badge.COMPLETED, .badge.supported, .badge.FULLTEXT_ACQUIRED { color: var(--ok); border-color: var(--ok); }
-    .badge.reported, .badge.ABSTRACT_REVIEWED, .badge.PENDING { color: var(--accent); border-color: var(--accent); }
-    .badge.inferred, .badge.disputed, .badge.revised, .badge.boundary_case, .badge.METADATA_VERIFIED { color: var(--warn); border-color: var(--warn); }
-    .badge.unverified, .badge.BLOCKED { color: var(--bad); border-color: var(--bad); }
-    .badge.ep-G { color: var(--purple); border-color: var(--purple); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { color: var(--muted); font-weight: 600; }
-    input, textarea, select { width: 100%; padding: 8px 10px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px; font-family: inherit; }
-    .row-filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    @media (max-width: 700px) { .row-filters { grid-template-columns: 1fr; } }
-    .btn { background: var(--accent); color: #0f172a; border: none; padding: 7px 13px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
-    .btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.65; transition: background .2s, color .2s; }
+    #read-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); width: 0%; z-index: 100; transition: width .15s; }
+    header.topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 50; }
+    .brand { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+    .brand span { font-family: var(--sans); font-size: 0.72rem; color: var(--muted); font-weight: 500; border: 1px solid var(--border); padding: 2px 7px; border-radius: 999px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-bar { background: var(--surface2); border-bottom: 1px solid var(--border); padding: 8px 20px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .nav-bar button { background: transparent; border: none; color: var(--muted); padding: 6px 11px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-family: var(--sans); }
+    .nav-bar button.active { background: var(--surface); color: var(--accent); font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+    .reading-col { max-width: 750px; margin: 0 auto; }
+    .hero { text-align: center; padding: 36px 16px 28px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+    .hero h1 { font-family: var(--serif); font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 0 0 14px; line-height: 1.3; letter-spacing: -0.02em; }
+    .hero p { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
+    .section-title { font-family: var(--serif); font-size: 1.35rem; margin: 36px 0 14px; display: flex; align-items: center; justify-content: space-between; }
+    .editorial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+    .feature-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+    .kicker { font-size: 0.75rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+    .feature-card h3 { font-family: var(--serif); margin: 0 0 8px; font-size: 1.18rem; line-height: 1.4; }
+    .feature-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+    .book-cover { border-radius: 10px; padding: 20px 18px; color: #fff; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; position: relative; box-shadow: 0 6px 14px rgba(0,0,0,0.12); transition: transform .15s; }
+    .book-cover:hover { transform: translateY(-3px); }
+    .book-cover::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,0.18); }
+    .book-num { font-size: 0.75rem; opacity: 0.82; letter-spacing: 0.06em; }
+    .book-title { font-family: var(--serif); font-size: 1.12rem; font-weight: 700; line-height: 1.35; margin: 8px 0; }
+    .book-sub { font-size: 0.78rem; opacity: 0.86; line-height: 1.45; }
+    .book-meta { font-size: 0.72rem; opacity: 0.85; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 8px; margin-top: 10px; }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 8px 14px; border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 6px 11px; border-radius: 7px; cursor: pointer; font-size: 0.82rem; }
+    .btn-ghost.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+    .prose { font-size: var(--fs); line-height: var(--lh); }
+    .prose p { margin: 0 0 1.25em; }
+    .prose h3 { font-family: var(--serif); margin: 1.6em 0 0.6em; font-size: 1.22rem; }
+    .prose blockquote { border-left: 3px solid var(--accent); margin: 1.2em 0; padding: 8px 16px; background: var(--accent-soft); border-radius: 0 8px 8px 0; font-style: italic; }
+    .depth-bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; background: var(--surface2); border-radius: 10px; margin: 18px 0 24px; align-items: center; justify-content: space-between; }
+    .reader-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.8rem; color: var(--muted); }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.73rem; border: 1px solid var(--border); color: var(--muted); }
+    .pill.pub { color: #059669; border-color: #059669; }
+    .resume-banner { background: var(--surface); border: 1px solid var(--accent); border-radius: 10px; padding: 14px 18px; margin-bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .spoiler-box { border: 1px dashed var(--border); border-radius: 10px; padding: 16px; background: var(--surface2); margin: 14px 0; }
     .hidden { display: none; }
-    pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); padding: 12px; border-radius: 6px; border: 1px solid var(--border); font-size: 0.84rem; }
-    .md-view { background: var(--bg); padding: 16px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.9rem; line-height: 1.65; overflow-x: auto; }
-    .md-view h1, .md-view h2, .md-view h3 { color: var(--accent); margin-top: 1.1em; margin-bottom: 0.4em; }
-    .md-view blockquote { border-left: 3px solid var(--accent); margin: 8px 0; padding: 4px 12px; color: var(--muted); background: rgba(56,189,248,0.06); }
-    .md-view code { background: var(--surface); padding: 1px 5px; border-radius: 4px; font-size: 0.84em; }
-    .case-item { cursor: pointer; transition: border-color .15s; }
-    .case-item:hover { border-color: var(--accent); }
-    .split { display: grid; grid-template-columns: 300px 1fr; gap: 14px; }
-    @media (max-width: 850px) { .split { grid-template-columns: 1fr; } }
-    .doc-link { display: block; width: 100%; text-align: left; background: transparent; color: var(--text); border: none; border-bottom: 1px solid var(--border); padding: 7px 6px; cursor: pointer; font-size: 0.82rem; }
-    .doc-link:hover, .doc-link.active { color: var(--accent); background: rgba(56,189,248,0.08); }
+    textarea, input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: var(--sans); font-size: 0.92rem; }
+    #mobile-menu-btn { display: none; }
+    @media (max-width: 780px) {
+      #mobile-menu-btn { display: inline-block; }
+      .nav-bar { display: none; }
+      .nav-bar.open { display: flex; }
+      .container { padding: 16px 15px 50px; }
+    }
   </style>
 </head>
 <body>
-<header>
-  <h1>GELOTOLOGY LAB V4.0 — 글로벌 웃음학 연구소</h1>
-  <span class="badge EVIDENCE_EXTRACTED">SQLite 실측 연동 · 전문/원자료/문헌/출판 전체 열람</span>
+<div id="read-progress"></div>
+
+<header class="topbar">
+  <div class="brand" onclick="go('home')">
+    우리는 도대체 왜 웃는가 <span>GELOTOLOGY LAB</span>
+  </div>
+  <div class="top-actions">
+    <button class="btn-ghost" onclick="setTheme('light')" title="밝은 모드">☀️ 밝게</button>
+    <button class="btn-ghost" onclick="setTheme('sepia')" title="세피아 모드">📖 세피아</button>
+    <button class="btn-ghost" onclick="setTheme('dark')" title="다크 모드">🌙 다크</button>
+    <button class="btn-ghost" id="mobile-menu-btn" onclick="document.getElementById('main-nav').classList.toggle('open')">☰ 메뉴</button>
+    <button class="btn-ghost" onclick="openAdminMode()" style="border-color:var(--accent);color:var(--accent)">연구소 관리자 모드</button>
+  </div>
 </header>
-<nav id="tabs">
-  <button data-tab="divisions" class="active">연구본부·프로젝트</button>
-  <button data-tab="cases">사례 해부실</button>
-  <button data-tab="docs">논문·보고서·출판</button>
-  <button data-tab="library">문헌·개념 도서관</button>
-  <button data-tab="creators">인물 650슬롯</button>
-  <button data-tab="patterns">패턴·이론·반례</button>
-  <button data-tab="hypotheses">가설 실험실</button>
-  <button data-tab="academy">개인 대학원</button>
-  <button data-tab="ideas">아이디어함</button>
-  <button data-tab="control">작업대기열·관제</button>
+
+<nav class="nav-bar" id="main-nav">
+  <button data-view="home" class="active" onclick="go('home')">홈</button>
+  <button data-view="anthology" onclick="go('anthology')">01. 웃음학 전집</button>
+  <button data-view="curiosity" onclick="go('curiosity')">02. 호기심 탐험</button>
+  <button data-view="anatomy" onclick="go('anatomy')">03. 유머 해부학</button>
+  <button data-view="creators" onclick="go('creators')">04. 인류를 웃긴 사람들</button>
+  <button data-view="world" onclick="go('world')">05. 세계 웃음 여행</button>
+  <button data-view="animals" onclick="go('animals')">06. 인간만 웃는가</button>
+  <button data-view="patterns" onclick="go('patterns')">07. 웃음의 기술</button>
+  <button data-view="experiments" onclick="go('experiments')">08. 직접 실험하기</button>
+  <button data-view="library_me" onclick="go('library_me')">09. 나의 서재</button>
 </nav>
-<main id="content">불러오는 중...</main>
+
+<main class="container" id="app">불러오는 중...</main>
 
 <script>
-const contentEl = document.getElementById('content');
-let currentTab = 'divisions';
+let DATA = null;
+let currentView = 'home';
 
-document.getElementById('tabs').addEventListener('click', (e) => {
-  if (e.target.tagName !== 'BUTTON') return;
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.remove('active'));
-  e.target.classList.add('active');
-  currentTab = e.target.dataset.tab;
-  renderTab(currentTab);
+async function init() {
+  const savedTheme = localStorage.getItem('gelo_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  const res = await fetch('./data/bundle.json');
+  DATA = await res.json();
+  go('home');
+}
+
+function setTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  localStorage.setItem('gelo_theme', t);
+}
+
+function adjustTypography(fsDelta, lhDelta) {
+  const root = document.documentElement.style;
+  let fs = parseFloat(localStorage.getItem('gelo_fs') || '18.5') + fsDelta;
+  let lh = parseFloat(localStorage.getItem('gelo_lh') || '1.82') + lhDelta;
+  fs = Math.max(15, Math.min(23, fs));
+  lh = Math.max(1.5, Math.min(2.1, lh));
+  localStorage.setItem('gelo_fs', fs);
+  localStorage.setItem('gelo_lh', lh);
+  root.setProperty('--fs', fs + 'px');
+  root.setProperty('--lh', lh.toFixed(2));
+}
+
+function go(view, param) {
+  currentView = view;
+  document.querySelectorAll('#main-nav button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  document.getElementById('main-nav').classList.remove('open');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  if (view === 'home') renderHome();
+  else if (view === 'anthology') renderAnthology(param);
+  else if (view === 'chapter') renderChapter(param);
+  else if (view === 'curiosity') renderCuriosity();
+  else if (view === 'anatomy') renderAnatomy(param);
+  else if (view === 'creators') renderCreators();
+  else if (view === 'world') renderWorld();
+  else if (view === 'animals') renderChapter('V02-C01');
+  else if (view === 'patterns') renderPatterns();
+  else if (view === 'experiments') renderExperiments();
+  else if (view === 'library_me') renderMyLibrary();
+}
+
+function openAdminMode() {
+  window.location.href = './admin.html';
+}
+
+function renderHome() {
+  const lastRead = localStorage.getItem('gelo_last_read') || 'V01-C01';
+  const lastCh = DATA.v5.chapters[lastRead] || DATA.v5.chapters['V01-C01'];
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <section class="hero">
+      <h1>우리는 도대체 왜 웃는가.</h1>
+      <p>고대 인류의 농담부터 동물의 장난, 현대 인터넷 유머, 인공지능까지.<br/>웃음이라는 현상에 관한 세계적인 지적 탐험.</p>
+    </section>
+
+    <div class="resume-banner">
+      <div>
+        <div class="kicker">이어서 읽기</div>
+        <strong>${lastCh.title}</strong>
+      </div>
+      <button class="btn" onclick="go('chapter', '${lastRead}')">지금 읽기 →</button>
+    </div>
+
+    <div class="editorial-grid">
+      <div class="feature-card" onclick="go('chapter', 'V01-C01')">
+        <div class="kicker">오늘의 읽을거리</div>
+        <h3>우리는 도대체 왜 농담이 아닌 말에 더 많이 웃을까</h3>
+        <p>일상 대화에서 웃음의 대부분은 펀치라인이 아닌 평범한 인사 뒤에 터집니다. 그리고 간지럼 웃음은 목소리 통제부터 다릅니다.</p>
+      </div>
+      <div class="feature-card" onclick="go('chapter', 'V02-C01')">
+        <div class="kicker">오늘의 기묘한 발견</div>
+        <h3>침팬지는 어른을 찌르고 왜 도망가지 않을까</h3>
+        <p>4대 유인원 142건의 장난 놀림 중 시작할 때 웃는 표정(playface)은 10%뿐이었지만, 87%는 상대 얼굴을 빤히 쳐다보며 반응을 기다렸습니다.</p>
+      </div>
+      <div class="feature-card" onclick="go('anatomy', 'COR-A-003')">
+        <div class="kicker">오늘의 유머 해부</div>
+        <h3>마크 트웨인의 15분 침묵과 '콜럼버스 할머니 생가'</h3>
+        <p>한 단어 반전을 위해 15분간의 경외감을 쌓아 올린 시간 설계. 정답을 보기 전에 왜 웃긴지 먼저 추리해 보세요.</p>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <span>세계 웃음학 12권 전집</span>
+      <button class="btn-ghost" onclick="go('anthology')">전체 목차 보기 →</button>
+    </div>
+    <div class="books-grid">
+      ${DATA.v5.volumes.map(v => {
+        const pubCount = v.chapters.filter(c => c.status === 'PUBLISHED').length;
+        return `<div class="book-cover" style="background:${v.color}" onclick="go('anthology', '${v.volume_id}')">
+          <div>
+            <div class="book-num">${v.volume_id}</div>
+            <div class="book-title">${v.title}</div>
+            <div class="book-sub">${v.subtitle}</div>
+          </div>
+          <div class="book-meta">${v.chapters.length}장 구성 · 집필 완료 ${pubCount}장</div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="section-title"><span>인류를 웃긴 사람들</span><button class="btn-ghost" onclick="go('creators')">전체 탐험 →</button></div>
+    <div class="editorial-grid">
+      <div class="feature-card" onclick="go('chapter', 'V06-C01')">
+        <div class="kicker">무언 신체 희극 비교</div>
+        <h3>키튼의 돌 얼굴 vs 채플린의 톱니바퀴 vs 앳킨슨의 눈썹</h3>
+        <p>같은 말 없는 코미디인데 왜 세 거장의 얼굴 근육 전략은 정반대였을까요?</p>
+      </div>
+      <div class="feature-card" onclick="go('chapter', 'V07-C01')">
+        <div class="kicker">기대 설계의 거장들</div>
+        <h3>트웨인, 오스카 와일드, 셰익스피어</h3>
+        <p>가죽 핸드백과 노란 스타킹이 만들어낸 인지적 낙차와 극적 아이러니 아이트래킹.</p>
+      </div>
+    </div>
+
+    <div class="section-title"><span>아직 풀리지 않은 질문</span><button class="btn-ghost" onclick="go('curiosity')">호기심 탐험 →</button></div>
+    <div class="editorial-grid">
+      <div class="feature-card" onclick="go('experiments')">
+        <div class="kicker">미해결 문제</div>
+        <h3>쥐의 50kHz 초음파는 정말 '웃음'인가?</h3>
+        <p>긍정 정서를 전염시키는 것은 맞지만, 인간 웃음과 같은 뿌리인지 아니면 전혀 다른 정서 신호인지는 아직 논쟁 중입니다.</p>
+      </div>
+      <div class="feature-card" onclick="go('curiosity')">
+        <div class="kicker">경계 사례</div>
+        <h3>100% 이해했는데도 왜 웃음이 나오지 않을까?</h3>
+        <p>이미 다섯 번 들은 농담 앞에서 부조화-해결 이론은 침묵합니다. 예측 오차가 0이 되었기 때문입니다.</p>
+      </div>
+    </div>
+  `;
+}
+
+function renderAnthology(focusVolId) {
+  const vols = focusVolId ? DATA.v5.volumes.filter(v => v.volume_id === focusVolId) : DATA.v5.volumes;
+  const readList = JSON.parse(localStorage.getItem('gelo_read') || '[]');
+  document.getElementById('app').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px">
+      <div>
+        <h2 style="font-family:var(--serif);margin:0">세계 웃음학 12권 전집 (총 180장 설계)</h2>
+        <p style="margin:4px 0 0;color:var(--muted);font-size:0.9rem">실제 검증·집필된 장만 공개하며, 미집필 장은 '연구 예정'으로 정직하게 표시합니다.</p>
+      </div>
+      ${focusVolId ? `<button class="btn-ghost" onclick="go('anthology')">12권 전체 보기</button>` : ''}
+    </div>
+    ${vols.map(v => `
+      <div class="feature-card" style="cursor:default;margin-bottom:18px">
+        <div class="kicker" style="color:${v.color}">${v.volume_id}</div>
+        <h3 style="margin-bottom:4px">${v.title}</h3>
+        <p style="margin-bottom:14px">${v.subtitle}</p>
+        <div style="display:grid;gap:8px">
+          ${v.chapters.map(c => {
+            const isPub = c.status === 'PUBLISHED';
+            const isRead = readList.includes(c.chapter_id);
+            return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:6px;background:var(--surface2);gap:10px">
+              <div>
+                <span class="pill ${isPub ? 'pub' : ''}">${isPub ? '집필 완료' : '연구 예정'}</span>
+                ${isRead ? '<span class="pill">✓ 읽음</span>' : ''}
+                <span style="font-size:0.92rem;font-weight:${isPub ? '600' : '400'}">${c.title}</span>
+              </div>
+              ${isPub ? `<button class="btn" onclick="go('chapter', '${c.chapter_id}')">읽기</button>` : ''}
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`).join('')}
+  `;
+}
+
+function renderChapter(cid) {
+  const ch = DATA.v5.chapters[cid];
+  if (!ch) return go('anthology');
+  localStorage.setItem('gelo_last_read', cid);
+  const bookmarks = JSON.parse(localStorage.getItem('gelo_bookmarks') || '[]');
+  const readList = JSON.parse(localStorage.getItem('gelo_read') || '[]');
+  const isBm = bookmarks.includes(cid);
+  const isRead = readList.includes(cid);
+  const notes = JSON.parse(localStorage.getItem('gelo_notes') || '{}');
+
+  const formatParas = (txt) => txt.split('\n\n').map(p => {
+    if (p.startsWith('### ')) return `<h3>${p.slice(4)}</h3>`;
+    const html = p.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\n/g, '<br/>');
+    return `<p>${html}</p>`;
+  }).join('');
+
+  document.getElementById('app').innerHTML = `
+    <div class="reading-col">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <button class="btn-ghost" onclick="go('anthology', '${ch.volume_id}')">← ${ch.volume_id} 목차</button>
+        <div class="reader-tools">
+          글자 <button class="btn-ghost" onclick="adjustTypography(-1,0)">A-</button><button class="btn-ghost" onclick="adjustTypography(1,0)">A+</button>
+          줄간격 <button class="btn-ghost" onclick="adjustTypography(0,-0.1)">-</button><button class="btn-ghost" onclick="adjustTypography(0,0.1)">+</button>
+          <button class="btn-ghost" onclick="toggleBookmark('${cid}')">${isBm ? '★ 북마크됨' : '☆ 북마크'}</button>
+          <button class="btn-ghost" onclick="toggleRead('${cid}')">${isRead ? '✓ 읽음 완료' : '○ 읽음 표시'}</button>
+        </div>
+      </div>
+
+      <div class="kicker">${ch.volume_id} · ${cid}</div>
+      <h1 style="font-family:var(--serif);font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.35;margin:6px 0 8px">${ch.title}</h1>
+      <p style="color:var(--muted);font-size:1rem;margin:0 0 18px">${ch.subtitle}</p>
+
+      <div class="depth-bar">
+        <span style="font-size:0.82rem;font-weight:700">읽기 깊이 선택</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn-ghost" id="d-quick" onclick="setDepth('quick')">⚡ 빠르게 읽기 (1~3분)</button>
+          <button class="btn-ghost active" id="d-book" onclick="setDepth('book')">📖 책처럼 읽기 (기본)</button>
+          <button class="btn-ghost" id="d-deep" onclick="setDepth('deep')">🔬 학술적으로 깊게</button>
+        </div>
+      </div>
+
+      <div id="depth-quick" class="prose hidden">${formatParas(ch.quick)}</div>
+      <div id="depth-book" class="prose">${formatParas(ch.book)}</div>
+      <div id="depth-deep" class="prose hidden">${formatParas(ch.deep)}</div>
+
+      <div class="spoiler-box" style="margin-top:32px">
+        <div class="kicker">나의 독서 메모 & 새로운 질문</div>
+        <textarea id="ch-note" rows="3" placeholder="이 장을 읽으며 떠오른 의문, 반례, 나만의 가설을 적어두세요 (브라우저 로컬 저장)...">${notes[cid] || ''}</textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+          <span style="font-size:0.75rem;color:var(--muted)">* 개인 메모는 현재 브라우저 localStorage에 저장됩니다.</span>
+          <button class="btn" onclick="saveNote('${cid}')">메모 저장</button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;margin-top:24px;padding-top:18px;border-top:1px solid var(--border)">
+        <button class="btn-ghost" onclick="go('home')">홈으로</button>
+        ${ch.next_chapter ? `<button class="btn" onclick="go('chapter', '${ch.next_chapter}')">다음 추천 장 읽기 →</button>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+window.setDepth = (d) => {
+  ['quick', 'book', 'deep'].forEach(k => {
+    document.getElementById('depth-' + k).classList.toggle('hidden', k !== d);
+    document.getElementById('d-' + k).classList.toggle('active', k === d);
+  });
+};
+window.toggleBookmark = (cid) => {
+  const arr = JSON.parse(localStorage.getItem('gelo_bookmarks') || '[]');
+  const idx = arr.indexOf(cid);
+  if (idx >= 0) arr.splice(idx, 1); else arr.push(cid);
+  localStorage.setItem('gelo_bookmarks', JSON.stringify(arr));
+  renderChapter(cid);
+};
+window.toggleRead = (cid) => {
+  const arr = JSON.parse(localStorage.getItem('gelo_read') || '[]');
+  if (!arr.includes(cid)) arr.push(cid);
+  localStorage.setItem('gelo_read', JSON.stringify(arr));
+  renderChapter(cid);
+};
+window.saveNote = (cid) => {
+  const notes = JSON.parse(localStorage.getItem('gelo_notes') || '{}');
+  notes[cid] = document.getElementById('ch-note').value;
+  localStorage.setItem('gelo_notes', JSON.stringify(notes));
+  alert('나의 서재에 메모가 저장되었습니다.');
+};
+
+function renderCuriosity() {
+  document.getElementById('app').innerHTML = `
+    <div class="reading-col">
+      <h2 style="font-family:var(--serif)">02. 호기심 탐험 (${DATA.v5.curiosity.length}가지 질문)</h2>
+      <p style="color:var(--muted)">질문을 누르면 연구소가 실제로 확보한 사례·문헌 기반의 답과 관련 전집 권수를 확인할 수 있습니다.</p>
+      ${DATA.v5.curiosity.map(q => `
+        <div class="feature-card" style="margin-bottom:14px;cursor:default">
+          <div class="kicker">${q.id} · ${q.volume}</div>
+          <h3 style="margin-bottom:8px">${q.question}</h3>
+          <p style="color:var(--text);font-size:0.95rem;margin-bottom:10px">${q.answer}</p>
+          <div>${q.cases.map(c => `<span class="pill" style="cursor:pointer" onclick="go('anatomy', '${c}')">${c}</span>`).join(' ')} ${q.theories.map(t => `<span class="pill pub">${t}</span>`).join(' ')}</div>
+        </div>`).join('')}
+    </div>`;
+}
+
+function renderAnatomy(focusId) {
+  const list = DATA.v5.anatomy;
+  const active = list.find(a => a.id === focusId) || list[0];
+  const vizSvg = (steps) => {
+    const w = 520, h = 130, pad = 40;
+    const pts = steps.map((s, i) => [pad + i * ((w - 2*pad) / (steps.length - 1)), h - 30 - (s[1]/100)*(h - 55)]);
+    const poly = pts.map(p => p.join(',')).join(' ');
+    return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:520px;background:var(--surface);border-radius:8px;border:1px solid var(--border)">
+      <polyline fill="none" stroke="var(--accent)" stroke-width="3" points="${poly}" />
+      ${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--accent)" />
+        <text x="${p[0]}" y="${h-8}" text-anchor="middle" font-size="11" fill="var(--muted)">${steps[i][0]}</text>`).join('')}
+    </svg><div style="font-size:0.75rem;color:var(--muted);margin-top:4px">* 설명용 개념도 (사건 흐름에 따른 기대-낙차 이해 모형이며, 실측 생체 수치가 아님)</div>`;
+  };
+
+  document.getElementById('app').innerHTML = `
+    <div class="reading-col">
+      <h2 style="font-family:var(--serif)">03. 유머 해부학 (스포일러 방지 단계별 해부)</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px">
+        ${list.map(a => `<button class="btn-ghost ${a.id === active.id ? 'active' : ''}" onclick="go('anatomy', '${a.id}')">${a.id} · ${a.title.split('—')[0]}</button>`).join('')}
+      </div>
+      <div class="feature-card" style="cursor:default">
+        <div class="kicker">${active.id} · ${active.origin}</div>
+        <h3 style="font-size:1.35rem;margin-bottom:10px">${active.title}</h3>
+        <blockquote class="prose">${active.excerpt.replace(/\n/g, '<br/>')}</blockquote>
+        <p style="font-size:0.84rem"><a href="${active.url}" target="_blank" style="color:var(--accent)">원본 출처 열기 ↗</a></p>
+
+        <div class="spoiler-box">
+          <strong>먼저 직접 생각해 보세요 (분석 숨김)</strong>
+          <p style="margin:6px 0 12px">${active.think_prompt}</p>
+          <button class="btn" onclick="document.getElementById('anat-reveal').classList.remove('hidden')">유머 해부 단계 열기 ↓</button>
+        </div>
+
+        <div id="anat-reveal" class="hidden" style="margin-top:18px">
+          <h4>1단계. 기대와 현실의 낙차 시각화</h4>
+          ${vizSvg(active.viz_steps)}
+          <h4>2단계. 표면 의미 vs 실제 의미</h4>
+          <p>${active.surface_vs_real}</p>
+          <h4>3단계. 관객의 예상 vs 실제 변화</h4>
+          <p>${active.expectation_vs_reality}</p>
+          <h4>4단계. 말투·타이밍·이론·실패 조건</h4>
+          <p><strong>전달/타이밍:</strong> ${active.timing_and_delivery}</p>
+          <p><strong>학술 이론:</strong> ${active.theories}</p>
+          <p><strong>실패 조건:</strong> ${active.fail_conditions}</p>
+          <div class="spoiler-box"><strong>창작 실습:</strong> ${active.practice}</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderCreators() {
+  const humanActors = DATA.creators.actors.filter(a => a.actor_type === 'human_creator');
+  document.getElementById('app').innerHTML = `
+    <h2 style="font-family:var(--serif)">04. 인류를 웃긴 사람들 (${humanActors.length}명 등록 · 650슬롯 장기 탐험)</h2>
+    <p style="color:var(--muted)">위키백과식 인물 나열이 아니라, 각 창작자만의 웃기는 기술과 시대적 맥락을 탐구합니다.</p>
+    <div class="editorial-grid">
+      ${humanActors.map(a => `<div class="feature-card" style="cursor:default">
+        <div class="kicker">${a.language_code || '-'} · ${a.region || '-'} · ${a.era_decade || '-'}</div>
+        <h3>${a.name}</h3>
+        <p>${a.notes || ''}</p>
+      </div>`).join('')}
+    </div>`;
+}
+
+function renderWorld() {
+  document.getElementById('app').innerHTML = `
+    <h2 style="font-family:var(--serif)">05. 세계 웃음 여행 (언어·시대·문화 지도)</h2>
+    <p style="color:var(--muted)">문화적 고정관념을 일반화하지 않으며, 자료가 부족한 지역은 미조사 상태로 솔직하게 표시합니다.</p>
+    <div class="editorial-grid">
+      ${DATA.v5.world_travel.map(w => `<div class="feature-card" style="cursor:default">
+        <div class="kicker">${w.code} · 상태: ${w.status}</div>
+        <h3>${w.region}</h3>
+        <p style="margin-bottom:6px"><strong>시대:</strong> ${w.eras}</p>
+        <p style="margin-bottom:6px"><strong>언어 특징:</strong> ${w.language_features}</p>
+        <p style="margin-bottom:6px"><strong>주요 장르:</strong> ${w.genres}</p>
+        <p style="font-size:0.82rem;color:var(--accent)">${w.note}</p>
+      </div>`).join('')}
+    </div>`;
+}
+
+function renderPatterns() {
+  document.getElementById('app').innerHTML = `
+    <div class="reading-col">
+      <h2 style="font-family:var(--serif)">07. 웃음의 기술 (핵심 유머 패턴 탐험)</h2>
+      ${DATA.v5.pattern_explorations.map(p => `<div class="feature-card" style="margin-bottom:14px;cursor:default">
+        <div class="kicker">${p.id}</div>
+        <h3>${p.title}</h3>
+        <p style="color:var(--text);margin-bottom:8px">${p.summary}</p>
+        <p style="font-size:0.88rem">${p.detail}</p>
+        <div style="margin-top:8px">${p.cases.map(c => `<span class="pill">${c}</span>`).join(' ')}</div>
+      </div>`).join('')}
+    </div>`;
+}
+
+function renderExperiments() {
+  document.getElementById('app').innerHTML = `
+    <div class="reading-col">
+      <h2 style="font-family:var(--serif)">08. 직접 실험하기 (참여형 사고실험)</h2>
+      <p style="color:var(--muted)">답을 고르기 전에는 해설이 숨겨져 있습니다. (*개인 실습 결과이며, 과학적 검증 데이터와 구분됩니다.)</p>
+      ${DATA.v5.experiments.map(ex => `
+        <div class="feature-card" style="margin-bottom:18px;cursor:default">
+          <div class="kicker">${ex.id}</div>
+          <h3>${ex.title}</h3>
+          <p style="color:var(--text);margin-bottom:12px">${ex.prompt}</p>
+          <div style="display:grid;gap:8px">
+            ${ex.options.map((opt, idx) => `<button class="btn-ghost" style="text-align:left;padding:10px 12px" onclick="checkExp('${ex.id}', ${idx}, ${ex.answer_idx})">${idx+1}. ${opt}</button>`).join('')}
+          </div>
+          <div id="exp-res-${ex.id}" class="spoiler-box hidden" style="margin-top:12px">
+            <strong id="exp-msg-${ex.id}"></strong>
+            <p style="margin:6px 0 0">${ex.explanation}</p>
+          </div>
+        </div>`).join('')}
+    </div>`;
+}
+
+window.checkExp = (id, chosen, ans) => {
+  const box = document.getElementById('exp-res-' + id);
+  const msg = document.getElementById('exp-msg-' + id);
+  box.classList.remove('hidden');
+  msg.textContent = chosen === ans ? '✓ 정확한 통찰입니다!' : '다시 생각해 볼 지점이 있습니다.';
+  msg.style.color = chosen === ans ? '#059669' : '#d97706';
+};
+
+function renderMyLibrary() {
+  const readList = JSON.parse(localStorage.getItem('gelo_read') || '[]');
+  const bmList = JSON.parse(localStorage.getItem('gelo_bookmarks') || '[]');
+  const notes = JSON.parse(localStorage.getItem('gelo_notes') || '{}');
+  document.getElementById('app').innerHTML = `
+    <div class="reading-col">
+      <h2 style="font-family:var(--serif)">09. 나의 서재</h2>
+      <p style="color:var(--muted)">읽은 장, 북마크, 개인 메모는 현재 브라우저에 저장됩니다. (타 기기 자동 동기화 없음)</p>
+      <div class="editorial-grid" style="margin-bottom:18px">
+        <div class="feature-card" style="cursor:default"><div class="kicker">읽은 챕터</div><h3>${readList.length}장 완료</h3><p>${readList.join(', ') || '아직 없음'}</p></div>
+        <div class="feature-card" style="cursor:default"><div class="kicker">북마크</div><h3>${bmList.length}개</h3><p>${bmList.join(', ') || '아직 없음'}</p></div>
+      </div>
+      <div class="feature-card" style="cursor:default;margin-bottom:18px">
+        <div class="kicker">저장된 독서 메모</div>
+        ${Object.keys(notes).length ? Object.entries(notes).map(([k,v]) => `<p><strong>${k}:</strong> ${v}</p>`).join('') : '<p>저장된 메모가 없습니다.</p>'}
+      </div>
+      <div class="feature-card" onclick="openAdminMode()">
+        <div class="kicker">개인 대학원 연결</div>
+        <h3>DAY 01 ~ DAY 04 대학원 교재 & 30일 커리큘럼 열기 →</h3>
+        <p>연구소 관리자 모드의 '개인 대학원' 탭에서 전체 학술 교재와 구술시험을 확인할 수 있습니다.</p>
+      </div>
+    </div>`;
+}
+
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+  document.getElementById('read-progress').style.width = Math.min(100, Math.max(0, pct)) + '%';
 });
 
-
-let _BUNDLE = null;
-async function getBundle() {
-  if (!_BUNDLE) {
-    const r = await fetch('./data/bundle.json');
-    _BUNDLE = await r.json();
-  }
-  return _BUNDLE;
-}
-async function api(path, opts) {
-  const b = await getBundle();
-  if (path === '/api/overview') return b.overview;
-  if (path.startsWith('/api/cases?')) {
-    const u = new URL('http://x' + path);
-    const q = (u.searchParams.get('q') || '').toLowerCase();
-    const ep = u.searchParams.get('epistemic') || '';
-    const cor = u.searchParams.get('corpus') || '';
-    return b.cases.filter(c =>
-      (!ep || c.epistemic_type === ep) &&
-      (!cor || c.corpus_type === cor) &&
-      (!q || (c.title + c.summary + c.case_id + (c.traceable_locator || '')).toLowerCase().includes(q))
-    );
-  }
-  if (path.startsWith('/api/cases/')) return b.case_details[path.replace('/api/cases/', '')];
-  if (path === '/api/library') return b.library;
-  if (path === '/api/creators') return b.creators;
-  if (path === '/api/patterns') return b.patterns;
-  if (path === '/api/hypotheses') return b.hypotheses;
-  if (path === '/api/ideas') {
-    if (opts && opts.method === 'POST') {
-      const body = JSON.parse(opts.body);
-      const local = JSON.parse(localStorage.getItem('gelotology_ideas') || '[]');
-      local.unshift({idea_id: 'LOCAL-' + Date.now(), raw_text: body.raw_text, status: 'saved_in_browser'});
-      localStorage.setItem('gelotology_ideas', JSON.stringify(local));
-      return {status: 'saved'};
-    }
-    const local = JSON.parse(localStorage.getItem('gelotology_ideas') || '[]');
-    return [...local, ...b.ideas];
-  }
-  if (path === '/api/academy') return b.academy;
-  if (path === '/api/docs') return b.docs_groups;
-  if (path.startsWith('/api/doc?path=')) {
-    const p = decodeURIComponent(path.replace('/api/doc?path=', ''));
-    return {path: p, content: b.doc_contents[p] || ''};
-  }
-  if (path === '/api/control') return b.control;
-  return {};
-}
-
-function escapeHtml(s) {
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
-
-function renderMarkdown(md) {
-  const lines = escapeHtml(md).split('\n');
-  let html = '';
-  let inTable = false;
-  for (let i = 0; i < lines.length; i++) {
-    let l = lines[i];
-    if (l.startsWith('|') && l.endsWith('|')) {
-      if (!inTable) { html += '<table>'; inTable = true; }
-      if (/^\|[\s\-:|]+\|$/.test(l)) continue;
-      const cells = l.slice(1, -1).split('|').map(c => c.trim());
-      const tag = (i + 1 < lines.length && /^\|[\s\-:|]+\|$/.test(lines[i+1])) ? 'th' : 'td';
-      html += '<tr>' + cells.map(c => `<${tag}>${inlineMd(c)}</${tag}>`).join('') + '</tr>';
-      continue;
-    } else if (inTable) { html += '</table>'; inTable = false; }
-
-    if (l.startsWith('### ')) html += `<h3>${inlineMd(l.slice(4))}</h3>`;
-    else if (l.startsWith('## ')) html += `<h2>${inlineMd(l.slice(3))}</h2>`;
-    else if (l.startsWith('# ')) html += `<h1>${inlineMd(l.slice(2))}</h1>`;
-    else if (l.startsWith('&gt; ')) html += `<blockquote>${inlineMd(l.slice(5))}</blockquote>`;
-    else if (l.startsWith('---')) html += '<hr style="border:0;border-top:1px solid var(--border);margin:14px 0">';
-    else if (l.startsWith('- ') || l.startsWith('* ')) html += `<div style="padding-left:14px">• ${inlineMd(l.slice(2))}</div>`;
-    else if (/^\d+\.\s/.test(l)) html += `<div style="padding-left:14px">${inlineMd(l)}</div>`;
-    else if (l.trim() === '') html += '<div style="height:8px"></div>';
-    else html += `<div>${inlineMd(l)}</div>`;
-  }
-  if (inTable) html += '</table>';
-  return html;
-}
-
-function inlineMd(s) {
-  return s
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
-}
-
-async function renderTab(tab) {
-  contentEl.innerHTML = '<p style="color:var(--muted)">로딩 중...</p>';
-
-  if (tab === 'divisions') {
-    const data = await api('/api/overview');
-    const s = data.stats;
-    contentEl.innerHTML = `
-      <div class="grid">
-        <div class="card"><div class="stat-val">${s.cases_empirical} <span style="font-size:0.9rem;color:var(--muted)">/ ${s.cases_total}</span></div><div class="stat-lbl">실증·작품·자극 사례 (A~F) · 일반주제(G) ${s.cases_general_g}건 제외</div></div>
-        <div class="card"><div class="stat-val">${s.sources_extracted} <span style="font-size:0.9rem;color:var(--muted)">/ ${s.sources}</span></div><div class="stat-lbl">전문 증거추출 완료 / 전체 출처</div></div>
-        <div class="card"><div class="stat-val">${s.tasks_completed} <span style="font-size:0.9rem;color:var(--muted)">/ ${s.tasks_total}</span></div><div class="stat-lbl">V4.0 작업대기열 완료</div></div>
-        <div class="card"><div class="stat-val">${s.hypotheses} / ${s.counter_examples}</div><div class="stat-lbl">등록 가설(HY) / 반례(CNT)</div></div>
-        <div class="card"><div class="stat-val">${s.creator_slots_filled} <span style="font-size:0.9rem;color:var(--muted)">/ ${s.creator_slots_total}</span></div><div class="stat-lbl">글로벌 인물 650슬롯 배정</div></div>
-      </div>
-      <div class="card" style="margin-bottom:16px">
-        <strong>사례 인식론적 유형 분포:</strong> ${Object.entries(data.epistemic_counts).map(([k,v]) => `<span class="badge ep-${k}">${k}: ${v}건</span>`).join(' ')}
-        <br/><strong>문헌 8단계 상태 분포:</strong> ${Object.entries(data.source_status_counts).map(([k,v]) => `<span class="badge ${k}">${k}: ${v}건</span>`).join(' ')}
-      </div>
-      <h2>15대 핵심 연구 프로젝트 (P01~P15)</h2>
-      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));">
-        ${data.projects.map(p => `<div class="card">
-          <span class="badge">${p.project_id}</span> <span class="badge reported">${p.status}</span>
-          <h4 style="margin:6px 0 4px">${p.title}</h4>
-          <p style="font-size:0.82rem;color:var(--muted);margin:0 0 6px">${p.objective}</p>
-          <div style="font-size:0.76rem;color:var(--warn)">미해결: ${p.open_questions || '-'}</div>
-        </div>`).join('')}
-      </div>
-      <h2>12대 연구본부 & 30개 연구 분야</h2>
-      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
-        ${data.divisions.map(d => {
-          const flds = data.fields.filter(f => f.division_id === d.division_id);
-          return `<div class="card">
-            <div class="badge">${d.division_id}</div>
-            <h3 style="margin:6px 0 4px">${d.name_ko}</h3>
-            <p style="font-size:0.82rem;color:var(--muted);margin:0 0 8px">${d.description}</p>
-            <div style="display:flex;flex-wrap:wrap;gap:4px">${flds.map(f => `<span class="badge">${f.field_id} ${f.name_ko}</span>`).join('')}</div>
-          </div>`;
-        }).join('')}
-      </div>`;
-  }
-
-  else if (tab === 'cases') {
-    contentEl.innerHTML = `
-      <h2>사례 해부실 (UHN 18축 & 인식론적 유형 A~H)</h2>
-      <div class="row-filters">
-        <input id="case-search" placeholder="사례 ID, 제목, 출처 위치 검색..." style="margin:0" />
-        <select id="case-ep" style="margin:0">
-          <option value="">전체 인식론적 유형 (A~H)</option>
-          <option value="A">A: 실제 개별 관찰 사건</option>
-          <option value="B">B: 집계 연구 결과</option>
-          <option value="C">C: 역사적 사료</option>
-          <option value="D">D: 실제 작품의 개별 장면</option>
-          <option value="E">E: 연구자 실험 자극</option>
-          <option value="F">F: AI 생성 사례</option>
-          <option value="G">G: 일반 연구 주제 (실증 제외)</option>
-        </select>
-        <select id="case-cor" style="margin:0">
-          <option value="">전체 코퍼스 (A~L)</option>
-          <option value="A">A. 인물·작품</option><option value="B">B. 역사 사료</option>
-          <option value="C">C. 동물 유희</option><option value="D">D. 언어·번역</option>
-          <option value="E">E. 실패·무반응</option><option value="F">F. 일상 웃음</option>
-          <option value="G">G. 발달 유희</option><option value="H">H. 비쾌락·병리</option>
-          <option value="I">I. 비언어·예술</option><option value="J">J. 디지털 밈</option>
-          <option value="K">K. AI 유머</option><option value="L">L. 직접 실험</option>
-        </select>
-      </div>
-      <div id="case-detail" class="card hidden" style="margin-bottom:16px"></div>
-      <div id="case-list" class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));"></div>`;
-
-    const fetchAndRender = async () => {
-      const q = document.getElementById('case-search').value;
-      const ep = document.getElementById('case-ep').value;
-      const cor = document.getElementById('case-cor').value;
-      const list = await api(`/api/cases?q=${encodeURIComponent(q)}&epistemic=${ep}&corpus=${cor}`);
-      document.getElementById('case-list').innerHTML = list.map(c => `
-        <div class="card case-item" onclick="loadCaseDetail('${c.case_id}')">
-          <div>
-            <span class="badge">${c.case_id}</span>
-            <span class="badge ep-${c.epistemic_type}">유형 ${c.epistemic_type}</span>
-            <span class="badge">${c.tier}</span>
-            ${c.source_status ? `<span class="badge ${c.source_status}">${c.source_status}</span>` : ''}
-          </div>
-          <h3 style="margin:8px 0 4px;font-size:0.98rem">${c.title}</h3>
-          <p style="font-size:0.82rem;color:var(--muted);margin:0 0 6px">${c.summary}</p>
-          <div style="font-size:0.75rem;color:var(--accent)">추적 위치: ${c.traceable_locator || '-'}</div>
-        </div>`).join('');
-    };
-    fetchAndRender();
-    document.getElementById('case-search').addEventListener('input', fetchAndRender);
-    document.getElementById('case-ep').addEventListener('change', fetchAndRender);
-    document.getElementById('case-cor').addEventListener('change', fetchAndRender);
-  }
-
-  else if (tab === 'docs') {
-    const groups = await api('/api/docs');
-    contentEl.innerHTML = `
-      <h2>논문 심층 분석 · 연구 보고서 · 원자료 통계 · 출판 원고</h2>
-      <div class="split">
-        <div class="card" style="max-height:78vh;overflow-y:auto">
-          ${groups.map(g => `
-            <div style="margin-bottom:12px">
-              <div class="badge reported" style="margin-bottom:6px">${g.category} (${g.files.length})</div>
-              ${g.files.map(f => `<button class="doc-link" onclick="openDoc('${encodeURIComponent(f.rel_path)}', this)">${f.name}</button>`).join('')}
-            </div>`).join('')}
-        </div>
-        <div id="doc-viewer" class="md-view"><p style="color:var(--muted)">왼쪽 목록에서 문서를 클릭하면 전체 내용이 여기에 렌더링됩니다.</p></div>
-      </div>`;
-    const firstBtn = contentEl.querySelector('.doc-link');
-    if (firstBtn) firstBtn.click();
-  }
-
-  else if (tab === 'library') {
-    const data = await api('/api/library');
-    contentEl.innerHTML = `
-      <h2>핵심 개념 사전 (${data.concepts.length})</h2>
-      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
-        ${data.concepts.map(c => `<div class="card">
-          <span class="badge">${c.concept_id}</span> <strong>${c.term_ko} (${c.term_en})</strong>
-          <p style="font-size:0.82rem;color:var(--muted)">${c.candidate_def || c.lexical_def}</p>
-          <div style="font-size:0.76rem;color:var(--warn)">한계: ${c.existing_limits || '-'}</div>
-        </div>`).join('')}
-      </div>
-      <h2>문헌 및 출처 도서관 (${data.sources.length}건 · 상태별 정렬)</h2>
-      <div class="card" style="overflow-x:auto">
-        <table><thead><tr><th>ID</th><th>상태</th><th>연도</th><th>저자</th><th>제목</th><th>DOI / 비고</th></tr></thead>
-        <tbody>${data.sources.map(s => `<tr>
-          <td>${s.source_id}</td>
-          <td><span class="badge ${s.source_status}">${s.source_status}</span></td>
-          <td>${s.year || '-'}</td>
-          <td>${s.authors}</td>
-          <td>${s.title}</td>
-          <td>${s.doi ? `<a href="https://doi.org/${s.doi}" target="_blank" style="color:var(--accent)">${s.doi}</a>` : (s.url ? `<a href="${s.url}" target="_blank" style="color:var(--accent)">링크</a>` : '-')}<br/><span style="font-size:0.75rem;color:var(--muted)">${s.access_notes || ''}</span></td>
-        </tr>`).join('')}</tbody></table>
-      </div>`;
-  }
-
-  else if (tab === 'creators') {
-    const data = await api('/api/creators');
-    contentEl.innerHTML = `
-      <h2>글로벌 유머 인물 650슬롯 현황 (1900s~2020s × 10개 언어권)</h2>
-      <div class="grid">
-        ${data.lang_summary.map(l => `<div class="card"><div class="stat-val">${l.filled} <span style="font-size:0.9rem;color:var(--muted)">/ ${l.total}</span></div><div class="stat-lbl">${l.language_name}</div></div>`).join('')}
-      </div>
-      <h2>배정된 인물 슬롯 (${data.filled_slots.length})</h2>
-      <div class="card" style="overflow-x:auto;margin-bottom:16px">
-        <table><thead><tr><th>슬롯 ID</th><th>언어</th><th>연대</th><th>인물</th><th>역할</th><th>상태</th></tr></thead>
-        <tbody>${data.filled_slots.map(s => `<tr><td>${s.slot_id}</td><td>${s.language_name}</td><td>${s.decade}</td><td><strong>${s.actor_name}</strong></td><td>${s.creator_role || '-'}</td><td><span class="badge">${s.status}</span></td></tr>`).join('')}</tbody></table>
-      </div>
-      <h2>등록된 전체 행위자/창작자/생물종 (${data.actors.length})</h2>
-      <div class="card" style="overflow-x:auto">
-        <table><thead><tr><th>ID</th><th>이름</th><th>유형</th><th>언어/지역</th><th>시대</th><th>비고</th></tr></thead>
-        <tbody>${data.actors.map(a => `<tr><td>${a.actor_id}</td><td><strong>${a.name}</strong></td><td><span class="badge">${a.actor_type}</span></td><td>${a.language_code || '-'} / ${a.region || '-'}</td><td>${a.era_decade || '-'}</td><td>${a.notes || ''}</td></tr>`).join('')}</tbody></table>
-      </div>`;
-  }
-
-  else if (tab === 'patterns') {
-    const data = await api('/api/patterns');
-    contentEl.innerHTML = `
-      <h2>유머 패턴 (${data.patterns.length})</h2>
-      <div class="grid">${data.patterns.map(p => `<div class="card"><span class="badge">${p.pattern_id}</span> <span class="badge">${p.layer}</span><h4>${p.name_ko} (${p.name_en})</h4><p style="font-size:0.83rem;color:var(--muted)">${p.definition}</p></div>`).join('')}</div>
-      <h2>학술 이론 (${data.theories.length})</h2>
-      <div class="grid">${data.theories.map(t => `<div class="card"><span class="badge">${t.theory_id}</span><h4>${t.name_ko}</h4><p style="font-size:0.83rem">${t.core_claim}</p><p style="font-size:0.8rem;color:var(--bad)">한계: ${t.known_limits}</p></div>`).join('')}</div>
-      <div class="card"><h3>등록된 반례 및 경계 사례 (${data.counter_examples.length})</h3>
-      ${data.counter_examples.map(c => `<p><span class="badge ${c.classification}">${c.counter_id} (${c.classification})</span> <strong>${c.target_id}</strong> (${c.case_id}): ${c.description}<br/><span style="font-size:0.78rem;color:var(--muted)">감사 메모: ${c.audit_notes || '-'}</span></p>`).join('')}</div>`;
-  }
-
-  else if (tab === 'hypotheses') {
-    const data = await api('/api/hypotheses');
-    contentEl.innerHTML = `<h2>가설 실험실 (${data.hypotheses.length})</h2>` + data.hypotheses.map(h => `
-      <div class="card" style="margin-bottom:12px">
-        <span class="badge">${h.hypothesis_id}</span> <span class="badge ${h.status}">${h.status}</span>
-        <h3 style="margin:6px 0">${h.title}</h3>
-        <p>${h.statement}</p>
-        <p style="font-size:0.83rem;color:var(--warn)"><strong>반증 조건:</strong> ${h.falsification_conditions}</p>
-        <p style="font-size:0.8rem;color:var(--muted)">근거/감사: ${h.evidence_notes || '-'}</p>
-      </div>`).join('') +
-      `<h2>가설·반례 감사 이력 (${data.audits.length})</h2>
-      <div class="card" style="overflow-x:auto">
-        <table><thead><tr><th>대상</th><th>변경 전</th><th>변경 후</th><th>사유</th><th>일시</th></tr></thead>
-        <tbody>${data.audits.map(a => `<tr><td>${a.entity_type} ${a.entity_id}</td><td>${a.old_value}</td><td>${a.new_value}</td><td>${a.reason}</td><td>${a.audited_at}</td></tr>`).join('')}</tbody></table>
-      </div>`;
-  }
-
-  else if (tab === 'academy') {
-    const data = await api('/api/academy');
-    contentEl.innerHTML = `
-      <h2>개인 대학원 — 일별 교재 (${data.curricula.length}) & 구술시험 (${data.exams.length})</h2>
-      <div style="margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px" id="acad-btns">
-        ${data.curricula.map((c, idx) => `<button class="btn-outline" onclick="showAcad('cur', ${idx})">${c.name}</button>`).join('')}
-        ${data.exams.map((e, idx) => `<button class="btn-outline" onclick="showAcad('exam', ${idx})">📝 ${e.name}</button>`).join('')}
-      </div>
-      <div id="acad-view" class="md-view"></div>`;
-    window._acadData = data;
-    if (data.curricula.length) showAcad('cur', data.curricula.length - 1);
-  }
-
-  else if (tab === 'ideas') {
-    const ideas = await api('/api/ideas');
-    contentEl.innerHTML = `
-      <h2>연구소장 아이디어함 (원문 영구 보존)</h2>
-      <div class="card" style="margin-bottom:16px">
-        <textarea id="idea-raw" rows="3" placeholder="떠오른 의문, 일상 관찰, 가설을 원문 그대로 입력하세요..."></textarea>
-        <input id="idea-q" placeholder="핵심 연구 질문 (선택)" />
-        <button class="btn" onclick="submitIdea()">아이디어 등록</button>
-      </div>
-      <div>${ideas.length ? ideas.map(i => `<div class="card" style="margin-bottom:8px"><span class="badge">${i.idea_id}</span> <span class="badge">${i.status}</span><p>${i.raw_text}</p></div>`).join('') : '<p style="color:var(--muted)">아직 등록된 아이디어가 없습니다.</p>'}</div>`;
-  }
-
-  else if (tab === 'control') {
-    const data = await api('/api/control');
-    contentEl.innerHTML = `
-      <h2>V4.0 자율 연구 작업 대기열 (${data.tasks.length}건)</h2>
-      <div class="card" style="overflow-x:auto;margin-bottom:16px">
-        <table><thead><tr><th>ID</th><th>상태</th><th>모델등급</th><th>제목</th><th>결과 요약 / 산출물</th></tr></thead>
-        <tbody>${data.tasks.map(t => `<tr>
-          <td><strong>${t.task_id}</strong></td>
-          <td><span class="badge ${t.status}">${t.status}</span></td>
-          <td><span class="badge">${t.model_level}</span></td>
-          <td>${t.title}</td>
-          <td style="font-size:0.8rem">${t.findings_summary || t.failure_reason || '-'}<br/><span style="color:var(--muted)">${t.output_files || ''}</span></td>
-        </tr>`).join('')}</tbody></table>
-      </div>
-      <h2>문헌 검색 로그 (${data.search_logs.length})</h2>
-      <div class="card" style="overflow-x:auto;margin-bottom:16px">
-        <table><thead><tr><th>일시</th><th>DB</th><th>검색어</th><th>수집/선택</th><th>비고</th></tr></thead>
-        <tbody>${data.search_logs.map(l => `<tr><td>${l.searched_at}</td><td>${l.database_name}</td><td>${l.query}</td><td>${l.result_count} / ${l.selected_count}</td><td>${l.notes || l.exclusion_reason || '-'}</td></tr>`).join('')}</tbody></table>
-      </div>
-      <h2>현재 연구 상태 (현재연구상태.md)</h2><div class="md-view">${renderMarkdown(data.current_state)}</div>`;
-  }
-}
-
-window.openDoc = async (encodedPath, btn) => {
-  document.querySelectorAll('.doc-link').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  const d = await api('/api/doc?path=' + encodedPath);
-  document.getElementById('doc-viewer').innerHTML = `<div class="badge" style="margin-bottom:10px">${d.path}</div>` + renderMarkdown(d.content);
-};
-
-window.showAcad = (kind, idx) => {
-  const item = kind === 'cur' ? window._acadData.curricula[idx] : window._acadData.exams[idx];
-  document.getElementById('acad-view').innerHTML = `<div class="badge" style="margin-bottom:10px">${item.rel_path}</div>` + renderMarkdown(item.content);
-};
-
-window.loadCaseDetail = async (cid) => {
-  const d = await api('/api/cases/' + cid);
-  const el = document.getElementById('case-detail');
-  el.classList.remove('hidden');
-  const axesRows = d.uhn ? Object.entries(d.uhn.axes).map(([k, v]) => `<tr><td><strong>${k}</strong> ${v.label}</td><td>${v.value ?? '<em style="color:var(--muted)">미확인/없음</em>'}</td><td><span class="badge ${v.status}">${v.status}</span></td></tr>`).join('') : '';
-  el.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <h3 style="margin:0">${d.case.case_id}: ${d.case.title}</h3>
-      <button class="btn-outline" onclick="document.getElementById('case-detail').classList.add('hidden')">닫기</button>
-    </div>
-    <p>${d.case.summary}</p>
-    <div style="font-size:0.8rem;color:var(--accent);margin-bottom:10px">인식론적 유형: ${d.case.epistemic_type} | 추적 위치: ${d.case.traceable_locator || '-'}</div>
-    <div class="grid">
-      <div class="card"><strong>자극 (Stimulus)</strong><p style="font-size:0.82rem">${d.stimulus?.raw_excerpt || '-'}</p></div>
-      <div class="card"><strong>맥락 (Context)</strong><p style="font-size:0.82rem">${d.context?.environment || '-'} / ${d.context?.social_relation || '-'}</p></div>
-      <div class="card"><strong>실제 반응 (Response)</strong><p style="font-size:0.82rem">웃음: ${d.response?.laughter_occurred} | 재미: ${d.response?.felt_amusement}<br/>${d.response?.expression_observed || ''}</p></div>
-    </div>
-    <h4>UHN 18축 해부표</h4>
-    <table><thead><tr><th>축</th><th>내용</th><th>증거 상태</th></tr></thead><tbody>${axesRows}</tbody></table>`;
-  el.scrollIntoView({behavior: 'smooth'});
-};
-
-window.submitIdea = async () => {
-  const raw_text = document.getElementById('idea-raw').value;
-  const core_question = document.getElementById('idea-q').value;
-  if (!raw_text.trim()) return alert('내용을 입력하세요.');
-  await api('/api/ideas', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({raw_text, core_question})});
-  renderTab('ideas');
-};
-
-renderTab('divisions');
+init();
 </script>
 </body>
 </html>

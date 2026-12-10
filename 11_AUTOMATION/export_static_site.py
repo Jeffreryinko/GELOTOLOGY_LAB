@@ -130,6 +130,29 @@ def main() -> None:
                 doc_contents[rel] = p.read_text(encoding="utf-8", errors="replace")
         docs_groups.append({"category": label, "files": files})
 
+    import sys
+    sys.path.insert(0, str(ROOT_DIR / "10_PUBLICATIONS"))
+    import v5_anthology_data as v5data
+
+    v5_volumes = [
+        {
+            "volume_id": vid,
+            "title": title,
+            "subtitle": sub,
+            "color": color,
+            "chapters": [{"chapter_id": cid, "title": ctitle, "status": cst} for cid, ctitle, cst in chs],
+        }
+        for vid, title, sub, color, chs in v5data.VOLUMES
+    ]
+    v5_curiosity = [
+        {"id": qid, "question": q, "answer": ans, "cases": cids, "theories": tids, "volume": vid}
+        for qid, q, ans, cids, tids, vid in v5data.CURIOSITY_EXPLORER
+    ]
+    v5_patterns = [
+        {"id": pid, "title": title, "summary": summ, "cases": cids, "detail": det}
+        for pid, title, summ, cids, det in v5data.PATTERN_EXPLORATIONS
+    ]
+
     bundle = {
         "overview": overview,
         "cases": cases,
@@ -143,6 +166,15 @@ def main() -> None:
         "docs_groups": docs_groups,
         "doc_contents": doc_contents,
         "control": control,
+        "v5": {
+            "volumes": v5_volumes,
+            "chapters": v5data.CHAPTERS_CONTENT,
+            "curiosity": v5_curiosity,
+            "anatomy": v5data.ANATOMY_CASES,
+            "world_travel": v5data.WORLD_TRAVEL,
+            "pattern_explorations": v5_patterns,
+            "experiments": v5data.DIRECT_EXPERIMENTS,
+        },
     }
     bundle_path = DATA_DIR / "bundle.json"
     bundle_path.write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
@@ -201,9 +233,18 @@ async function api(path, opts) {
     if old_api_fn not in html:
         raise RuntimeError("Could not find api() function in 13_DASHBOARD/index.html")
     static_html = html.replace(old_api_fn, static_api_shim)
-    (DOCS_DIR / "index.html").write_text(static_html, encoding="utf-8")
+    # Add back-to-reading-mode link in admin.html header
+    static_html = static_html.replace(
+        '<span class="badge EVIDENCE_EXTRACTED">SQLite 실측 연동 · 전문/원자료/문헌/출판 전체 열람</span>',
+        '<a href="./index.html" class="btn" style="text-decoration:none">📖 독서 모드로 돌아가기</a>'
+    )
+    (DOCS_DIR / "admin.html").write_text(static_html, encoding="utf-8")
+
+    # V5.0 Editorial Reading Platform as default docs/index.html
+    v5_html = (ROOT_DIR / "13_DASHBOARD" / "v5_platform.html").read_text(encoding="utf-8")
+    (DOCS_DIR / "index.html").write_text(v5_html, encoding="utf-8")
     (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"[OK] Exported GitHub Pages static site to {DOCS_DIR} (bundle.json = {bundle_path.stat().st_size} bytes)")
+    print(f"[OK] Exported V5.0 Reading Platform (docs/index.html) + Manager Mode (docs/admin.html), bundle.json = {bundle_path.stat().st_size} bytes")
 
 
 if __name__ == "__main__":
