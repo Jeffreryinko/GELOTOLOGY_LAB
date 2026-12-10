@@ -210,20 +210,39 @@
         <option value="dark">🌙 다크</option>
         <option value="eink">📄 E-Ink</option>
       </select>
-      <a class="tbtn" href="./index.html">🏛️ 마스터플랜 DB</a>
+      <a class="tbtn" href="./masterplan.html">📊 연구 DB표</a>
       <a class="tbtn" href="./encyclopedia.html">📚 V5.2 전집</a>
+      <a class="tbtn" href="./admin.html">🔬 관리자</a>
     </div>
   </div>
 </header>
 
-<nav class="toc-strip" aria-label="장 목차">
+<nav class="toc-strip" aria-label="이야기 서재 선택" style="background:var(--paper)">
+  <div class="toc-inner">
+    <button class="ch-pill active" data-lib="featured">📖 대표 완독 12장 (삽화 8장)</button>
+    <button class="ch-pill" data-lib="chapters180">📚 12권 180장 전체 이야기</button>
+    <button class="ch-pill" data-lib="cases100">🎭 사람·유튜브·임상 100편 이야기</button>
+    <button class="ch-pill" data-lib="concepts20">💡 20 근본 개념 이야기</button>
+    <button class="ch-pill" data-lib="theories34">🧠 34 이론 · 26 가설 이야기</button>
+    <button class="ch-pill" data-lib="papers17">🔬 17 실제 논문 이야기</button>
+    <button class="ch-pill" data-lib="fields36">🧭 36 분과 이야기</button>
+  </div>
+</nav>
+
+<nav id="featuredTocStrip" class="toc-strip" aria-label="대표 12장 목차">
   <div class="toc-inner">
     <button class="ch-pill active" data-ch="0">1장. 재미없는데 2분간 웃은 남자</button>
     <button class="ch-pill" data-ch="1">2장. 15분 침묵과 무표정의 기술</button>
     <button class="ch-pill" data-ch="2">3장. 침팬지 아지보의 장난과 눈빛</button>
     <button class="ch-pill" data-ch="3">4장. 유튜브 시대 사람 사례 12선</button>
     <button class="ch-pill" data-ch="4">5장. 인도의 6단계 웃음과 조선의 헛웃음</button>
-    <button class="ch-pill" data-ch="5">6장. 웃음을 두려워하는 뇌 &amp; 사람 도감 80선</button>
+    <button class="ch-pill" data-ch="5">6장. 웃음을 두려워하는 뇌</button>
+    <button class="ch-pill" data-ch="6">7장. AI는 왜 우리를 웃기지 못하는가</button>
+    <button class="ch-pill" data-ch="7">8장. 권력의 코앞에서 웃긴 사람들</button>
+    <button class="ch-pill" data-ch="8">9장. 0.3초 침묵과 웃음의 악보</button>
+    <button class="ch-pill" data-ch="9">10장. 농담 없는 웃음, 사회적 접착제</button>
+    <button class="ch-pill" data-ch="10">11장. 번역하면 죽는 농담, 국경 넘는 몸짓</button>
+    <button class="ch-pill" data-ch="11">12장. 사람 도감 100사례 · 217인물</button>
   </div>
 </nav>
 
@@ -695,6 +714,18 @@
     </div>
   </section>
 
+  <!-- DYNAMIC STORYBOOK LIBRARY VIEW (180 Chapters / 100 Cases / 20 Concepts / 34 Theories / 26 Hypotheses / 17 Papers / 36 Fields) -->
+  <section id="storyLibraryView" style="display:none">
+    <div id="libHeader" style="margin-bottom:18px;font-family:var(--font-sans)">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <input id="libSearch" type="search" placeholder="이야기 검색 (제목, 인물, 키워드)..." style="flex:1;min-width:200px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--paper);color:var(--text);font-size:0.9rem" />
+        <select id="libVolFilter" style="display:none;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--paper);color:var(--text);font-size:0.88rem"></select>
+      </div>
+      <div id="libCount" style="font-size:0.82rem;color:var(--muted)"></div>
+    </div>
+    <div id="libStoryList"></div>
+  </section>
+
 </article>
 
 <footer class="bottom-nav">
@@ -708,7 +739,9 @@
 <script>
 let curCh = parseInt(localStorage.getItem('gelotology_reader_ch') || '0', 10) || 0;
 let curFs = parseInt(localStorage.getItem('gelotology_reader_fs') || '18', 10) || 18;
+let curLib = 'featured';
 let BUNDLE = null;
+let STORIES = null;
 
 function esc(v) {
   return String(v ?? '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
@@ -735,7 +768,6 @@ document.getElementById('einkToggle').onclick = () => {
 };
 applyTheme(localStorage.getItem('gelotology_reader_theme') || 'light');
 
-// Fold 6 2-Column Spread Mode
 const spreadBtn = document.getElementById('spreadToggle');
 function applySpread(on) {
   document.body.classList.toggle('spread-mode', on);
@@ -746,10 +778,10 @@ spreadBtn.onclick = () => applySpread(!document.body.classList.contains('spread-
 applySpread(localStorage.getItem('gelotology_reader_spread') === '1');
 
 const chapters = document.querySelectorAll('.chapter');
-const pills = document.querySelectorAll('.ch-pill');
+const pills = document.querySelectorAll('[data-ch]');
 function showChapter(idx) {
   curCh = Math.max(0, Math.min(chapters.length - 1, idx));
-  chapters.forEach((c, i) => c.classList.toggle('active', i === curCh));
+  chapters.forEach((c, i) => c.classList.toggle('active', curLib === 'featured' && i === curCh));
   pills.forEach((p, i) => p.classList.toggle('active', i === curCh));
   document.getElementById('pageInd').textContent = `${curCh + 1} / ${chapters.length}장`;
   document.getElementById('prevCh').disabled = curCh === 0;
@@ -757,9 +789,65 @@ function showChapter(idx) {
   localStorage.setItem('gelotology_reader_ch', String(curCh));
   window.scrollTo({ top: 0, behavior: document.documentElement.getAttribute('data-theme') === 'eink' ? 'auto' : 'smooth' });
 }
-pills.forEach(p => p.onclick = () => showChapter(parseInt(p.dataset.ch, 10)));
+pills.forEach(p => p.onclick = () => { switchLib('featured'); showChapter(parseInt(p.dataset.ch, 10)); });
 document.getElementById('prevCh').onclick = () => showChapter(curCh - 1);
 document.getElementById('nextCh').onclick = () => showChapter(curCh + 1);
+
+function renderStoryCards(items, isChapter180) {
+  const q = (document.getElementById('libSearch').value || '').toLowerCase();
+  const vf = document.getElementById('libVolFilter').value;
+  let filtered = items.filter(it => {
+    if (isChapter180 && vf && String(it.volume_num) !== vf) return false;
+    if (!q) return true;
+    const blob = (it.title + ' ' + (it.kicker || '') + ' ' + (it.core_question || '') + ' ' + (it.paragraphs || []).join(' ')).toLowerCase();
+    return blob.includes(q);
+  });
+  document.getElementById('libCount').textContent = `총 ${filtered.length}편의 이야기가 펼쳐져 있습니다 (검색·스크롤로 바로 읽기)`;
+  const listEl = document.getElementById('libStoryList');
+  listEl.innerHTML = filtered.slice(0, 60).map((it, idx) => {
+    const kicker = isChapter180 ? `제${it.volume_num}권 〈${it.volume_title}〉 · ${it.chapter_num}장 (${it.chapter_id})` : (it.kicker || it.id);
+    const paras = (it.paragraphs || []).map((p, pi) => `<p class="${pi === 0 ? 'dropcap' : ''}">${esc(p)}</p>`).join('');
+    const ytBtn = it.youtube_url ? `<p style="margin-top:8px"><a class="yt-link" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">▶ 유튜브에서 실제 장면 보기</a></p>` : '';
+    const doiBtn = it.url && !it.youtube_url ? `<p style="margin-top:8px"><a class="yt-link" href="${esc(it.url)}" target="_blank" rel="noopener">📄 원문 논문 열기 (${esc(it.doi || it.id)})</a></p>` : '';
+    return `<article style="padding:22px 0;border-bottom:1px solid var(--border)">
+      <div class="ch-kicker">${esc(kicker)}</div>
+      <h2 style="margin-top:4px;border-left:none;padding-left:0;font-size:1.35em">${esc(it.title)}</h2>
+      <div class="chapter-body">${paras}${ytBtn}${doiBtn}</div>
+    </article>`;
+  }).join('') || '<p>검색 조건에 맞는 이야기가 없습니다.</p>';
+}
+
+function renderLibrary() {
+  if (!STORIES) return;
+  const volSel = document.getElementById('libVolFilter');
+  volSel.style.display = curLib === 'chapters180' ? 'inline-block' : 'none';
+  if (curLib === 'chapters180') renderStoryCards(STORIES.chapters_180, true);
+  else if (curLib === 'cases100') renderStoryCards(STORIES.cases, false);
+  else if (curLib === 'concepts20') renderStoryCards(STORIES.concepts, false);
+  else if (curLib === 'theories34') renderStoryCards([...STORIES.theories, ...STORIES.hypotheses], false);
+  else if (curLib === 'papers17') renderStoryCards(STORIES.papers, false);
+  else if (curLib === 'fields36') renderStoryCards(STORIES.fields, false);
+}
+
+function switchLib(lib) {
+  curLib = lib;
+  document.querySelectorAll('[data-lib]').forEach(b => b.classList.toggle('active', b.dataset.lib === lib));
+  const isFeat = lib === 'featured';
+  document.getElementById('featuredTocStrip').style.display = isFeat ? 'block' : 'none';
+  document.getElementById('storyLibraryView').style.display = isFeat ? 'none' : 'block';
+  document.querySelector('.bottom-nav').style.display = isFeat ? 'block' : 'none';
+  chapters.forEach((c, i) => c.classList.toggle('active', isFeat && i === curCh));
+  if (!isFeat) {
+    document.getElementById('libSearch').value = '';
+    renderLibrary();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+}
+
+document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => switchLib(b.dataset.lib));
+document.getElementById('libSearch').addEventListener('input', renderLibrary);
+document.getElementById('libVolFilter').addEventListener('change', renderLibrary);
+
 showChapter(curCh);
 
 // Live 100-case & 217-actor explorer inside Chapter 12
@@ -796,10 +884,20 @@ function renderReaderActors() {
 document.getElementById('readerCaseSearch').addEventListener('input', renderReaderCases);
 document.getElementById('readerActorSearch').addEventListener('input', renderReaderActors);
 
-fetch('./data/bundle.json').then(r => r.json()).then(b => {
+Promise.all([
+  fetch('./data/bundle.json').then(r => r.json()),
+  fetch('./data/stories.json').then(r => r.json())
+]).then(([b, s]) => {
   BUNDLE = b;
+  STORIES = s;
   renderReaderCases();
   renderReaderActors();
+  // Populate 12 volumes dropdown
+  const volSel = document.getElementById('libVolFilter');
+  const vols = new Map();
+  s.chapters_180.forEach(ch => { if (!vols.has(ch.volume_num)) vols.set(ch.volume_num, ch.volume_title); });
+  volSel.innerHTML = '<option value="">전체 12권 (180장)</option>' +
+    [...vols.entries()].sort((a,b) => a[0]-b[0]).map(([n, t]) => `<option value="${n}">제${n}권 · ${esc(t)}</option>`).join('');
 }).catch(() => {});
 </script>
 </body>

@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GELOTOLOGY LAB — 학문 마스터플랜 v2.0.0</title>
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --surface-2: #f3efe7;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e2dcd0;
+      --accent: #9a3412;
+      --accent-soft: #ffedd5;
+      --ok: #047857;
+      --ok-soft: #d1fae5;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --info: #1d4ed8;
+      --info-soft: #dbeafe;
+      --radius: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      --font-serif: "Noto Serif KR", "Batang", Georgia, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="sepia"] {
+      --bg: #f4ecd8; --surface: #fbf6e9; --surface-2: #ebe1c8;
+      --text: #2c2219; --muted: #645543; --border: #d8ccb0;
+    }
+    [data-theme="dark"] {
+      --bg: #111214; --surface: #1a1c20; --surface-2: #24272d;
+      --text: #eceae4; --muted: #a1a1aa; --border: #2e323b;
+      --accent: #fb923c; --accent-soft: #431407;
+      --ok: #34d399; --ok-soft: #064e3b;
+      --warn: #fbbf24; --warn-soft: #451a03;
+      --info: #60a5fa; --info-soft: #172554;
+    }
+    [data-theme="eink"] {
+      --bg: #ffffff; --surface: #ffffff; --surface-2: #f4f4f4;
+      --text: #000000; --muted: #222222; --border: #000000;
+      --accent: #000000; --accent-soft: #eeeeee;
+      --ok: #000000; --ok-soft: #eeeeee;
+      --warn: #000000; --warn-soft: #eeeeee;
+      --info: #000000; --info-soft: #eeeeee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: var(--font-sans); line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+    }
+    .header-inner {
+      max-width: 1260px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .brand h1 {
+      margin: 0; font-family: var(--font-serif); font-size: 1.25rem; letter-spacing: -0.02em;
+    }
+    .release-pill {
+      font-family: var(--font-mono); font-size: 0.72rem; padding: 2px 8px;
+      border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { background: var(--surface-2); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { opacity: 0.92; background: var(--accent); }
+    .tabs-bar {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+    .tabs-inner {
+      max-width: 1260px; margin: 0 auto; padding: 0 14px;
+      display: flex; gap: 4px; white-space: nowrap;
+    }
+    .tab-btn {
+      padding: 11px 14px; border: none; background: transparent; color: var(--muted);
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+    }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+    main { max-width: 1260px; margin: 0 auto; padding: 22px 18px 64px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .hero {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px 24px; margin-bottom: 20px;
+    }
+    .hero h2 { margin: 0 0 8px; font-family: var(--font-serif); font-size: 1.55rem; }
+    .hero p { margin: 0; color: var(--muted); max-width: 82ch; }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px; margin: 18px 0;
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+    .kpi .num { font-size: 1.5rem; font-weight: 800; font-family: var(--font-serif); line-height: 1.2; }
+    .kpi .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+    .kpi .sub { font-size: 0.72rem; color: var(--ok); margin-top: 2px; font-family: var(--font-mono); }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 18px; margin-bottom: 14px;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 1.05rem; font-family: var(--font-serif); }
+    .weight-bar { display: flex; height: 22px; border-radius: 6px; overflow: hidden; margin: 10px 0; border: 1px solid var(--border); }
+    .weight-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.82rem; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+    input[type="search"], select, textarea {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 7px; padding: 7px 11px; font-family: var(--font-sans); font-size: 0.88rem;
+    }
+    input[type="search"] { min-width: 220px; flex: 1; max-width: 380px; }
+    textarea { width: 100%; min-height: 110px; line-height: 1.55; }
+    .badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px; font-family: var(--font-mono);
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    }
+    .b-ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+    .b-warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+    .b-info { background: var(--info-soft); color: var(--info); border-color: transparent; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; position: sticky; top: 0; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+    .md-box {
+      white-space: pre-wrap; font-family: var(--font-sans); font-size: 0.88rem; line-height: 1.7;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 16px; max-height: 540px; overflow-y: auto;
+    }
+    .subtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .subtab {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .subtab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    details {
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px;
+      margin-bottom: 8px; background: var(--surface);
+    }
+    summary { cursor: pointer; font-weight: 700; }
+    .uhn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-top: 10px; }
+    .uhn-cell { border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; background: var(--surface-2); font-size: 0.8rem; }
+    footer {
+      border-top: 1px solid var(--border); padding: 18px; text-align: center;
+      color: var(--muted); font-size: 0.8rem; background: var(--surface);
+    }
+    @media (max-width: 680px) {
+      header { padding: 10px 12px; }
+      main { padding: 14px 12px 48px; }
+      .kpi .num { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>🏛️ GELOTOLOGY LAB — 학문 마스터플랜</h1>
+      <span id="releaseBadge" class="release-pill">loading…</span>
+    </div>
+    <div class="top-actions">
+      <a class="btn btn-primary" href="./reader.html">📖 책처럼 읽기 (폴드6 · Go7)</a>
+      <a class="btn" href="./encyclopedia.html">📚 V5.2 전집</a>
+      <a class="btn" href="./admin.html">🔬 관리자</a>
+      <select id="themeSelect" aria-label="테마 선택">
+        <option value="light">☀️ Paper</option>
+        <option value="sepia">📜 Sepia</option>
+        <option value="dark">🌙 Dark</option>
+        <option value="eink">📱 E-Ink</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs-bar" aria-label="주 메뉴">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="overview">총괄 헌장 · 현황</button>
+    <button class="tab-btn" data-tab="taxonomy">7계열 · 36분과 · 12본부 · 15프로젝트</button>
+    <button class="tab-btn" data-tab="cases">실제 사례 해부 (45%)</button>
+    <button class="tab-btn" data-tab="knowledge">개념(20) · 이론(30) · 가설(20) · 실험(10)</button>
+    <button class="tab-btn" data-tab="anthology">전집 180장 · 650 인물 슬롯</button>
+    <button class="tab-btn" data-tab="academy">대학원 34과목 · 30일 120분 · 구술시험</button>
+    <button class="tab-btn" data-tab="standards">178 연구표준 · 7직교+UHN</button>
+    <button class="tab-btn" data-tab="inbox">아이디어 인박스 · 감사 로그</button>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. OVERVIEW -->
+  <section id="tab-overview" class="panel active">
+    <div class="hero">
+      <h2>웃음·유머·재미·놀이·해학·풍자·희극의 통합 비교·계산 연구 프로그램</h2>
+      <p>
+        기존 V1~V5 자료와 세계 웃음학 전집(<a href="./encyclopedia.html">encyclopedia.html</a>)을 100% 보존하면서,
+        24개 학술 시트 규격(7대계열 · 36전문분과 · 12운영본부 · 15핵심프로젝트 · 178연구표준 · 7직교+UHN 18축 · 12권 180장 · 34과목 · 30일 120분 · 650인물슬롯)을
+        단일 SQLite 정본 DB에서 실시간 내보낸 학술 연구 포털입니다. <strong>후보/계획표와 원문 검증 완료 연구를 엄격히 분리</strong>합니다.
+      </p>
+    </div>
+
+    <div id="kpiGrid" class="kpi-grid"></div>
+
+    <div class="card">
+      <h3>연구 시간 배분 원칙 (실제 유머 해부 최우선)</h3>
+      <div id="weightBar" class="weight-bar"></div>
+      <div id="weightLegend" class="weight-legend"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>검증 완료 vs 후보 · 계획 분리 현황</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>영역</th><th>실측 수량</th><th>상태 구분</th></tr></thead>
+            <tbody id="statusSplitBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>현재 연구 상태 (`00_CONTROL/현재연구상태.md`)</h3>
+        <div id="currentStateBox" class="md-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TAXONOMY -->
+  <section id="tab-taxonomy" class="panel">
+    <div class="subtabs">
+      <button class="subtab active" data-tax="fields">36 전문 분과</button>
+      <button class="subtab" data-tax="branches">7 대계열</button>
+      <button class="subtab" data-tax="divisions">12 운영 본부</button>
+      <button class="subtab" data-tax="projects">15 핵심 프로젝트</button>
+    </div>
+    <div id="taxControls" class="controls">
+      <input id="taxSearch" type="search" placeholder="분과명, ID, 핵심 질문 검색..." />
+      <select id="branchFilter"><option value="">전체 7계열</option></select>
+    </div>
+    <div class="table-wrap"><table id="taxTable"></table></div>
+  </section>
+
+  <!-- 3. CASES -->
+  <section id="tab-cases" class="panel">
+    <div class="subtabs">
+      <button class="subtab active" data-cview="db">SQLite 등록 사례 (UHN 18축)</button>
+      <button class="subtab" data-cview="day02">DAY 02: 10인×20장면 후보 &amp; 5건 심층 비교</button>
+      <button class="subtab" data-cview="tsk017">TSK-017: 동아시아·인도·중동 고전 사료</button>
+      <button class="subtab" data-cview="candidates">학문11 실제 사례 발굴 후보 (19건)</button>
+    </div>
+
+    <div id="casesDbWrap">
+      <div class="controls">
+        <input id="caseSearch" type="search" placeholder="사례 ID, 제목, locator 검색..." />
+        <select id="epistemicFilter">
+          <option value="">전체 인식론 유형 (A~G)</option>
+          <option value="A">A — 개별 관찰 사건</option>
+          <option value="B">B — 집계 실증 보고</option>
+          <option value="C">C — 역사 사료</option>
+          <option value="D">D — 작품·장면</option>
+          <option value="E">E — 연구자 자극/실험</option>
+          <option value="F">F — AI/비교 생성물</option>
+          <option value="G">G — 일반 연구 주제 (실증 제외)</option>
+        </select>
+      </div>
+      <div id="casesList"></div>
+    </div>
+    <div id="casesDay02Wrap" style="display:none"><div id="day02ReportBox" class="md-box" style="max-height:760px"></div></div>
+    <div id="casesTsk017Wrap" style="display:none"><div id="tsk017ReportBox" class="md-box" style="max-height:760px"></div></div>
+    <div id="casesCandWrap" style="display:none"><div class="table-wrap"><table id="caseCandTable"></table></div></div>
+  </section>
+
+  <!-- 4. KNOWLEDGE -->
+  <section id="tab-knowledge" class="panel">
+    <div class="subtabs">
+      <button class="subtab active" data-kview="concepts">근본 개념 20개 (전원 ACTIVE)</button>
+      <button class="subtab" data-kview="papers">신경·임상 전문 논문 (17편)</button>
+      <button class="subtab" data-kview="theories">이론 34개</button>
+      <button class="subtab" data-kview="hypotheses">가설 26개</button>
+      <button class="subtab" data-kview="experiments">10대 실험 프로토콜</button>
+      <button class="subtab" data-kview="tsk020">TSK-020 30이론 보고서</button>
+    </div>
+    <div class="controls">
+      <input id="knowSearch" type="search" placeholder="개념, 이론, 가설, 실험 검색..." />
+    </div>
+    <div id="knowContent"></div>
+  </section>
+
+  <!-- 5. ANTHOLOGY & 650 SLOTS -->
+  <section id="tab-anthology" class="panel">
+    <div class="subtabs">
+      <button class="subtab active" data-aview="chapters">전집 12권 180장 의제</button>
+      <button class="subtab" data-aview="slots">650 인물 슬롯 현황</button>
+      <button class="subtab" data-aview="targets">언어·동물·사료 탐색 후보 (56건)</button>
+    </div>
+    <div id="anthologyContent"></div>
+  </section>
+
+  <!-- 6. ACADEMY -->
+  <section id="tab-academy" class="panel">
+    <div class="subtabs">
+      <button class="subtab active" data-acview="day02">DAY 02 120분 패킷 &amp; 구술시험</button>
+      <button class="subtab" data-acview="days30">30일 × 120분 커리큘럼</button>
+      <button class="subtab" data-acview="courses34">정규 대학원 34과목</button>
+      <button class="subtab" data-acview="levels">숙련도 LEVEL 0~7</button>
+    </div>
+    <div id="academyContent"></div>
+  </section>
+
+  <!-- 7. STANDARDS & UHN -->
+  <section id="tab-standards" class="panel">
+    <div class="subtabs">
+      <button class="subtab active" data-sview="std178">178개 세부 연구 표준</button>
+      <button class="subtab" data-sview="uhn">7직교 층위 &amp; UHN 18축</button>
+    </div>
+    <div id="standardsContent"></div>
+  </section>
+
+  <!-- 8. INBOX & AUDIT -->
+  <section id="tab-inbox" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h3>연구소장 아이디어 12단계 포획함 (로컬 저장)</h3>
+        <p style="font-size:0.84rem;color:var(--muted);margin-top:0">원문 메모는 삭제되지 않고 브라우저 <code>localStorage</code>에 타임스탬프와 함께 보존됩니다. Markdown으로 내보내 연구소에 제출할 수 있습니다.</p>
+        <textarea id="ideaInput" placeholder="새로운 질문, 반례, 유머 장면 착상, 가설 아이디어를 원문 그대로 적어두세요..."></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <button id="saveIdeaBtn" class="btn btn-primary">원문 저장</button>
+          <button id="exportIdeasBtn" class="btn">Markdown 복사</button>
+        </div>
+        <div id="ideasList" style="margin-top:14px"></div>
+      </div>
+      <div class="card">
+        <h3>연구 태스크 &amp; 감사 이력 (`research_tasks` / `audit_history`)</h3>
+        <div class="table-wrap" style="max-height:460px;overflow-y:auto">
+          <table>
+            <thead><tr><th>ID</th><th>과제</th><th>상태</th></tr></thead>
+            <tbody id="tasksAuditBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  GELOTOLOGY LAB Academic Masterplan v2.0.0 · Read-Only Static Research Portal ·
+  <span id="footerMeta"></span> ·
+  <a href="./encyclopedia.html">V5.2 세계 웃음학 전집</a> ·
+  <a href="./admin.html">V4.0 연구소 관리자</a>
+</footer>
+
+<script>
+let MP = null;
+let BUNDLE = null;
+
+function esc(v) {
+  return String(v ?? '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+
+function setTheme(t) {
+  document.documentElement.setAttribute('data-theme', t === 'light' ? '' : t);
+  localStorage.setItem('gelotology_theme', t);
+}
+
+document.getElementById('themeSelect').addEventListener('change', e => setTheme(e.target.value));
+const savedTheme = localStorage.getItem('gelotology_theme') || 'light';
+document.getElementById('themeSelect').value = savedTheme;
+setTheme(savedTheme);
+
+// Main tab switching
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+function renderOverview() {
+  const c = MP.counts;
+  document.getElementById('releaseBadge').textContent = `${MP.release_id} · ${MP.generated_at}`;
+  document.getElementById('footerMeta').textContent = `Release ${MP.release_id} (${MP.generated_at})`;
+
+  const kpis = [
+    [c.major_branches, '대계열 (I~VII)', '학문02'],
+    [c.research_fields, '전문 연구 분과', 'G01~G36'],
+    [c.research_divisions, '연구 운영 본부', 'DIV-01~12'],
+    [c.research_projects, '핵심 연구 프로젝트', 'P01~P15'],
+    [c.concepts_total, '근본 개념 사전', `ACTIVE ${c.concepts_active} + 후보 ${c.concepts_total - c.concepts_active}`],
+    [c.research_standards, '세부 연구 표준', '학문06 10영역'],
+    [c.cases_total, '등록 사례 (UHN 18축)', `실증/작품 ${c.cases_empirical}건`],
+    [c.sources_total, '문헌 원장', `증거추출 ${c.sources_extracted}편`],
+    [c.theory_candidates, '이론 후보 (+검증 5)', 'TH-C01~C30'],
+    [c.hypothesis_candidates, '가설 후보 (+검증 6)', 'H01~H20'],
+    [c.experiments, '실험 프로토콜 후보', '윤리승인 전 차단'],
+    [c.book_chapters, '전집 장 의제 (12권)', 'PLANNED'],
+    [c.graduate_courses, '정규 대학원 과목', 'COURSE-01~34'],
+    [c.daily_curriculum, '개인 대학원 과정', '매일 120분'],
+    [c.creator_slots, '세계 유머 인물 슬롯', `배정 ${c.creator_slots_filled} · alias ${c.alias_mappings}`],
+  ];
+  document.getElementById('kpiGrid').innerHTML = kpis.map(([n, l, s]) =>
+    `<div class="kpi"><div class="num">${esc(n)}</div><div class="lbl">${esc(l)}</div><div class="sub">${esc(s)}</div></div>`
+  ).join('');
+
+  document.getElementById('weightBar').innerHTML = MP.research_weights.map(w =>
+    `<div title="${esc(w.label)} ${w.pct}%" style="width:${w.pct}%;background:${w.color}"></div>`
+  ).join('');
+  document.getElementById('weightLegend').innerHTML = MP.research_weights.map(w =>
+    `<span><span class="dot" style="background:${w.color}"></span><strong>${esc(w.label)}</strong> ${w.pct}%</span>`
+  ).join('');
+
+  const splitRows = [
+    ['실제 사례 (`cases` + `uhn_analyses`)', `${c.cases_total}건 (A~F ${c.cases_empirical} / G ${c.cases_total - c.cases_empirical})`, '<span class="badge b-ok">DB 등록 · UHN 검증</span>'],
+    ['문헌 원장 (`sources`)', `${c.sources_total}건 (전문추출 ${c.sources_extracted} / 메타+초록+전문 ${c.sources_total - 158})`, '<span class="badge b-ok">8단계 상태 분리</span>'],
+    ['기존 이론 / 가설', `이론 ${c.theories_verified}건 · 가설 ${c.hypotheses_verified}건`, '<span class="badge b-ok">기존 V1~V4 보존</span>'],
+    ['신규 이론 / 가설 후보', `이론 ${c.theory_candidates}건 · 가설 ${c.hypothesis_candidates}건`, '<span class="badge b-warn">CANDIDATE (미검증)</span>'],
+    ['실험 프로토콜', `${c.experiments}건`, '<span class="badge b-warn">prereg_candidate (실행 차단)</span>'],
+    ['전집 12권 180장 / 650 인물 슬롯', `180장 의제 · 650슬롯(배정 ${c.creator_slots_filled})`, '<span class="badge b-info">PLANNED / 연구 계획표</span>'],
+  ];
+  document.getElementById('statusSplitBody').innerHTML = splitRows.map(r =>
+    `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${r[2]}</td></tr>`
+  ).join('');
+
+  document.getElementById('currentStateBox').textContent = MP.reports.current_state;
+}
+
+// 2. Taxonomy
+let currentTax = 'fields';
+function renderTaxonomy() {
+  const q = (document.getElementById('taxSearch').value || '').toLowerCase();
+  const bf = document.getElementById('branchFilter').value;
+  const tbl = document.getElementById('taxTable');
+  document.getElementById('taxControls').style.display = currentTax === 'fields' ? 'flex' : 'none';
+
+  if (currentTax === 'fields') {
+    const rows = MP.research_fields.filter(f =>
+      (!bf || f.branch_id === bf) &&
+      (!q || (f.field_id + f.name_ko + (f.core_question || '') + (f.definition || '')).toLowerCase().includes(q))
+    );
+    tbl.innerHTML = `<thead><tr><th>분과</th><th>계열</th><th>분과명</th><th>본부</th><th>핵심 연구 질문</th><th>상태</th></tr></thead><tbody>` +
+      rows.map(f => `<tr><td><code>${esc(f.field_id)}</code></td><td>${esc(f.branch_id || '-')}</td><td><strong>${esc(f.name_ko)}</strong></td><td><code>${esc(f.division_id)}</code></td><td>${esc(f.core_question || f.definition)}</td><td><span class="badge ${f.status==='ACTIVE'?'b-ok':'b-warn'}">${esc(f.status || 'ACTIVE')}</span></td></tr>`).join('') + `</tbody>`;
+  } else if (currentTax === 'branches') {
+    tbl.innerHTML = `<thead><tr><th>계열</th><th>명칭</th><th>연결 분과</th><th>역할</th><th>규칙</th></tr></thead><tbody>` +
+      MP.major_branches.map(b => `<tr><td><strong>${esc(b.branch_id)}</strong></td><td><strong>${esc(b.name_ko)}</strong></td><td><code>${esc(b.linked_fields)}</code></td><td>${esc(b.role_description)}</td><td>${esc(b.governance_rule)}</td></tr>`).join('') + `</tbody>`;
+  } else if (currentTax === 'divisions') {
+    tbl.innerHTML = `<thead><tr><th>본부 ID</th><th>명칭</th><th>영문명</th><th>설명</th></tr></thead><tbody>` +
+      MP.research_divisions.map(d => `<tr><td><code>${esc(d.division_id)}</code></td><td><strong>${esc(d.name_ko)}</strong></td><td>${esc(d.name_en)}</td><td>${esc(d.description || '')}</td></tr>`).join('') + `</tbody>`;
+  } else {
+    tbl.innerHTML = `<thead><tr><th>프로젝트</th><th>명칭</th><th>주관 본부</th><th>핵심 목표</th><th>상태</th></tr></thead><tbody>` +
+      MP.research_projects.map(p => `<tr><td><code>${esc(p.project_id)}</code></td><td><strong>${esc(p.title_ko || p.title || '')}</strong></td><td><code>${esc(p.lead_division_id || '')}</code></td><td>${esc(p.core_question || p.goal || '')}</td><td><span class="badge b-info">${esc(p.status || 'ACTIVE')}</span></td></tr>`).join('') + `</tbody>`;
+  }
+}
+
+document.querySelectorAll('[data-tax]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-tax]').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  currentTax = b.dataset.tax;
+  renderTaxonomy();
+}));
+document.getElementById('taxSearch').addEventListener('input', renderTaxonomy);
+document.getElementById('branchFilter').addEventListener('change', renderTaxonomy);
+
+// 3. Cases
+function renderCases() {
+  const q = (document.getElementById('caseSearch').value || '').toLowerCase();
+  const ep = document.getElementById('epistemicFilter').value;
+  const list = BUNDLE.cases.filter(c =>
+    (!ep || c.epistemic_type === ep) &&
+    (!q || (c.case_id + c.title + (c.summary || '') + (c.traceable_locator || '')).toLowerCase().includes(q))
+  );
+  document.getElementById('casesList').innerHTML = list.map(c => {
+    const det = BUNDLE.case_details[c.case_id] || {};
+    const axes = det.uhn && det.uhn.axes ? det.uhn.axes : {};
+    const uhnHtml = Object.keys(axes).sort().map(k => {
+      const a = axes[k];
+      return `<div class="uhn-cell"><strong>${esc(k)}</strong> <span class="badge">${esc(a.status || '')}</span><div>${esc(a.value || '')}</div></div>`;
+    }).join('');
+    return `<details>
+      <summary><code>${esc(c.case_id)}</code> <span class="badge b-info">유형 ${esc(c.epistemic_type)}</span> ${esc(c.title)}</summary>
+      <div style="margin-top:8px;font-size:0.86rem">
+        <p style="margin:4px 0">${esc(c.summary || '')}</p>
+        <p style="margin:4px 0;color:var(--muted)"><strong>원본 Locator:</strong> <code>${esc(c.traceable_locator || 'UNKNOWN')}</code></p>
+        ${det.stimulus ? `<p style="margin:4px 0"><strong>자극:</strong> ${esc(det.stimulus.raw_excerpt || '')}</p>` : ''}
+        ${det.response ? `<p style="margin:4px 0"><strong>관측 반응:</strong> ${esc(det.response.expression_observed || 'UNKNOWN')}</p>` : ''}
+        <div class="uhn-grid">${uhnHtml}</div>
+      </div>
+    </details>`;
+  }).join('') || '<p>조건에 맞는 사례가 없습니다.</p>';
+}
+
+document.querySelectorAll('[data-cview]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-cview]').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const v = b.dataset.cview;
+  document.getElementById('casesDbWrap').style.display = v === 'db' ? 'block' : 'none';
+  document.getElementById('casesDay02Wrap').style.display = v === 'day02' ? 'block' : 'none';
+  document.getElementById('casesTsk017Wrap').style.display = v === 'tsk017' ? 'block' : 'none';
+  document.getElementById('casesCandWrap').style.display = v === 'candidates' ? 'block' : 'none';
+}));
+document.getElementById('caseSearch').addEventListener('input', renderCases);
+document.getElementById('epistemicFilter').addEventListener('change', renderCases);
+
+// 4. Knowledge
+let currentKnow = 'concepts';
+function renderKnowledge() {
+  const q = (document.getElementById('knowSearch').value || '').toLowerCase();
+  const box = document.getElementById('knowContent');
+  if (currentKnow === 'concepts') {
+    const rows = MP.concepts.filter(x => !q || (x.concept_id + x.term_ko + x.term_en + (x.operational_def||'') + (x.philosophical_def||'')).toLowerCase().includes(q));
+    box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>ID</th><th>개념</th><th>영문</th><th>조작적 정의</th><th>학술적 핵심·후보 정의</th><th>상태</th></tr></thead><tbody>` +
+      rows.map(x => `<tr><td><code>${esc(x.concept_id)}</code></td><td><strong>${esc(x.term_ko)}</strong></td><td>${esc(x.term_en)}</td><td>${esc(x.operational_def || '')}</td><td>${esc(x.candidate_def || x.philosophical_def || '')}</td><td><span class="badge ${x.status==='ACTIVE'?'b-ok':'b-warn'}">${esc(x.status || 'ACTIVE')}</span></td></tr>`).join('') + `</tbody></table></div>`;
+  } else if (currentKnow === 'papers') {
+    const rows = (MP.extracted_papers || []).filter(p => !q || (p.source_id + p.title + (p.authors||'') + (p.venue||'') + (p.doi||'')).toLowerCase().includes(q));
+    box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Source ID</th><th>연도</th><th>논문 제목 · 저자 · 학술지</th><th>DOI / 원문</th><th>상태</th></tr></thead><tbody>` +
+      rows.map(p => `<tr><td><code>${esc(p.source_id)}</code></td><td>${esc(p.year || '')}</td><td><strong>${esc(p.title)}</strong><div style="font-size:0.8rem;color:var(--muted)">${esc(p.authors || '')} · <em>${esc(p.venue || '')}</em></div></td><td>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.doi || p.url)}</a>` : esc(p.doi || '-')}</td><td><span class="badge b-ok">${esc(p.source_status)}</span></td></tr>`).join('') + `</tbody></table></div>`;
+  } else if (currentKnow === 'theories') {
+    const rows = MP.theories.filter(x => !q || (x.theory_id + x.name_ko + x.name_en + (x.proponents||'') + (x.core_claim||'')).toLowerCase().includes(q));
+    box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>이론 ID</th><th>이론명</th><th>제창자</th><th>핵심 주장</th><th>한계 · 경쟁설명 · 반례</th></tr></thead><tbody>` +
+      rows.map(x => `<tr><td><code>${esc(x.theory_id)}</code></td><td><strong>${esc(x.name_ko)}</strong></td><td>${esc(x.proponents)}</td><td>${esc(x.core_claim)}</td><td>${esc(x.known_limits || '')}</td></tr>`).join('') + `</tbody></table></div>`;
+  } else if (currentKnow === 'hypotheses') {
+    const rows = MP.hypotheses.filter(h => !q || (h.hypothesis_id + h.title + (h.statement||'') + (h.falsification_conditions||'')).toLowerCase().includes(q));
+    box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>ID</th><th>가설명 · 진술</th><th>반증 조건</th><th>상태</th></tr></thead><tbody>` +
+      rows.map(h => `<tr><td><code>${esc(h.hypothesis_id)}</code></td><td><strong>${esc(h.title)}</strong><div style="font-size:0.8rem;color:var(--muted)">${esc(h.statement || '')}</div></td><td>${esc(h.falsification_conditions || '')}</td><td><span class="badge ${h.status==='supported'||h.status==='refined'||h.status==='revised'?'b-ok':'b-warn'}">${esc(h.status)}</span></td></tr>`).join('') + `</tbody></table></div>`;
+  } else if (currentKnow === 'experiments') {
+    box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>실험 ID</th><th>제목</th><th>설계·변수·통제·반증·윤리</th><th>상태</th></tr></thead><tbody>` +
+      MP.experiments.map(e => `<tr><td><code>${esc(e.experiment_id)}</code></td><td><strong>${esc(e.title)}</strong></td><td>${esc(e.design_summary)}</td><td><span class="badge b-warn">${esc(e.status)}</span></td></tr>`).join('') + `</tbody></table></div>`;
+  } else {
+    box.innerHTML = `<div class="md-box" style="max-height:760px">${esc(MP.reports.tsk020_theories)}</div>`;
+  }
+}
+document.querySelectorAll('[data-kview]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-kview]').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  currentKnow = b.dataset.kview;
+  renderKnowledge();
+}));
+document.getElementById('knowSearch').addEventListener('input', renderKnowledge);
+
+// 5. Anthology & 650 Slots
+let currentAnth = 'chapters';
+function renderAnthology() {
+  const box = document.getElementById('anthologyContent');
+  if (currentAnth === 'chapters') {
+    const byVol = {};
+    MP.book_chapters_180.forEach(ch => {
+      (byVol[ch.volume_num] = byVol[ch.volume_num] || []).push(ch);
+    });
+    box.innerHTML = Object.keys(byVol).sort((a,b) => +a - +b).map(vn => {
+      const chs = byVol[vn];
+      return `<details ${vn==='1'?'open':''}>
+        <summary>제${esc(vn)}권 · ${esc(chs[0].volume_title)} (${chs.length}장 · PLANNED)</summary>
+        <div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>장 ID</th><th>장 제목</th><th>핵심 질문</th><th>연결 분과</th><th>상태</th></tr></thead><tbody>` +
+        chs.map(c => `<tr><td><code>${esc(c.chapter_id)}</code></td><td><strong>${esc(c.chapter_title)}</strong></td><td>${esc(c.core_question)}</td><td><code>${esc(c.linked_fields)}</code></td><td><span class="badge b-info">${esc(c.status)}</span></td></tr>`).join('') +
+        `</tbody></table></div></details>`;
+    }).join('');
+  } else if (currentAnth === 'slots') {
+    const filled = MP.filled_slots || [];
+    box.innerHTML = `<div class="card"><h3>650 인물 슬롯 언어권별 현황 (현재 배정: ${filled.length} / 650 · 전체 등록 인물 ${MP.actors ? MP.actors.length : 0}명/종)</h3>
+      <div class="table-wrap"><table><thead><tr><th>언어 코드</th><th>언어권</th><th>전체 슬롯</th><th>배정 완료</th></tr></thead><tbody>` +
+      MP.creator_slot_summary.map(s => `<tr><td><code>${esc(s.language_code)}</code></td><td><strong>${esc(s.language_name)}</strong></td><td>${esc(s.total)}</td><td><strong>${esc(s.filled)}</strong></td></tr>`).join('') +
+      `</tbody></table></div></div>
+      <div class="card"><h3>배정 완료 글로벌 유머 인물 전수 목록 (${filled.length}명)</h3>
+      <div class="table-wrap" style="max-height:560px;overflow-y:auto"><table><thead><tr><th>슬롯 ID</th><th>언어</th><th>연대</th><th>인물명</th><th>역할</th><th>특징 · 연구 메모</th></tr></thead><tbody>` +
+      filled.map(f => `<tr><td><code>${esc(f.slot_id)}</code></td><td>${esc(f.language_name)}</td><td>${esc(f.decade)}</td><td><strong>${esc(f.actor_name || f.actor_id)}</strong></td><td>${esc(f.creator_role || '')}</td><td>${esc(f.actor_notes || '')}</td></tr>`).join('') +
+      `</tbody></table></div></div>`;
+  } else {
+    box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>ID</th><th>구분</th><th>대상</th><th>연구 초점</th><th>원전/사료 후보</th><th>주의·한계</th></tr></thead><tbody>` +
+      MP.language_animal_history_targets.map(t => `<tr><td><code>${esc(t.target_id)}</code></td><td><span class="badge">${esc(t.domain_type)}</span></td><td><strong>${esc(t.name)}</strong></td><td>${esc(t.research_focus)}</td><td>${esc(t.primary_source_candidate)}</td><td>${esc(t.caution_or_limit)}</td></tr>`).join('') +
+      `</tbody></table></div>`;
+  }
+}
+document.querySelectorAll('[data-aview]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-aview]').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  currentAnth = b.dataset.aview;
+  renderAnthology();
+}));
+
+// 6. Academy
+let currentAc = 'day02';
+function renderAcademy() {
+  const box = document.getElementById('academyContent');
+  if (currentAc === 'day02') {
+    const savedAns = localStorage.getItem('gelotology_day02_oral') || '';
+    box.innerHTML = `<div class="grid-2">
+      <div class="card"><h3>DAY 02 120분 개인 대학원 학습 패킷</h3><div class="md-box" style="max-height:680px">${esc(MP.reports.day02_packet)}</div></div>
+      <div class="card">
+        <h3>연구소장 구술시험 답안 작성 (정답 비공개 · 로컬 자동 저장)</h3>
+        <p style="font-size:0.84rem;color:var(--muted);margin-top:0">개념 2문항 + 압박 2문항에 대한 답안을 작성한 뒤 복사하여 지도교수에게 제출하시면 <code>LEVEL 0~7</code> 채점을 진행합니다.</p>
+        <textarea id="oralAnsInput" style="min-height:420px" placeholder="[개념 1] ...\n[개념 2] ...\n[압박 1] ...\n[압박 2] ...">${esc(savedAns)}</textarea>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="saveOralBtn" class="btn btn-primary">답안 저장</button>
+          <button id="copyOralBtn" class="btn">답안 복사</button>
+        </div>
+      </div>
+    </div>`;
+    document.getElementById('saveOralBtn').onclick = () => {
+      localStorage.setItem('gelotology_day02_oral', document.getElementById('oralAnsInput').value);
+      alert('DAY 02 구술시험 답안이 브라우저에 저장되었습니다.');
+    };
+    document.getElementById('copyOralBtn').onclick = () => {
+      navigator.clipboard.writeText(document.getElementById('oralAnsInput').value);
+      alert('답안이 클립보드에 복사되었습니다.');
+    };
+  } else if (currentAc === 'days30') {
+    box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>일차</th><th>주제</th><th>백지인출(20m)</th><th>이론(30m)</th><th>실제사례(25m)</th><th>비판·가설(25m)</th><th>구술(20m)</th></tr></thead><tbody>` +
+      MP.daily_curriculum_30.map(d => `<tr><td><code>${esc(d.day_id)}</code></td><td><strong>${esc(d.theme)}</strong></td><td>${esc(d.retrieval_20m)}</td><td>${esc(d.theory_30m)}</td><td>${esc(d.cases_25m)}</td><td>${esc(d.critique_25m)}</td><td>${esc(d.oral_exam_20m)}</td></tr>`).join('') + `</tbody></table></div>`;
+  } else if (currentAc === 'courses34') {
+    box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>과목 ID</th><th>계열</th><th>과목명</th><th>핵심 주제</th><th>평가 방식</th><th>연결 분과</th></tr></thead><tbody>` +
+      MP.graduate_courses_34.map(c => `<tr><td><code>${esc(c.course_id)}</code></td><td>${esc(c.branch_or_track)}</td><td><strong>${esc(c.title)}</strong></td><td>${esc(c.core_topics)}</td><td>${esc(c.assessment_method)}</td><td><code>${esc(c.linked_fields)}</code></td></tr>`).join('') + `</tbody></table></div>`;
+  } else {
+    box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>수준</th><th>명칭</th><th>달성 기준</th><th>필수 증거</th></tr></thead><tbody>` +
+      MP.competency_levels.map(l => `<tr><td><code>${esc(l.level_id)}</code></td><td><strong>${esc(l.title)}</strong></td><td>${esc(l.criteria)}</td><td>${esc(l.evidence_required)}</td></tr>`).join('') + `</tbody></table></div>`;
+  }
+}
+document.querySelectorAll('[data-acview]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-acview]').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  currentAc = b.dataset.acview;
+  renderAcademy();
+}));
+
+// 7. Standards & UHN
+let currentStd = 'std178';
+function renderStandards() {
+  const box = document.getElementById('standardsContent');
+  if (currentStd === 'std178') {
+    const cats = [...new Set(MP.research_standards.map(s => s.category))];
+    box.innerHTML = cats.map((cat, idx) => {
+      const items = MP.research_standards.filter(s => s.category === cat);
+      return `<details ${idx===0?'open':''}><summary>${esc(cat)} (${items.length}항목)</summary>
+        <div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>#</th><th>항목명</th><th>세부 규격</th></tr></thead><tbody>` +
+        items.map(i => `<tr><td>${esc(i.item_order)}</td><td><strong>${esc(i.item_name)}</strong></td><td>${esc(i.specification)}</td></tr>`).join('') +
+        `</tbody></table></div></details>`;
+    }).join('');
+  } else {
+    box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>표준</th><th>ID</th><th>축 / 층위</th><th>설명 · 예시</th><th>검수 규칙</th></tr></thead><tbody>` +
+      MP.uhn_orthogonal_layers.map(u => `<tr><td><span class="badge">${esc(u.standard_type)}</span></td><td><code>${esc(u.layer_id)}</code></td><td><strong>${esc(u.axis_name)}</strong></td><td>${esc(u.description)}</td><td>${esc(u.audit_rule)}</td></tr>`).join('') + `</tbody></table></div>`;
+  }
+}
+document.querySelectorAll('[data-sview]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-sview]').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  currentStd = b.dataset.sview;
+  renderStandards();
+}));
+
+// 8. Idea Inbox & Tasks
+function renderIdeas() {
+  const arr = JSON.parse(localStorage.getItem('gelotology_masterplan_ideas') || '[]');
+  document.getElementById('ideasList').innerHTML = arr.map(it =>
+    `<div style="border:1px solid var(--border);border-radius:7px;padding:10px;margin-bottom:8px;background:var(--surface-2)">
+      <div style="font-size:0.75rem;color:var(--muted);font-family:var(--font-mono)">${esc(it.id)} · ${esc(it.ts)}</div>
+      <div style="white-space:pre-wrap;margin-top:4px;font-size:0.88rem">${esc(it.text)}</div>
+    </div>`
+  ).join('') || '<p style="font-size:0.84rem;color:var(--muted)">아직 저장된 아이디어 메모가 없습니다.</p>';
+}
+document.getElementById('saveIdeaBtn').addEventListener('click', () => {
+  const txt = document.getElementById('ideaInput').value.trim();
+  if (!txt) return;
+  const arr = JSON.parse(localStorage.getItem('gelotology_masterplan_ideas') || '[]');
+  arr.unshift({ id: 'IDEA-' + Date.now(), ts: new Date().toISOString(), text: txt });
+  localStorage.setItem('gelotology_masterplan_ideas', JSON.stringify(arr));
+  document.getElementById('ideaInput').value = '';
+  renderIdeas();
+});
+document.getElementById('exportIdeasBtn').addEventListener('click', () => {
+  const arr = JSON.parse(localStorage.getItem('gelotology_masterplan_ideas') || '[]');
+  const md = arr.map(it => `### ${it.id} (${it.ts})\n${it.text}\n`).join('\n');
+  navigator.clipboard.writeText(md || '# 저장된 아이디어 없음');
+  alert('아이디어 목록이 Markdown으로 복사되었습니다.');
+});
+
+async function init() {
+  const [r1, r2] = await Promise.all([fetch('./data/masterplan.json'), fetch('./data/bundle.json')]);
+  MP = await r1.json();
+  BUNDLE = await r2.json();
+
+  // Populate branch filter
+  const bf = document.getElementById('branchFilter');
+  MP.major_branches.forEach(b => {
+    const o = document.createElement('option');
+    o.value = b.branch_id;
+    o.textContent = `${b.branch_id}. ${b.name_ko}`;
+    bf.appendChild(o);
+  });
+
+  renderOverview();
+  renderTaxonomy();
+  renderCases();
+  document.getElementById('day02ReportBox').textContent = MP.reports.day02_comparison;
+  document.getElementById('tsk017ReportBox').textContent = MP.reports.tsk017_classical;
+  document.getElementById('caseCandTable').innerHTML = `<thead><tr><th>후보 ID</th><th>인물·자료</th><th>작품·원본 탐색</th><th>연구 현상</th><th>비교 기제</th></tr></thead><tbody>` +
+    MP.case_candidates.map(c => `<tr><td><code>${esc(c.candidate_id)}</code></td><td><strong>${esc(c.subject_name)}</strong></td><td>${esc(c.work_or_source_target)}</td><td>${esc(c.phenomenon)}</td><td>${esc(c.comparative_mechanism)}</td></tr>`).join('') + `</tbody>`;
+
+  renderKnowledge();
+  renderAnthology();
+  renderAcademy();
+  renderStandards();
+  renderIdeas();
+
+  document.getElementById('tasksAuditBody').innerHTML = MP.tasks.map(t =>
+    `<tr><td><code>${esc(t.task_id)}</code></td><td>${esc(t.title)}</td><td><span class="badge ${t.status==='COMPLETED'?'b-ok':t.status==='BLOCKED'?'b-warn':'b-info'}">${esc(t.status)}</span></td></tr>`
+  ).join('');
+}
+init().catch(err => {
+  document.getElementById('releaseBadge').textContent = '데이터 로드 오류: ' + err.message;
+});
+</script>
+</body>
+</html>
