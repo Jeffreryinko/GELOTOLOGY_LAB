@@ -191,6 +191,8 @@ def main() -> None:
     }
     bundle_path = DATA_DIR / "bundle.json"
     bundle_path.write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
+    export_all_path = DATA_DIR / "gelotology_lab_all_data.json"
+    export_all_path.write_text(json.dumps(bundle, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Adapt index.html to read from ./data/bundle.json when hosted statically on GitHub Pages
     html = SRC_HTML.read_text(encoding="utf-8")

@@ -88,6 +88,7 @@
     <button class="btn-ghost" onclick="setTheme('sepia')" title="세피아 모드">📖 세피아</button>
     <button class="btn-ghost" onclick="setTheme('dark')" title="다크 모드">🌙 다크</button>
     <button class="btn-ghost" id="mobile-menu-btn" onclick="document.getElementById('main-nav').classList.toggle('open')">☰ 메뉴</button>
+    <button class="btn-ghost" onclick="downloadJson('all')" title="전체 연구소 데이터 JSON 다운로드">⬇ 전체 JSON</button>
     <button class="btn-ghost" onclick="openAdminMode()" style="border-color:var(--accent);color:var(--accent)">연구소 관리자 모드</button>
   </div>
 </header>
@@ -768,14 +769,74 @@ window.checkExp = (id, chosen, ans) => {
   msg.style.color = chosen === ans ? '#059669' : '#d97706';
 };
 
+window.downloadJson = (kind) => {
+  if (!DATA) { alert('데이터를 아직 불러오는 중입니다.'); return; }
+  let payload = DATA;
+  let filename = 'gelotology_lab_all_data.json';
+  if (kind === 'anthology') {
+    payload = { volumes: DATA.v5.volumes, chapters: DATA.v5.chapters, curiosity: DATA.v5.curiosity, experiments: DATA.v5.experiments };
+    filename = 'gelotology_anthology_chapters.json';
+  } else if (kind === 'anatomy') {
+    payload = { anatomy: DATA.v5.anatomy, case_details: DATA.case_details };
+    filename = 'gelotology_anatomy_26.json';
+  } else if (kind === 'creators') {
+    payload = { creator_profiles: DATA.v5.creator_profiles, creator_comparisons: DATA.v5.creator_comparisons, actors_db: DATA.creators };
+    filename = 'gelotology_creators_30.json';
+  } else if (kind === 'world') {
+    payload = { world_travel: DATA.v5.world_travel };
+    filename = 'gelotology_world_languages_10.json';
+  } else if (kind === 'patterns') {
+    payload = { pattern_explorations: DATA.v5.pattern_explorations, pattern_combinations: DATA.v5.pattern_combinations, patterns_db: DATA.patterns };
+    filename = 'gelotology_patterns_30.json';
+  } else if (kind === 'academic_db') {
+    payload = { overview: DATA.overview, library: DATA.library, cases: DATA.cases, case_details: DATA.case_details, hypotheses: DATA.hypotheses, patterns: DATA.patterns, academy: DATA.academy, control: DATA.control };
+    filename = 'gelotology_academic_db.json';
+  } else if (kind === 'my_library') {
+    payload = {
+      exported_at: new Date().toISOString(),
+      read_chapters: JSON.parse(localStorage.getItem('gelo_read') || '[]'),
+      bookmarks: JSON.parse(localStorage.getItem('gelo_bookmarks') || '[]'),
+      notes: JSON.parse(localStorage.getItem('gelo_notes') || '{}'),
+    };
+    filename = 'gelotology_my_library.json';
+  }
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+};
+
 function renderMyLibrary() {
   const readList = JSON.parse(localStorage.getItem('gelo_read') || '[]');
   const bmList = JSON.parse(localStorage.getItem('gelo_bookmarks') || '[]');
   const notes = JSON.parse(localStorage.getItem('gelo_notes') || '{}');
   document.getElementById('app').innerHTML = `
-    <div class="reading-col">
-      <h2 style="font-family:var(--serif)">09. 나의 서재</h2>
-      <p style="color:var(--muted)">읽은 장, 북마크, 개인 메모는 현재 브라우저에 저장됩니다. (타 기기 자동 동기화 없음)</p>
+    <div class="reading-col" style="max-width:860px">
+      <h2 style="font-family:var(--serif)">09. 나의 서재 & 전체 데이터 JSON 다운로드</h2>
+      <p style="color:var(--muted)">읽은 장, 북마크, 개인 메모는 현재 브라우저에 저장됩니다. 아래에서 연구소의 모든 학술 데이터와 콘텐츠를 JSON 파일로 내려받을 수 있습니다.</p>
+
+      <div class="feature-card" style="cursor:default;margin-bottom:18px;border-color:var(--accent)">
+        <div class="kicker">OPEN DATA EXPORT (JSON)</div>
+        <h3 style="margin-bottom:8px">연구소 전체 데이터 JSON 내려받기</h3>
+        <p style="font-size:0.9rem;margin-bottom:12px">모든 12권 전집, 37개 집필 챕터, 유머 해부학 26선(UHN 18축 포함), 인물 30명, 세계 언어·한계치 10권, 웃음 기술 30종, 학술 문헌 223건, 가설·이론·사례 DB를 한 번에 또는 주제별로 저장할 수 있습니다.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button class="btn" onclick="downloadJson('all')">⬇ 전체 통합 데이터 받기 (gelotology_lab_all_data.json)</button>
+          <button class="btn-ghost" onclick="downloadJson('anthology')">전집·챕터 37장 JSON</button>
+          <button class="btn-ghost" onclick="downloadJson('anatomy')">유머 해부학 26선 + UHN JSON</button>
+          <button class="btn-ghost" onclick="downloadJson('creators')">인물 30명 + 650슬롯 JSON</button>
+          <button class="btn-ghost" onclick="downloadJson('world')">세계 언어·한계치 10권 JSON</button>
+          <button class="btn-ghost" onclick="downloadJson('patterns')">웃음 기술 30종 + 조합 JSON</button>
+          <button class="btn-ghost" onclick="downloadJson('academic_db')">문헌(223)·사례(45)·가설 DB JSON</button>
+          <button class="btn-ghost" onclick="downloadJson('my_library')">나의 서재(메모·북마크) JSON</button>
+        </div>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:10px">직접 파일 링크: <a href="./data/gelotology_lab_all_data.json" download="gelotology_lab_all_data.json" style="color:var(--accent)">./data/gelotology_lab_all_data.json ↗</a></p>
+      </div>
+
       <div class="editorial-grid" style="margin-bottom:18px">
         <div class="feature-card" style="cursor:default"><div class="kicker">읽은 챕터</div><h3>${readList.length}장 완료</h3><p>${readList.join(', ') || '아직 없음'}</p></div>
         <div class="feature-card" style="cursor:default"><div class="kicker">북마크</div><h3>${bmList.length}개</h3><p>${bmList.join(', ') || '아직 없음'}</p></div>
