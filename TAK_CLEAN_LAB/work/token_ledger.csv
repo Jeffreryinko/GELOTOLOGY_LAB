@@ -46,3 +46,8 @@
 2026-12-20 10:52:16,stage5_v3_eval,S5v3_B2,gemini-flash-lite-latest,961,290,1251,5
 2026-12-20 10:52:20,stage5_v3_eval,S5v3_B3,gemini-flash-lite-latest,966,267,1233,5
 2026-12-20 10:52:24,stage5_v3_eval,S5v3_B4,gemini-flash-lite-latest,941,440,1381,5
+2026-12-20 12:52:23,stage4b_verbatim_deep,S4B_V1,gemini-flash-lite-latest,1206,1583,2789,5
+2026-12-20 12:52:32,stage4b_verbatim_deep,S4B_V2,gemini-flash-lite-latest,1229,1282,2511,5
+2026-12-20 12:52:40,stage4b_verbatim_deep,S4B_V3,gemini-flash-lite-latest,1320,1174,2494,5
+2026-12-20 12:52:51,stage4b_verbatim_deep,S4B_V4,gemini-flash-lite-latest,1220,1148,2368,5
+2026-12-20 12:52:59,stage4b_verbatim_deep,S4B_V5,gemini-flash-lite-latest,1299,1197,2496,5
