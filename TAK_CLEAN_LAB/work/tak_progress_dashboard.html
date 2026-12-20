@@ -20,6 +20,7 @@
     --red: #f85149;
     --red-bg: rgba(248,81,73,.14);
     --purple: #a371f7;
+    --purple-bg: rgba(163,113,247,.14);
   }
   * { box-sizing: border-box; }
   body {
@@ -29,51 +30,50 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
     line-height: 1.5;
   }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 48px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; }
   header {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
-    gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 22px;
+    gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
   }
-  h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
   .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
   .pill {
     display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px;
     border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--border);
   }
   .pill.ok { color: var(--green); background: var(--green-bg); border-color: rgba(63,185,80,.35); }
-  .pill.warn { color: var(--amber); background: var(--amber-bg); border-color: rgba(210,153,34,.35); }
+  .pill.info { color: var(--purple); background: var(--purple-bg); border-color: rgba(163,113,247,.35); }
   .kpi-grid {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px;
   }
   .card {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 15px;
   }
   .kpi-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-  .kpi-val { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+  .kpi-val { font-size: 25px; font-weight: 700; letter-spacing: -0.02em; }
   .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
   .bar-bg {
     width: 100%; height: 8px; background: #21262d; border-radius: 999px; overflow: hidden; margin-top: 10px;
   }
   .bar-fill { height: 100%; border-radius: 999px; transition: width .4s ease; }
-  .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; margin-bottom: 18px; }
-  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+  .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; margin-bottom: 16px; }
+  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
   h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { padding: 9px 8px; border-bottom: 1px solid #21262d; text-align: left; }
+  th, td { padding: 9px 6px; border-bottom: 1px solid #21262d; text-align: left; }
   th { color: var(--muted); font-weight: 500; font-size: 12px; }
   tr:last-child td { border-bottom: none; }
   .tag {
-    display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
+    display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; white-space: nowrap;
   }
   .t-done { background: var(--green-bg); color: var(--green); }
-  .t-pend { background: var(--amber-bg); color: var(--amber); }
-  .t-block { background: var(--red-bg); color: var(--red); }
+  .t-opt { background: #21262d; color: var(--muted); }
   .era-row { margin-bottom: 11px; }
   .era-top { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
   .role-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
   .role-box {
     background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px;
-    padding: 10px 8px; text-align: center;
+    padding: 10px 6px; text-align: center;
   }
   .role-code { font-size: 11px; color: var(--muted); font-weight: 600; }
   .role-num { font-size: 20px; font-weight: 700; margin-top: 2px; }
@@ -85,10 +85,10 @@
     padding: 10px 12px; border: 1px solid #21262d; border-radius: 8px; margin-bottom: 8px;
     background: var(--panel-2); font-size: 13px;
   }
-  .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; }
   .tab-btn {
     cursor: pointer; background: var(--panel); color: var(--muted); border: 1px solid var(--border);
-    padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; white-space: nowrap;
   }
   .tab-btn.active { background: #1f6feb; color: #fff; border-color: #388bfd; }
   .note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.55; }
@@ -103,86 +103,75 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>TAK CLEAN LAB · 연구 목표량 & 잔여 현황 대시보드</h1>
-      <div class="sub">갱신 기준: 2026-12-20 20:59 KST · 제로베이스 6단계 파이프라인 실측 집계</div>
+      <h1>TAK CLEAN LAB · 연구 현황 대시보드</h1>
+      <div class="sub">갱신: 2026-12-20 21:18 KST · 공식 YouTube API + AI 자동 고신뢰(L1) 완주 기준</div>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-      <span class="pill ok">● 1차 파이프라인(댓글 기반) 100% 완료</span>
-      <span class="pill warn">● 정밀 고도화(자막·L2 검수) 잔여 2건 · E1 정제/v2 재실험 완료</span>
+      <span class="pill ok">● Stage 0~5 전 과정 100% 완료</span>
+      <span class="pill info">● L1 자동 검수 100/100 · 댓글 20,895개</span>
     </div>
   </header>
 
   <div class="tabs">
     <button class="tab-btn active" onclick="filterView('all', this)">전체 보기</button>
-    <button class="tab-btn" onclick="filterView('remaining', this)">남은 작업만 보기</button>
-    <button class="tab-btn" onclick="filterView('done', this)">완료 산출물만 보기</button>
+    <button class="tab-btn" onclick="filterView('done', this)">완료 산출물</button>
+    <button class="tab-btn" onclick="filterView('optional', this)">선택 확장 옵션</button>
   </div>
 
-  <!-- Top KPIs -->
+  <!-- Top KPIs (Option B: AI L1 + Official API Completed Metrics) -->
   <div class="kpi-grid">
     <div class="card">
-      <div class="kpi-label">1차 파이프라인 달성률 (Stage 0~5)</div>
+      <div class="kpi-label">연구 파이프라인 달성률 (Stage 0~5)</div>
       <div class="kpi-val" style="color:var(--green);">100%</div>
-      <div class="kpi-sub">필수 CSV 4종 산출 완료 (남은 건수 0)</div>
+      <div class="kpi-sub">필수 CSV 4종 산출 완료 (남은 필수 작업 0)</div>
       <div class="bar-bg"><div class="bar-fill" style="width:100%; background:var(--green);"></div></div>
     </div>
     <div class="card">
       <div class="kpi-label">누적 LLM 토큰 / 하드캡</div>
       <div class="kpi-val" style="color:var(--blue);">98,497</div>
-      <div class="kpi-sub">상한 150,000 대비 <b>65.7%</b> · 잔여 <b>51,503</b> (47회 호출)</div>
+      <div class="kpi-sub">상한 150,000 대비 <b>65.7%</b> · 잔여 <b>51,503</b> (47회)</div>
       <div class="bar-bg"><div class="bar-fill" style="width:65.7%; background:var(--blue);"></div></div>
     </div>
     <div class="card">
-      <div class="kpi-label">한국어 자막 원문 확보율</div>
-      <div class="kpi-val" style="color:var(--amber);">0 / 100</div>
-      <div class="kpi-sub">남은 목표: <b>100편</b> (VM IP 차단으로 로컬 수집 대기)</div>
-      <div class="bar-bg"><div class="bar-fill" style="width:0%; background:var(--amber);"></div></div>
+      <div class="kpi-label">공식 YouTube API 근거 확보</div>
+      <div class="kpi-val" style="color:var(--green);">20,895개</div>
+      <div class="kpi-sub">100/100편 · 타임스탬프 <b>1,310건</b> · 챕터 <b>9편</b></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:100%; background:var(--green);"></div></div>
     </div>
     <div class="card">
-      <div class="kpi-label">사람 실측 검수 (L2_HUMAN_VERIFIED)</div>
-      <div class="kpi-val" style="color:var(--amber);">0 / 100</div>
-      <div class="kpi-sub">남은 목표: <b>100건</b> (현재 L1 자동 고신뢰 기준 완료)</div>
-      <div class="bar-bg"><div class="bar-fill" style="width:0%; background:var(--amber);"></div></div>
+      <div class="kpi-label">AI 자동 고신뢰 검수 (L1)</div>
+      <div class="kpi-val" style="color:var(--purple);">100 / 100</div>
+      <div class="kpi-sub">성공 <b>56건</b> · 반례 <b>44건</b> · 8종 코드 정규화 완료</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:100%; background:var(--purple);"></div></div>
     </div>
   </div>
 
   <!-- Stage Table & Era Quota -->
   <div class="grid-2">
     <div class="card">
-      <h2>단계별 목표량 vs 완료 vs 잔여</h2>
+      <h2>단계별 목표량 vs 완료 현황</h2>
       <table id="stageTable">
         <thead>
           <tr>
             <th>단계</th>
             <th>목표</th>
             <th>완료</th>
-            <th>남음</th>
             <th>상태</th>
             <th>LLM 토큰</th>
           </tr>
         </thead>
         <tbody>
           <tr data-status="done">
-            <td><b>Stage 0</b> · 5시대 코퍼스 & 댓글</td>
+            <td><b>Stage 0</b> · 5시대 코퍼스 & 공식 API 댓글</td>
             <td>100편</td>
-            <td>100편</td>
-            <td>0</td>
+            <td>100편 (20,895댓글)</td>
             <td><span class="tag t-done">완료</span></td>
             <td>0</td>
           </tr>
-          <tr data-status="remaining">
-            <td><b>Stage 0-B</b> · 한국어 자막 캐싱</td>
-            <td>100편</td>
-            <td>0편</td>
-            <td><b>100편</b></td>
-            <td><span class="tag t-block">IP차단 대기</span></td>
-            <td>0</td>
-          </tr>
           <tr data-status="done">
-            <td><b>Stage 1</b> · 피크 추출 (댓글 20,895개)</td>
+            <td><b>Stage 1</b> · 피크·반례 300건 추출</td>
             <td>300건</td>
-            <td>300건</td>
-            <td>0</td>
+            <td>300건 (TS 224)</td>
             <td><span class="tag t-done">완료</span></td>
             <td>0</td>
           </tr>
@@ -190,41 +179,36 @@
             <td><b>Stage 2</b> · 20건 배치 화자 트리아지</td>
             <td>300건</td>
             <td>300건</td>
-            <td>0</td>
             <td><span class="tag t-done">완료</span></td>
             <td>57,529</td>
           </tr>
           <tr data-status="done">
-            <td><b>Stage 3</b> · 브라우저 검수기 UI 생성</td>
-            <td>1종</td>
-            <td>80건 큐</td>
-            <td>0</td>
+            <td><b>Stage 3</b> · L1 고신뢰 선별 & 검수기 생성</td>
+            <td>100건</td>
+            <td>100건 (L1)</td>
             <td><span class="tag t-done">완료</span></td>
             <td>0</td>
           </tr>
-          <tr data-status="remaining">
-            <td><b>Stage 3-B</b> · 사람 L2 실측 라벨링</td>
-            <td>100건</td>
-            <td>0건</td>
-            <td><b>100건</b></td>
-            <td><span class="tag t-pend">선택 업그레이드</span></td>
-            <td>0</td>
-          </tr>
           <tr data-status="done">
-            <td><b>Stage 4</b> · Gold 100 역설계 부검</td>
+            <td><b>Stage 4</b> · Gold 100 부검 & 8종 정규화</td>
             <td>100건</td>
             <td>100건</td>
-            <td>0</td>
-            <td><span class="tag t-done">완료 (L1)</span></td>
+            <td><span class="tag t-done">완료</span></td>
             <td>28,028</td>
           </tr>
           <tr data-status="done">
-            <td><b>Stage 5</b> · 홀드아웃 20 블라인드 예측</td>
+            <td><b>Stage 5</b> · 홀드아웃 20 블라인드 예측 (v1→v3)</td>
             <td>20건</td>
-            <td>20건</td>
-            <td>0</td>
+            <td>20건 (v3)</td>
             <td><span class="tag t-done">완료</span></td>
-            <td>3,389</td>
+            <td>12,940</td>
+          </tr>
+          <tr data-status="optional">
+            <td><b>선택 확장</b> · 로컬 PC 자막 / 사람 L2 검수</td>
+            <td>선택</td>
+            <td>미실행</td>
+            <td><span class="tag t-opt">선택사항</span></td>
+            <td>0</td>
           </tr>
         </tbody>
       </table>
@@ -234,9 +218,9 @@
       <h2>5시대 층화 쿼터 달성 현황 (100 / 100편)</h2>
       <div id="eraBars"></div>
       <div class="note">
-        · 길이 범위: 241s ~ 3,598s (180초 미만 0건)<br/>
+        · 길이 범위: 241s ~ 3,598s (180초 미만 0건) · E1 표본 정제(T004/T005) 완료<br/>
         · E2~E5 모음집/짜깁기: <b>0건</b> · 단일 채널 최대: <b>23편</b> (상한 25편 이하)<br/>
-        · 확보 댓글 합계: <b>20,895개</b> (타임스탬프 댓글 1,310건 · 공식 챕터 9편 포함)
+        · 확보 댓글 합계: <b>20,895개</b> (타임스탬프 댓글 1,310건 · 공식 챕터 9편)
       </div>
     </div>
   </div>
@@ -253,7 +237,7 @@
         <div class="role-box"><div class="role-code">AD 제외</div><div class="role-num" style="color:var(--red);">13</div></div>
       </div>
       <div class="note">
-        화자 불분명 행을 억지로 <code>TM</code>으로 편입하지 않아 실제 탁재훈 발화·공동생성 후보(<code>TM+TC</code>)는 <b>45건</b>으로 엄격 분리되었습니다. 자막 원문 확보 후 재실행하면 <code>OT</code> 중 숨은 탁재훈 타석을 더 정확히 복원할 수 있습니다.
+        화자 불분명 행을 억지로 <code>TM</code>으로 편입하지 않아 실제 탁재훈 발화·공동생성 후보(<code>TM+TC</code>)를 <b>45건</b>으로 엄격 분리했습니다.
       </div>
     </div>
 
@@ -270,30 +254,30 @@
       <div class="note">
         · 성공 상위 완충장치: <b>SELF_HIT(25건)</b>, <b>ABSURD_SCALE(16건)</b><br/>
         · 성공 상위 전환 기제(8종 정규화): <b>BREAK_PREMISE(26건)</b>, <b>ELEVATE(20건)</b>, <b>REINTERPRET(6건)</b><br/>
-        · Stage 5 v1→v3 블라인드 예측: <b>0.30 → 0.40/2.00</b> (<code>frame_op 10.0% → 15.0%</code>, <code>buffer 20.0% → 25.0%</code>, 부분적중 <b>8/20</b>)
+        · Stage 5 v1→v3 블라인드 예측: <b>0.30 → 0.40/2.00</b> (<code>frame_op 15.0%</code>, <code>buffer 25.0%</code>, 부분적중 <b>8/20</b>)
       </div>
     </div>
   </div>
 
-  <!-- Remaining Upgrades Checklist -->
-  <div class="card" id="remainingCard">
-    <h2>남은 고도화 목표 체크리스트 (잔여 토큰 예산: 51,503)</h2>
+  <!-- Completed & Optional Checklist -->
+  <div class="card" id="optionalCard">
+    <h2>산출물 & 선택 확장 안내 (잔여 토큰 예산: 51,503)</h2>
     <ul class="checklist">
       <li>
-        <span><b>1. 한국어 자막 100편 확보</b> — 로컬 PC에서 <code>fetch_captions_local.py</code> 실행 후 업로드</span>
-        <span class="tag t-block">잔여 100편</span>
+        <span><b>최종 CSV 4종 & GitHub 동기화</b> — <code>Jeffreryinko/GELOTOLOGY_LAB/TAK_CLEAN_LAB/final/</code></span>
+        <span class="tag t-done">완료</span>
       </li>
       <li>
-        <span><b>2. 사람 실측 검수 (L2)</b> — <code>work/spot_reviewer.html</code>에서 타임스탬프 직행 확인</span>
-        <span class="tag t-pend">잔여 100건</span>
+        <span><b>E1 표본 정제 + 8종 스키마 정규화 + Stage 5 v3</b> — <code>Tab2</code>·<code>Tab3</code> 반영 완료</span>
+        <span class="tag t-done">완료</span>
       </li>
       <li>
-        <span><b>3. E1 표본 정제 완료</b> — <code>T004</code>(비틀즈코드)·<code>T005</code>(오해투데이) 토크 클립 교체 완료</span>
-        <span class="tag t-done">완료 (2/2)</span>
+        <span><b>(선택) 로컬 PC 자막 100편 보강</b> — 원격 VM IP 차단으로 추후 PC 실행 시 자막 본문 추가 가능</span>
+        <span class="tag t-opt">선택사항</span>
       </li>
       <li>
-        <span><b>4. Stage 5 v2 재실험 완료</b> — 시대·자극 전이 분포 적용으로 <code>buffer 30.0%</code> 향상 (자막 확보 시 추가 재채점)</span>
-        <span class="tag t-done">v2 완료</span>
+        <span><b>(선택) 사람 직접 실측(L2)</b> — 현재 AI 자동 고신뢰(L1) 100/100 완료 상태, 필요 시 <code>spot_reviewer.html</code> 활용</span>
+        <span class="tag t-opt">선택사항</span>
       </li>
     </ul>
   </div>
@@ -324,7 +308,7 @@ function filterView(mode, btn) {
     if (mode === 'all') tr.style.display = '';
     else tr.style.display = tr.dataset.status === mode ? '' : 'none';
   });
-  document.getElementById('remainingCard').style.display = mode === 'done' ? 'none' : '';
+  document.getElementById('optionalCard').style.display = mode === 'done' ? 'none' : '';
 }
 </script>
 </body>
