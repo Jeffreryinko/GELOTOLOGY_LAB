@@ -1,0 +1,101 @@
+﻿peak_id,video_id,era_code,outcome_type,opponent_line,opponent_intent,normal_expected_reply,tak_actual_line,premise_shifted,frame_op,risk_buffer_code,laugh_timing,opponent_next_action,nonverbal_evidence
+P002,T006,E1_1994_2004,HIT_SOLO,멋진 무대 퍼포먼스,가수로서의 진지한 멋짐 과시,감탄 또는 평범한 소감,노래보다 웃긴 잔망 스텝,진지한 가수 -> 장난기 많은 예능인,SWAP_TARGET,SELF_HIT,POST_2S,당황하며 웃음 터뜨림,UNVERIFIED
+P003,T001,E1_1994_2004,HIT_SOLO,니 가게 맞네,상대방의 소유권 주장 인정,긍정 및 수용,남의 가게인데 내 가게처럼 우기기,상대 소유 -> 내 소유로 무단 편입,BREAK_PREMISE,ABSURD_SCALE,MID_SPEECH,어이없어하며 폭소,UNVERIFIED
+P006,T006,E1_1994_2004,HIT_SOLO,춤출 때 스텝 보소,댄스 곡에 맞춘 현란한 안무 평가,정석적인 안무 칭찬,리듬 타는 척하다 개그 스텝 시전,진지한 댄스 -> 엉뚱한 몸개그,SWAP_TARGET,SELF_HIT,POST_2S,빵 터짐,UNVERIFIED
+P009,T002,E1_1994_2004,HIT_COGEN,서장훈의 예능감 폭발,과거 에피소드 및 공격적 토크,당황하거나 방어하는 태도,예상 밖의 엉뚱한 대답으로 흐름 차단,진지한 토크 -> 맥 빠지는 헛소리,SWAP_TARGET,DEADPAN_Q,MID_SPEECH,황당해하며 웃음,UNVERIFIED
+P010,T002,E1_1994_2004,HIT_SOLO,빙어 애드립 타이밍,상황에 맞는 적절한 토크 유도,상식적인 프로그램 진행 답변,뜬금없는 빙어 드립 시전,상식적 대화 -> 생뚱맞은 빙어 연상,SWAP_TARGET,ABSURD_SCALE,POST_2S,효리가 새침하게 웃음,UNVERIFIED
+P016,T003,E1_1994_2004,HIT_SOLO,너 또 틀렸어? 까불지 좀 마,노래 가사 실수 추궁 및 질책,죄송합니다 제대로 부르겠습니다,까불다 틀린 게 아니라 예술적 자유를 표현한 거다,실수 책임 추궁 -> 예술적 고뇌로 전환,ELEVATE,SELF_HIT,POST_2S,어이없어하며 웃음,UNVERIFIED
+P020,T008,E1_1994_2004,HIT_SOLO,키가 왜 이렇게 작아?,출연자 신체적 특징 놀리기,그러게요 저도 크고 싶습니다,유재석 키를 지적하며 내 키는 평균이다,내 신체 결함 지적 -> 상대방 신체 공격으로 전환,BREAK_PREMISE,SELF_HIT,POST_2S,당황하며 웃음,UNVERIFIED
+P046,T022,E2_2005_2012,HIT_SOLO,노래를 왜 그따위로 부르냐,가창력 및 창법 지적,연습해서 다음엔 더 잘하겠습니다,이건 노래가 아니라 영혼의 울림이다,가창력 부족 비판 -> 예술적 창조성으로 전환,ELEVATE,ABSURD_SCALE,MID_SPEECH,어이없어함,UNVERIFIED
+P049,T032,E2_2005_2012,HIT_COGEN,방송 진행 똑바로 하세요,산만한 진행 태도 지적 및 경고,죄송합니다 차분하게 하겠습니다,노현정 아나운서가 웃는 건 나를 사랑하기 때문이다,진행 불량 지적 -> 로맨틱 망상으로 전환,REINTERPRET,ROLE_FRAME,PRE_SPEECH,황당해하며 폭소,UNVERIFIED
+P050,T033,E2_2005_2012,HIT_COGEN,진지하게 방송 임해주세요,장난스러운 태도 질책,알겠습니다 진지하게 하겠습니다,내 농담이 너무 웃겨서 현정이 현기증 나는 중이다,경고 및 훈계 -> 상대방의 팬심으로 전환,REINTERPRET,ROLE_FRAME,PRE_SPEECH,웃음 터짐,UNVERIFIED
+P051,T035,E2_2005_2012,HIT_SOLO,모기 잡다 소스라치며 뛰쳐나감,방송 중 공포 분위기 탈피 및 돌발 행동,진정하고 자리에 앉아 방송 진행,나 살다살다 그런 생명체는 처음 봤어,살벌한 납량특집 -> 단순 해충 공포 해프닝,DOWNGRADE,ABSURD_SCALE,MID_SPEECH,당황하며 웃음 터짐,UNVERIFIED
+P052,T022,E2_2005_2012,HIT_SOLO,리틀 이승철 발언에 대한 반응,가창력 및 음악성 평가 요구,노래 잘 부르겠다는 다짐,나 그 정도까지 망가지진 않았어,가창력 승계 -> 외모 및 이미지 방어,REINTERPRET,SELF_HIT,POST_2S,피식 웃음,UNVERIFIED
+P053,T025,E2_2005_2012,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P082,T051,E3_2016_2021,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P088,T051,E3_2016_2021,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P091,T043,E3_2016_2021,HIT_SOLO,김영철의 진지한 해명 또는 사과,분위기 수습 및 진지한 태도 유지,죄송합니다 앞으로 잘하겠습니다,김영철 공격은 자숙이 아니라 예능적 휴가였다,자숙은 반성이며 죄인이라는 전제 -> 자숙은 합법적 장기 휴가라는 전제,DOWNGRADE,SELF_HIT,POST_2S,어색한 웃음 및 수용,UNVERIFIED
+P094,T048,E3_2016_2021,HIT_SOLO,너 가수 맞냐는 의심 섞인 질문,직업 정체성 확인 및 가수 부각,맞아 나 본업은 가수야 노래 잘해,난 가수 아니라 그냥 방송인 마스코트야,탁재훈은 본업이 가수라는 전제 -> 탁재훈은 직업 불명의 예능 마스코트라는 전제,SELF_MOCK,SELF_HIT,POST_2S,당황하며 폭소,UNVERIFIED
+P098,T043,E3_2016_2021,HIT_COGEN,이수근 어머니에 대한 예민한 언급,가정사 언급에 따른 방송 분위기 수습,아 그런 슬픈 얘기 하지마라,어머니 프로시지 자식 키우는 프로,가정사는 아픔이자 금기라는 전제 -> 가정사는 치열한 프로페셔널 현장이라는 전제,REINTERPRET,ABSURD_SCALE,POST_2S,당황에서 폭소로 전환,UNVERIFIED
+P106,T058,E4_2022_2026_TV,HIT_SOLO,왜 저를 좋아하시는지 궁금합니다,진지한 호감 이유 확인 및 덕담 유도,당신이 예쁘고 성격이 좋아서 그렇습니다,내가 좋다면 방송 핑계 말고 진짜로 만납시다,방송용 멘트라는 전제 -> 사심 가득한 진심이라는 전제,ELEVATE,PRAISE_TWIST,MID_SPEECH,부끄러워하며 미소,UNVERIFIED
+P114,T058,E4_2022_2026_TV,HIT_SOLO,이상형 출연자에 대한 사심 섞인 진행,진행자로서의 중립 유지 및 평정심,오늘 게스트분 참 매력적이시네요,오늘 제 이상형이니 사심 채우며 진행하겠다,진행자는 공정해야 한다는 전제 -> 진행자는 사심을 채워도 된다는 전제,NONE,ROLE_FRAME,DEADPAN_Q,POST_2S,UNVERIFIED
+P115,T061,E4_2022_2026_TV,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P181,T087,E5_2022_2026_WEB,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P201,T081,E5_2022_2026_WEB,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P202,T082,E5_2022_2026_WEB,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P204,T087,E5_2022_2026_WEB,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P206,T089,E5_2022_2026_WEB,HIT_SOLO,여성은 총이 없어요,위험한 발언 방어 또는 상황 모면,총이 없으니 조심해야 한다,여성은 총이 없어요. 칼이 있지,총이 없다는 안심 -> 칼이 있다는 공포로 전환,REINTERPRET,ABSURD_SCALE,POST_2S,당황하며 웃음,UNVERIFIED
+P212,T093,E5_2022_2026_WEB,HIT_SOLO,욕은 역시 탁사마지,칭찬 및 예능적 호응 유도,욕을 자제하겠다 또는 감사 인사,난 욕 안 해. 눈빛으로 죽이지,욕을 잘한다는 인정 -> 눈빛으로 살해한다는 과장,ELEVATE,SELF_HIT,POST_2S,폭소 및 맞장구,UNVERIFIED
+P217,T097,E5_2022_2026_WEB,HIT_SOLO,브라질리언 왁싱 관련 농담,수위 높은 장난에 대한 대응,부인하거나 당황하기,브라질리언? 난 상파울루도 가봤어,브라질리언 왁싱 -> 브라질 지명 상파울루로 오인 환치기,ELEVATE,ROLE_FRAME,MID_SPEECH,스튜디오 전체 웃음,UNVERIFIED
+P143,T085,E5_2022_2026_WEB,HIT_SOLO,카리나와 오구라유나 발언,외모와 행동에 대한 평가 수용,비슷하다고 맞장구치기,"카리나는 얼굴, 행동은 오구라유나지 뭐",단순 비교 -> 외모와 행동의 기괴한 분할 조합,NONE,ABSURD_SCALE,POST_2S,청중 폭소,UNVERIFIED
+P152,T083,E5_2022_2026_WEB,HIT_SOLO,오물 풍선보다 선 잘 넘는 누나들,도발적 캐릭터 설정에 대한 반응,선 안 넘으려고 노력 중이다,우린 선을 넘는 게 아니라 부수고 다니지,선을 넘는다 -> 아예 선을 파괴한다는 과장,NONE,ABSURD_SCALE,POST_2S,출연진 초토화,UNVERIFIED
+P153,T083,E5_2022_2026_WEB,HIT_SOLO,출연자들의 수위 높은 토크 제기,방송 수위 한계 지적,정색하거나 방송용 멘트로 수습,선 넘는 누나들이다,기존 수위 비난 -> 오히려 환영의 대상,ELEVATE,ABSURD_SCALE,POST_2S,당황 후 웃음,UNVERIFIED
+P154,T083,E5_2022_2026_WEB,HIT_SOLO,출연진의 거침없는 폭로 공세,게스트의 폭로 공격,적당히 받아주며 마무리,누나들이 선을 잘 넘는다,기존 공격 방어 -> 판을 키우는 칭찬,ELEVATE,PRAISE_TWIST,POST_2S,폭소,UNVERIFIED
+P191,T077,E5_2022_2026_WEB,HIT_COGEN,김예원의 외모 및 태도 지적,눈을 예쁘게 뜨고 다닌다 비꼬기,억울해하며 해명하기,눈 크게 뜨니 부담스럽다,기존 호감 표현 -> 노골적 부담감 조롱,ELEVATE,SELF_HIT,POST_2S,발끈 대응,UNVERIFIED
+P192,T077,E5_2022_2026_WEB,HIT_SOLO,김예원의 과도한 방송 의욕 공격,열정적인 태도 지적,그런 적 없다고 부인하기,열정 과다로 인한 부작용 비난,기존 방송 태도 칭찬 -> 과잉 충성 조롱,ELEVATE,DEADPAN_Q,POST_2S,쓴웃음,UNVERIFIED
+P197,T079,E5_2022_2026_WEB,HIT_SOLO,이혜영의 과거 언급 및 놀리기,옛이야기로 공격하기,발끈하며 화내기,어설픈 위로 건네기,기존 조심스러운 태도 -> 대놓고 약올리기,ELEVATE,SELF_HIT,POST_2S,티격태격 응수,UNVERIFIED
+P198,T080,E5_2022_2026_WEB,HIT_SOLO,결국 성공적으로 꺼내주는건 역시 탁형뿐이네,게스트 구출 찬사,감사하거나 겸손하게 받을 것이다,내가 꺼낸 게 아니라 스스로 기어 나온 것이다,자숙을 타인 구조 -> 자숙을 자발적 탈출,ELEVATE,SELF_HIT,POST_2S,당황하며 웃음,UNVERIFIED
+P199,T081,E5_2022_2026_WEB,HIT_COGEN,오구라 유나는 3편 나와야 된다 그게 팬들에 대한 예의다,추가 출연 요구,팬들을 위해 3편을 찍겠다,예의를 차리려면 안 나오는 게 예의다,팬 서비스 -> 출연 자제가 진짜 예의,ELEVATE,ABSURD_SCALE,POST_2S,현장 폭소,UNVERIFIED
+P203,T082,E5_2022_2026_WEB,HIT_SOLO,모짜렐라 치즈~,치즈 애교 시연,귀여운 반응을 보일 것이다,모짜렐라가 왜 여기서 나오냐,애교 요청 -> 난데없는 음식 타령,LITERALIZE,DEADPAN_Q,MID_SPEECH,당황하며 폭소,UNVERIFIED
+P218,T097,E5_2022_2026_WEB,HIT_SOLO,제가 봤는데 10시간만에 100만 찍으셨더만,조회수 달성 과시,축하를 받아들이거나 대수롭지 않게 넘길 것이다,100만 찍었는데 내 통장은 왜 이 모양이냐,조회수 성과 -> 개인 경제난 호소,ELEVATE,SELF_HIT,MID_SPEECH,폭소 및 맞장구,UNVERIFIED
+P167,T084,E5_2022_2026_WEB,HIT_COGEN,우와 이건 역대급이다 탁형이 예원씨 덕에 날개를 달았다,출연자 시너지 칭찬,고맙다고 수긍할 것이다,날개 달렸는데 왜 체감은 지옥이냐,파트너 시너지 -> 지옥의 고통으로 비틀기,NONE,PRAISE_TWIST,POST_2S,합동 웃음,UNVERIFIED
+P168,T087,E5_2022_2026_WEB,HIT_SOLO,눈을 왜 그렇게 떠요?,외모 지적 및 압박 면접 질문,왜 그런지 해명한다,눈이 원래 이렇다,내추럴 결함 -> 선천적 장애물로 전환,BREAK_PREMISE,SELF_HIT,POST_2S,실소 터짐,UNVERIFIED
+P176,T081,E5_2022_2026_WEB,HIT_COGEN,아니 아니! (당황),돌발 상황 수습 시도,차분하게 상황을 정리한다,너 지금 뭐 상상했어?,정상적 해명 -> 불순한 의도로 역공,BREAK_PREMISE,ABSURD_SCALE,COGEN_2ND,동공 확장,UNVERIFIED
+P178,T086,E5_2022_2026_WEB,HIT_SOLO,건방진 눈을 뜨고 다니네,상대방의 외모 및 태도 지적,기분 나쁜 티를 낸다,눈을 떴는데 왜 감은 거 같지?,정상 시력 -> 시력 이상자로 비틀기,BREAK_PREMISE,DEADPAN_Q,MID_SPEECH,당황하며 웃음,UNVERIFIED
+P180,T087,E5_2022_2026_WEB,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P248,T091,E5_2022_2026_WEB,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P263,T002,E1_1994_2004,FLAT,서장훈/이효리의 뻔뻔한 우기기 대립,게스트들의 의견 충돌과 책임 추궁,규칙대로 정확히 노래를 불렀어야 했다,저희가 뭘 어쨌다고 그러십니까,진실 규명 -> 책임 전가 및 회피,BREAK_PREMISE,NONE,NO_LAUGH,김제동/서장훈의 장학금 자중지란,UNVERIFIED
+P275,T004,E1_1994_2004,FLAT,신정환의 복귀 및 과거 언급,사려 깊은 방송 태도 지적,예능에서 조심스럽게 행동해야 한다,과거는 과거고 일단 밥부터 먹죠,진지한 반성 -> 가벼운 식탐으로 전환,BREAK_PREMISE,NONE,NO_LAUGH,신정환의 당황스러운 반응,UNVERIFIED
+P282,T003,E1_1994_2004,FLAT,천정명과의 재회 및 노래방 실패,트랄날려라 악몽 재현에 대한 아쉬움,실수를 만회하기 위해 다시 집중해야 한다,노래가 이상한데 저만 몰랐나요,개인의 실수 -> 프로그램 시스템 탓,ELEVATE,NONE,NO_LAUGH,천정명의 머쓱한 미소,UNVERIFIED
+P287,T003,E1_1994_2004,FLAT,크리스마스 특집 노래 실패,의견 충돌로 인한 뼈아픈 실패,서로의 귀를 탓하며 진지하게 토론해야 한다,내 귀가 이상한 게 아니라 노래가 이상함,청취의 오류 -> 절대적 음치 선언,SELF_MOCK,NONE,NO_LAUGH,출연진들의 집단 정색,UNVERIFIED
+P289,T001,E1_1994_2004,FLAT,컨츄리꼬꼬의 휴먼스토리 조명,의리 있는 모습에 대한 훈훈한 평가,감동적인 에피소드로 분위기를 다져야 한다,우리는 원래 의리 따위 없습니다,미담의 주인공 -> 이기주의의 아이콘,SELF_MOCK,NONE,NO_LAUGH,신정환의 황당한 시선 교환,UNVERIFIED
+P268,T014,E2_2005_2012,COUNTERED,입담이 쩐다,예능감 칭찬,감사 인사,제가 뭘요,실력 인정 -> 우연 강조,BREAK_PREMISE,NONE,NO_LAUGH,당황,UNVERIFIED
+P269,T032,E2_2005_2012,COUNTERED,외국어 오답 지적,규칙 준수 경고,변명하기,몰랐습니다,규칙 위반 -> 단순 실수,BREAK_PREMISE,NONE,NO_LAUGH,정색,UNVERIFIED
+P276,T014,E2_2005_2012,HIT_SOLO,잘 나가는가,상황 자만 지적,아니라고 변명,제가 언제요,잘나감 -> 운이 좋음,BREAK_PREMISE,SELF_HIT,POST_2S,동조,UNVERIFIED
+P277,T016,E2_2005_2012,FLAT,아바타 소개팅 몰라 당황,룰 설명,진짜 몰랐다,몰랐는데요,방송 룰 -> 개인 자유,BREAK_PREMISE,NONE,NO_LAUGH,정색,UNVERIFIED
+P278,T020,E2_2005_2012,HIT_SOLO,죽다니요 발언,생사 확인 공격,버젓이 살아있다,숨쉬고 있는데요,살아있음 -> 숨쉬는 중,BREAK_PREMISE,ABSURD_SCALE,POST_2S,폭소,UNVERIFIED
+P251,T036,E3_2016_2021,COUNTERED,분위기 어색함,상황 수습 요구,원만한 노래 진행,민경훈 혼자 노래 부름,노래 진행 -> 갑분싸 위기 극복,NONE,NONE,NO_LAUGH,당황 및 수습 시도,UNVERIFIED
+P253,T036,E3_2016_2021,HIT_SOLO,어색함 극복 필요,순발력 발휘 상황,자연스러운 진행,분위기 반전 멘트,어색함 -> 물오른 예능감,BREAK_PREMISE,SELF_HIT,POST_2S,호응,UNVERIFIED
+P264,T039,E3_2016_2021,HIT_COGEN,짝사랑 고백 멘트,당황스러운 상황,진지한 해명 또는 수줍음,당황하지 않고 여유 대응,당황함 -> 여유로운 철판,ELEVATE,DEADPAN_Q,MID_SPEECH,웃음 터짐,UNVERIFIED
+P265,T044,E3_2016_2021,FLAT,윤진서의 직설 화법,돌직구 타격,인정 또는 사과,특이하신 것 같아요 정색,정상적 대화 -> 정색하며 회피,NONE,DEADPAN_Q,NO_LAUGH,당황 및 정색,UNVERIFIED
+P270,T050,E3_2016_2021,COUNTERED,출연자 추모 감상,슬픈 분위기,추모 및 애도,없음 (댓글 추모),방송 상황 -> 숙연한 추모 분위기,NONE,NONE,NO_LAUGH,정적 및 애도,UNVERIFIED
+P258,T056,E4_2022_2026_TV,COUNTERED,프러포즈 하시는거예요?,질문,상대 질문에 진지한 응답,진지한 응답,진지한 응답 상황 -> 당황 해명,ELEVATE,NONE,NO_LAUGH,추가 질문,UNVERIFIED
+P259,T056,E4_2022_2026_TV,COUNTERED,재훈이형 당황하는 모습,지적,자연스러운 대처,당황한 기색,능숙한 방송인 -> 당황하는 초보,BREAK_PREMISE,NONE,NO_LAUGH,웃음 유발,UNVERIFIED
+P266,T060,E4_2022_2026_TV,HIT_COGEN,장희진 질투 멘트,도발,설렘 부정,설렘 숨기기,무관심한 삼촌 -> 핑크빛 로맨스,REINTERPRET,ROLE_FRAME,MID_SPEECH,미소,UNVERIFIED
+P279,T060,E4_2022_2026_TV,HIT_COGEN,어색한 웃음 교환,반응,능청스러운 수습,멋쩍은 웃음,진짜 설렘 -> 방송용 비즈니스,SWAP_TARGET,ABSURD_SCALE,POST_2S,폭소,UNVERIFIED
+P280,T067,E4_2022_2026_TV,HIT_SOLO,대상 수상 소감,축하,위트 있는 소감,횡설수설 당황,프로 예능인 -> 순수한 일반인,BREAK_PREMISE,SELF_HIT,PRE_SPEECH,눈물 및 박수,UNVERIFIED
+P252,T084,E5_2022_2026_WEB,COUNTERED,오하영이 질문함,면접자로서 기선 제압,진지한 답변,어버버하며 말문이 막힘,진지한 면접관 -> 당황하는 예능인,BREAK_PREMISE,NONE,NO_LAUGH,공격 수위 유지,UNVERIFIED
+P254,T076,E5_2022_2026_WEB,COUNTERED,유나의 능숙한 한국어 답변,방송 게스트 칭찬 및 수용,자연스러운 덕담 리액션,예상 밖의 날카로운 응수에 당황,능숙한 게스트 -> 쩔쩔매는 MC,BREAK_PREMISE,NONE,NO_LAUGH,방송 진행 지속,UNVERIFIED
+P255,T078,E5_2022_2026_WEB,COUNTERED,이지영의 철저한 방어,일타강사 대상 플러팅 및 기선제압,능청스러운 작업멘트 시도,논리적 반박에 밀려 말문이 막힘,작업남 -> 논리적 제압당하는 수험생,BREAK_PREMISE,NONE,NO_LAUGH,강의톤 응수,UNVERIFIED
+P256,T086,E5_2022_2026_WEB,COUNTERED,김예원의 건방진 눈빛 지적,게스트 캐릭터 해체 및 놀리기,덕담 혹은 짓궂은 농담,게스트의 당당한 반격에 무너짐,우월한 MC -> 밀리는 진행자,BREAK_PREMISE,NONE,NO_LAUGH,티키타카 지속,UNVERIFIED
+P257,T096,E5_2022_2026_WEB,COUNTERED,초롱의 원조 핑크 주장,원조 타이틀 가로채기 공방,유머러스한 시비 걸기,오히려 진지하게 반박당해 제압 실패,시비조 MC -> 당황하는 약자,BREAK_PREMISE,NONE,NO_LAUGH,다음 멘트 탐색,UNVERIFIED
+P001,T004,E1_1994_2004,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P004,T002,E1_1994_2004,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P005,T002,E1_1994_2004,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P007,T006,E1_1994_2004,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P008,T001,E1_1994_2004,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P011,T004,E1_1994_2004,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P012,T006,E1_1994_2004,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P013,T009,E1_1994_2004,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P014,T010,E1_1994_2004,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P015,T003,E1_1994_2004,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P017,T001,E1_1994_2004,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P018,T003,E1_1994_2004,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P019,T003,E1_1994_2004,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P021,T010,E1_1994_2004,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P022,T001,E1_1994_2004,FLAT,UNPARSED,UNPARSED,UNPARSED,UNPARSED,UNPARSED,NONE,NONE,NO_LAUGH,UNPARSED,UNVERIFIED
+P023,T004,E1_1994_2004,HIT_SOLO,뎅기형 순수 말빨이랑 드립의 미친재능,동료의 과거 자숙 및 복귀 이슈,진지한 반성 또는 침묵,재능 탓으로 은근슬쩍 우화화,무거움 -> 가벼운 재능의 영역,BREAK_PREMISE,SELF_HIT,POST_2S,UNVERIFIED,UNVERIFIED
+P024,T005,E1_1994_2004,HIT_SOLO,인생의 쓰고 단맛까지 다 보여주셔서 완성된 곡,추억의 노래에 대한 감상과 인생사 회한,음악적 완성도 찬사 수용,곡의 완성도를 인생의 쓴맛 탓으로 둔갑,찬란한 명곡 -> 개인의 쓴맛 실적,BREAK_PREMISE,ABSURD_SCALE,MID_SPEECH,UNVERIFIED,UNVERIFIED
+P025,T008,E1_1994_2004,HIT_SOLO,탁재훈 풋풋하다~~^^,과거 자료화면 속 젊은 시절 외모 칭찬,감사 인사 및 겸손한 응수,풋풋함을 철없던 시절의 과오로 포장,귀여운 시절 -> 철없던 문제아 시절,BREAK_PREMISE,ROLE_FRAME,PRE_SPEECH,UNVERIFIED,UNVERIFIED
+P026,T009,E1_1994_2004,HIT_SOLO,저 수쥽수쥽하면서 개구진 미소는 ㄹㅇ 마약,과거 청와대 행사 시절의 수줍은 모습 조명,부끄러움 타며 점잖은 답변 시도,마약이라는 위험한 단어로 돌발 비약,모범적 청년 -> 위험한 마약사범 비유,BREAK_PREMISE,ABSURD_SCALE,POST_2S,UNVERIFIED,UNVERIFIED
+P027,T009,E1_1994_2004,HIT_SOLO,항상 웃어서 그런거야?,과거 웃상 미모에 대한 찬사와 의문,외모 관리 비법 진지하게 설명,타고난 사기꾼 관상이라고 자기비하,선한 미소 -> 사기꾼의 은밀한 미소,BREAK_PREMISE,SELF_HIT,MID_SPEECH,UNVERIFIED,UNVERIFIED
+P028,T009,E1_1994_2004,HIT_SOLO,탁재훈님 정말 기분좋게 잘 생기셨어요,외모 칭찬 및 호감 표현,감사합니다,기분 좋게 잘생긴 것과 피곤한 것은 별개다,외모 칭찬 A -> 재수 없는 외모 B,BREAK_PREMISE,SELF_HIT,POST_2S,미소 화답,UNVERIFIED
+P029,T012,E1_1994_2004,HIT_SOLO,신정환 보고싶다 같이 나와줬음 좋겠당,과거 듀오 멤버 소환 및 동반 출연 요청,연락해 보겠습니다,신정환은 지금 달나라에 가 있다,추억의 동료 A -> 우주인 B,ELEVATE,SELF_HIT,POST_2S,맞장구,UNVERIFIED
+P030,T012,E1_1994_2004,HIT_SOLO,탁재훈 신정환 짱,컨츄리꼬꼬 추억 및 지지,감사합니다 추억 돋네요,그때가 좋았지 지금은 혼자 다 해먹는다,공동체 A -> 독식자 B,ELEVATE,SELF_HIT,MID_SPEECH,끄덕임,UNVERIFIED
+P031,T012,E1_1994_2004,HIT_SOLO,보고있으면 그냥 미소짓게 되는 연예인,대중의 무조건적 호감과 미소 유발자 칭찬,감사합니다 노력하겠습니다,미소는 개뿔 영혼 없는 눈빛이다,치유의 아이콘 A -> 영혼 이탈자 B,BREAK_PREMISE,SELF_HIT,POST_2S,웃음 터짐,UNVERIFIED
+P032,T012,E1_1994_2004,HIT_SOLO,대한민국 최고의 입담 가장 웃긴 신계의 남자,과장된 예능감 극찬 및 고정 프로그램 요청,열심히 하겠습니다,신계는 물가가 비싸서 살기 힘들다,신계의 남자 A -> 생활고 겪는 인간 B,ELEVATE,SELF_HIT,POST_2S,폭소,UNVERIFIED
+P033,T005,E1_1994_2004,HIT_SOLO,탁재훈 노래 잘한다,가창력 칭찬,고맙다는 평범한 인사,노래도 잘하고 개성도 강하다,진실한 칭찬 -> 자화자찬식 수용,BREAK_PREMISE,SELF_HIT,POST_2S,미소,UNVERIFIED
+P034,T008,E1_1994_2004,HIT_SOLO,탁재훈 미남이네요,외모 칭찬,겸손한 반응,유재석 정준호도 미남이다,개인 미모 -> 동반자 들러리화,BREAK_PREMISE,ROLE_FRAME,MID_SPEECH,당황,UNVERIFIED
+P035,T011,E1_1994_2004,HIT_SOLO,우울증 치료제 탁재훈,방송 기대감 표현,열심히 하겠다는 답변,우울증 치료제니 처방전 끊어라,공익적 가치 -> 약물 처방 조크,ELEVATE,SELF_HIT,PRE_SPEECH,폭소,UNVERIFIED
+P036,T013,E2_2005_2012,COUNTERED,신정환이 탁재훈보다 웃기다,타인 고평가,인정하거나 농담 넘기기,내가 그 시절엔 밀렸다,탁재훈 우위 -> 신정환 천재성 인정,BREAK_PREMISE,NONE,NO_LAUGH,동조,UNVERIFIED
+P037,T013,E2_2005_2012,HIT_SOLO,박진영 노래 직후 감탄,음악적 성과 찬사,칭찬 수용 또는 감상,내가 불렀어야 했다,박진영 곡 -> 내 노래 소유권 주장,BREAK_PREMISE,ABSURD_SCALE,POST_2S,웃음,UNVERIFIED

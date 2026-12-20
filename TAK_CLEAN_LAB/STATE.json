@@ -1,0 +1,46 @@
+{
+  "project": "TAK_CLEAN_LAB",
+  "current_stage": "completed",
+  "completed_stages": [
+    "stage0_collect",
+    "stage1_extract_peaks",
+    "stage2_triage_llm",
+    "stage3_build_reviewer",
+    "stage4_autopsy_llm",
+    "stage5_blind_eval"
+  ],
+  "cumulative_llm_tokens": 88946,
+  "token_hard_cap": 150000,
+  "stages": {
+    "stage0_collect": {
+      "status": "completed",
+      "processed": 100,
+      "target": 100
+    },
+    "stage1_extract_peaks": {
+      "status": "completed_comment_anchored",
+      "processed": 300,
+      "target": 300
+    },
+    "stage2_triage_llm": {
+      "status": "completed",
+      "processed": 300,
+      "target": 300
+    },
+    "stage3_build_reviewer": {
+      "status": "completed",
+      "processed": 80,
+      "target": 130
+    },
+    "stage4_autopsy_llm": {
+      "status": "completed",
+      "processed": 100,
+      "target": 100
+    },
+    "stage5_blind_eval": {
+      "status": "completed",
+      "processed": 20,
+      "target": 20
+    }
+  }
+}

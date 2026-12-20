@@ -1,0 +1,14 @@
+{
+  "v1_avg_score": 0.3,
+  "v1_op_acc": 10.0,
+  "v1_buf_acc": 20.0,
+  "v2_avg_score": 0.4,
+  "v2_op_acc": 10.0,
+  "v2_buf_acc": 30.0,
+  "v3_avg_score": 0.4,
+  "v3_op_acc": 15.0,
+  "v3_buf_acc": 25.0,
+  "perfect_hits_v3": 0,
+  "any_hit_v3": 8,
+  "cumulative_tokens": 98497
+}
